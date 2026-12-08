@@ -1275,121 +1275,387 @@ html[dir="rtl"] .timeline__card:hover {
 /* =========================================================
    Recommendations
    ========================================================= */
-.section__sub {
-    max-width: 560px;
-    margin: 0.9rem auto 0;
-    color: var(--text-mute);
-    font-size: 1rem;
-}
-
-.reviews {
-    columns: 3 320px;
-    column-gap: 1.4rem;
-}
-
-.review {
-    break-inside: avoid;
-    display: flex;
-    flex-direction: column;
-    gap: 1.3rem;
-    margin: 0 0 1.4rem;
-    padding: 2.9rem 1.7rem 1.4rem;
+.recs {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    max-width: 1040px;
+    margin-inline: auto;
     background: var(--bg-elev);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    position: relative;
-    transition: border-color .3s ease, box-shadow .3s ease;
-}
-
-.review::before {
-    content: '\201C';
-    position: absolute;
-    top: 0.5rem;
-    right: 1.2rem;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 4.5rem;
-    line-height: 1;
-    background: var(--brand-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    opacity: .5;
-    pointer-events: none;
-}
-
-.review:hover {
-    border-color: var(--brand);
     box-shadow: var(--shadow-lg);
+    overflow: hidden;
 }
 
-.review__quote {
+/* ---------- People rail ---------- */
+.recs__rail {
+    min-width: 0;
+    background: var(--bg-soft);
+    border-inline-end: 1px solid var(--border);
+    padding: 1.6rem 1rem 1.2rem;
+}
+
+.recs__count {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    padding: 0 0.75rem 1rem;
+}
+
+.recs__people {
     display: grid;
-    gap: 0.8rem;
-    color: var(--text-soft);
-    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-    font-size: 0.96rem;
-    line-height: 1.75;
-    text-align: left;
+    gap: 0.25rem;
 }
 
-.review__quote mark {
-    background: linear-gradient(transparent 58%, color-mix(in srgb, var(--brand) 30%, transparent) 58%);
-    color: var(--text);
-    font-weight: 600;
-}
-
-.review__author {
+.recs__person {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.8rem;
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--border);
+    width: 100%;
+    padding: 0.7rem 0.75rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background .25s ease;
 }
 
-.review__avatar {
+.recs__person::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--brand-grad);
+    opacity: 0;
+    transition: opacity .25s ease;
+}
+
+.recs__person:hover {
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+.recs__person[aria-selected="true"] {
+    background: var(--bg-elev);
+    box-shadow: var(--shadow);
+}
+
+.recs__person[aria-selected="true"]::before {
+    opacity: 1;
+}
+
+.recs__person:focus-visible,
+.recs__nav:focus-visible,
+.recs__source:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.recs__person-text {
+    display: grid;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.recs__person-text strong {
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.recs__person[aria-selected="true"] .recs__person-text strong {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.recs__person-text span {
+    font-size: 0.76rem;
+    color: var(--text-mute);
+}
+
+.recs__avatar {
     flex: none;
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: var(--brand-grad);
-    color: #fff;
+    background: color-mix(in srgb, var(--brand) 14%, var(--bg-elev));
+    color: var(--brand);
     font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: 0.76rem;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    transition: background .25s ease, color .25s ease;
 }
 
-.review__who {
+.recs__person[aria-selected="true"] .recs__avatar,
+.recs__avatar--lg {
+    background: var(--brand-grad);
+    color: #fff;
+}
+
+.recs__avatar--lg {
+    width: 48px;
+    height: 48px;
+    font-size: 0.88rem;
+}
+
+/* ---------- Stage ---------- */
+.recs__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(2rem, 4vw, 3.2rem) clamp(1.5rem, 4vw, 3.4rem) 1.6rem;
+    min-width: 0;
+}
+
+.recs__mark {
+    width: 40px;
+    height: 30px;
+    fill: var(--brand);
+    opacity: .9;
+    margin-bottom: 1.4rem;
+}
+
+.recs__mark {
+    align-self: flex-start;
+}
+
+html[dir="rtl"] .recs__mark {
+    align-self: flex-end;
+}
+
+.recs__panels {
+    display: grid;
+    flex: 1;
+}
+
+.recs__panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .4s ease, transform .4s ease, visibility 0s linear .4s;
+}
+
+.recs__panel[data-active] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .45s ease .05s, transform .45s ease .05s, visibility 0s;
+}
+
+.recs__pull {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    max-width: 30ch;
+    margin-bottom: 1.4rem;
+}
+
+.recs__body {
+    display: grid;
+    gap: 0.75rem;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text-soft);
+    max-width: 64ch;
+}
+
+.recs__by {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: auto;
+    padding-top: 1.8rem;
+}
+
+.recs__by-text {
     display: grid;
     min-width: 0;
     line-height: 1.35;
 }
 
-.review__who strong {
-    font-size: 0.98rem;
+.recs__by-text strong {
+    font-size: 1rem;
     font-weight: 700;
     color: var(--text);
 }
 
-.review__who span {
-    font-size: 0.8rem;
+.recs__by-text span {
+    font-size: 0.84rem;
     color: var(--text-mute);
 }
 
-.review__date {
+.recs__by time {
     margin-inline-start: auto;
     align-self: flex-start;
+    padding-top: 0.2rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     color: var(--text-mute);
     white-space: nowrap;
 }
 
-.reviews__cta {
+/* ---------- Controls ---------- */
+.recs__controls {
     display: flex;
-    justify-content: center;
-    margin-top: 1.4rem;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+}
+
+.recs__source {
+    margin-inline-end: auto;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--brand);
+    border-radius: 4px;
+}
+
+.recs__source:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.recs__counter {
+    font-size: 0.8rem;
+    color: var(--text-mute);
+    margin-inline-end: 0.4rem;
+}
+
+.recs__nav {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color .25s ease, color .25s ease, background .25s ease;
+}
+
+.recs__nav svg {
+    width: 18px;
+    height: 18px;
+}
+
+html[dir="rtl"] .recs__nav svg {
+    transform: scaleX(-1);
+}
+
+.recs__nav:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+    background: color-mix(in srgb, var(--brand) 8%, transparent);
+}
+
+/* ---------- Tablet & mobile: rail becomes a scrollable strip ---------- */
+@media (max-width: 860px) {
+    .recs {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .recs__rail {
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 1.1rem 0 0.9rem;
+    }
+
+    .recs__count {
+        padding: 0 1.2rem 0.7rem;
+    }
+
+    .recs__people {
+        display: flex;
+        gap: 0.4rem;
+        overflow-x: auto;
+        padding: 0.2rem 1.2rem 0.4rem;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+
+    .recs__people::-webkit-scrollbar {
+        display: none;
+    }
+
+    .recs__person {
+        flex: none;
+        width: auto;
+        padding: 0.5rem 0.85rem 0.5rem 0.5rem;
+        border-radius: 999px;
+        scroll-snap-align: start;
+    }
+
+    .recs__person::before {
+        display: none;
+    }
+
+    .recs__person[aria-selected="true"] {
+        box-shadow: inset 0 0 0 1px var(--brand);
+    }
+
+    .recs__avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 0.7rem;
+    }
+
+    .recs__person-text span {
+        display: none;
+    }
+
+    .recs__pull {
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .recs__by time {
+        display: none;
+    }
+
+    .recs__counter {
+        display: none;
+    }
+}
+
+@media (max-width: 860px) {
+    .recs__panel {
+        display: none;
+    }
+
+    .recs__panel[data-active] {
+        display: flex;
+        animation: recs-in .4s ease;
+    }
+}
+
+@keyframes recs-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
 }

@@ -225,6 +225,60 @@
     };
 
     /* ---------------------------------------------------------
+       Recommendations: people list switches the visible quote
+       --------------------------------------------------------- */
+    const recs = $('#recs');
+    if (recs) {
+        const tabs = $$('[role="tab"]', recs);
+        const panels = tabs.map((t) => $('#' + t.getAttribute('aria-controls')));
+        const counter = $('#recs-current');
+        let current = 0;
+
+        const select = (index, focus = false) => {
+            current = (index + tabs.length) % tabs.length;
+            tabs.forEach((t, i) => {
+                const on = i === current;
+                t.setAttribute('aria-selected', on);
+                t.tabIndex = on ? 0 : -1;
+                panels[i].toggleAttribute('data-active', on);
+            });
+            const tab = tabs[current];
+            if (focus) tab.focus();
+            const strip = tab.parentElement;
+            if (strip.scrollWidth > strip.clientWidth) {
+                strip.scrollTo({
+                    left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2,
+                    behavior: 'smooth',
+                });
+            }
+            if (counter) counter.textContent = current + 1;
+        };
+
+        tabs.forEach((t, i) => {
+            t.addEventListener('click', () => select(i));
+            t.addEventListener('keydown', (e) => {
+                const rtl = root.getAttribute('dir') === 'rtl';
+                const keys = {
+                    ArrowDown: 1,
+                    ArrowUp: -1,
+                    ArrowRight: rtl ? -1 : 1,
+                    ArrowLeft: rtl ? 1 : -1,
+                };
+                if (e.key in keys) {
+                    e.preventDefault();
+                    select(current + keys[e.key], true);
+                } else if (e.key === 'Home' || e.key === 'End') {
+                    e.preventDefault();
+                    select(e.key === 'Home' ? 0 : tabs.length - 1, true);
+                }
+            });
+        });
+
+        $('#recs-prev')?.addEventListener('click', () => select(current - 1));
+        $('#recs-next')?.addEventListener('click', () => select(current + 1));
+    }
+
+    /* ---------------------------------------------------------
        Init persisted language + start typing
        --------------------------------------------------------- */
     const typedNode = $('#typed');
