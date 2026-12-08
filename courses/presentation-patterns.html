@@ -101,7 +101,7 @@
         <div class="chero__bg" aria-hidden="true"></div>
         <div class="container chero__inner">
             <span class="chero__tag" data-en="Android Development | App Architecture"
-                data-ar="تطوير أندرويد | معمارية التطبيقات">Android Development | App Architecture</span>
+                data-ar="Android Development | App Architecture">Android Development | App Architecture</span>
             <h1 class="chero__title" data-en="Presentation Patterns &amp; Clean Architecture"
                 data-ar="Presentation Patterns & Clean Architecture">Presentation Patterns &amp; Clean Architecture
             </h1>
@@ -150,7 +150,7 @@
                     <a class="toc__link" href="#s1"><span>01</span><b data-en="Why Presentation Patterns?"
                             data-ar="ليه الـ Presentation Patterns؟">Why Presentation Patterns?</b></a>
                     <a class="toc__link" href="#s2"><span>02</span><b data-en="Separation of Concern (SoC)"
-                            data-ar="فصل المهام (SoC)">Separation of Concern (SoC)</b></a>
+                            data-ar="الـ Separation of Concerns (SoC)">Separation of Concern (SoC)</b></a>
                     <a class="toc__link" href="#s3"><span>03</span><b data-en="MVC &amp; MVP"
                             data-ar="الـ MVC والـ MVP">MVC &amp; MVP</b></a>
                     <a class="toc__link" href="#s4"><span>04</span><b data-en="MVVM &amp; the Jetpack ViewModel"
@@ -176,12 +176,12 @@
                         <h2 class="csection__title" data-en="Why Presentation Patterns?"
                             data-ar="ليه الـ Presentation Patterns؟">Why Presentation Patterns?
                             <span class="csection__kicker" data-en="Why use them in the first place"
-                                data-ar="ليه بنستخدمها أصلًا">Why use them in the first place</span>
+                                data-ar="ليه بنستخدمها أصلا">Why use them in the first place</span>
                         </h2>
                     </div>
 
                     <p data-en="Before we dive into the patterns themselves, we need to understand what a Presentation Pattern actually solves for us. It is not a luxury — it saves us a lot of pain in large projects."
-                        data-ar="قبل ما ندخل في الأنماط نفسها، لازم نفهم الـ Presentation Pattern بيحل لنا إيه. هو مش رفاهية — ده بيوفّر علينا وجع كتير في المشاريع الكبيرة.">
+                        data-ar="قبل ما ندخل في الـ Patterns نفسها، لازم نفهم الـ Presentation Pattern بيحل لنا إيه. هو مش رفاهية — ده بيوفر علينا وجع دماغ كتير في المشاريع الكبيرة.">
                         Before we dive into the patterns themselves, we need to understand what a Presentation Pattern
                         actually <strong>solves</strong> for us. It is not a luxury — it saves us a lot of pain in
                         large projects.</p>
@@ -206,13 +206,13 @@
                                 <tr>
                                     <td><span class="ic">Debugging</span></td>
                                     <td data-en="Easily tracing errors and finding their source quickly."
-                                        data-ar="سهولة تتبّع الأخطاء ومعرفة مصدرها بسرعة.">
+                                        data-ar="سهولة تتبع الـ Bugs ومعرفة جاية منين بسرعة.">
                                         Easily tracing errors and finding their source quickly.</td>
                                 </tr>
                                 <tr>
                                     <td><span class="ic">Testing</span></td>
                                     <td data-en="Easily writing tests for each part in isolation."
-                                        data-ar="سهولة كتابة الاختبارات لكل جزء على حدة.">
+                                        data-ar="سهولة كتابة الـ Tests لكل جزء لوحده.">
                                         Easily writing tests for each part in isolation.</td>
                                 </tr>
                                 <tr>
@@ -236,10 +236,10 @@
                 <section class="csection reveal" id="s2">
                     <div class="csection__head">
                         <span class="csection__num">02</span>
-                        <h2 class="csection__title" data-en="Separation of Concern (SoC)" data-ar="فصل المهام (SoC)">
+                        <h2 class="csection__title" data-en="Separation of Concern (SoC)" data-ar="الـ Separation of Concerns (SoC)">
                             Separation of Concern (SoC)
                             <span class="csection__kicker" data-en="Splitting responsibilities into layers"
-                                data-ar="تقسيم المهام لطبقات">Splitting responsibilities into layers</span>
+                                data-ar="تقسيم الكود لـ Layers">Splitting responsibilities into layers</span>
                         </h2>
                     </div>
 
@@ -247,7 +247,7 @@
                         <p class="callout__title"><span class="emoji">📘</span><span data-en="The principle"
                                 data-ar="المبدأ">The principle</span></p>
                         <p data-en="SoC means we split the code into layers — each layer is responsible for one thing only and never interferes with another layer's work."
-                            data-ar="الـ SoC معناها إننا بنقسّم الكود لـ layers — كل layer مسؤولة عن حاجة واحدة بس ومش بتتدخّل في شغل التانية.">
+                            data-ar="الـ SoC معناها إننا بنقسم الكود لـ Layers — كل Layer مسؤولة عن حاجة واحدة بس ومالهاش دعوة بشغل التانية.">
                             <strong>SoC</strong> means we split the code into <strong>layers</strong> — each layer is
                             responsible for <strong>one thing only</strong> and never interferes with another layer's
                             work.</p>
@@ -268,7 +268,7 @@
                         <table class="ctable">
                             <thead>
                                 <tr>
-                                    <th data-en="Layer" data-ar="الطبقة">Layer</th>
+                                    <th data-en="Layer" data-ar="الـ Layer">Layer</th>
                                     <th data-en="Responsible for" data-ar="مسؤولة عن">Responsible for</th>
                                 </tr>
                             </thead>
@@ -298,7 +298,7 @@
                         <p class="callout__title"><span class="emoji">🎯</span><span data-en="Bottom line"
                                 data-ar="الخلاصة">Bottom line</span></p>
                         <p data-en="SoC is the first step in organizing any project — before you pick any pattern, you have to separate the responsibilities first."
-                            data-ar="الـ SoC هي أول خطوة في تنظيم أي مشروع — قبل ما تختار أي pattern، لازم تكون فاصل المهام الأول.">
+                            data-ar="الـ SoC هي أول خطوة في تنظيم أي مشروع — قبل ما تختار أي Pattern، لازم تكون فاصل المسؤوليات الأول.">
                             SoC is the <strong>first step</strong> in organizing any project — before you pick any
                             pattern, you have to separate the responsibilities first.</p>
                     </aside>
@@ -344,7 +344,7 @@
                         <span class="csection__num">03</span>
                         <h2 class="csection__title" data-en="MVC &amp; MVP" data-ar="الـ MVC والـ MVP">MVC &amp; MVP
                             <span class="csection__kicker" data-en="Presentation design patterns"
-                                data-ar="أنماط طبقة العرض">Presentation design patterns</span>
+                                data-ar="Presentation Layer Patterns">Presentation design patterns</span>
                         </h2>
                     </div>
 
@@ -352,7 +352,7 @@
                         <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
                                 data-ar="التعريف">Definition</span></p>
                         <p data-en="The Presentation Design Pattern defines the structure of the View inside the Presentation Layer — in other words, how we organize the code that gets shown to the user."
-                            data-ar="الـ Presentation Design Pattern بيحدّد لنا structure الـ View داخل الـ Presentation Layer — يعني إزاي بنرتّب الكود اللي بيظهر للمستخدم.">
+                            data-ar="الـ Presentation Design Pattern بيحدد الـ Structure بتاع الـ View جوه الـ Presentation Layer — يعني إزاي بنرتب الكود اللي بيظهر لليوزر.">
                             The <strong>Presentation Design Pattern</strong> defines the structure of the View inside
                             the Presentation Layer — in other words, how we organize the code that gets shown to the
                             user.</p>
@@ -365,7 +365,7 @@
                             <thead>
                                 <tr>
                                     <th>Pattern</th>
-                                    <th data-en="Components" data-ar="المكوّنات">Components</th>
+                                    <th data-en="Components" data-ar="المكونات">Components</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -387,9 +387,9 @@
 
                     <aside class="callout callout--tip">
                         <p class="callout__title"><span class="emoji">💡</span><span data-en="Keep in mind"
-                                data-ar="خلّي في بالك">Keep in mind</span></p>
+                                data-ar="خلي في بالك">Keep in mind</span></p>
                         <p data-en="Any Presentation Layer consists of two things: Presentation Logic (display logic) + UI Logic (the logic of the interface itself)."
-                            data-ar="أي Presentation Layer بتتكوّن من حاجتين: الـ Presentation Logic (منطق العرض) + الـ UI Logic (منطق الواجهة نفسها).">
+                            data-ar="أي Presentation Layer فيها حاجتين: الـ Presentation Logic + الـ UI Logic.">
                             Any Presentation Layer consists of two things: <strong>Presentation Logic</strong> (display
                             logic) + <strong>UI Logic</strong> (the logic of the interface itself).</p>
                     </aside>
@@ -408,7 +408,7 @@
                         <p class="callout__title"><span class="emoji">⚠️</span><span data-en="The problem"
                                 data-ar="المشكلة">The problem</span></p>
                         <p data-en="In MVC, the Controller takes both the Presentation Logic + the UI Logic together in one place. That makes Testing hard and breaks the SoC principle."
-                            data-ar="في الـ MVC، الـ Controller بياخد الـ Presentation Logic + الـ UI Logic مع بعض في مكان واحد. وده بيخلّي الـ Testing صعب وبيكسر مبدأ الـ SoC.">
+                            data-ar="في الـ MVC، الـ Controller بياخد الـ Presentation Logic + الـ UI Logic مع بعض في مكان واحد. وده بيخلي الـ Testing صعب وبيكسر مبدأ الـ SoC.">
                             In MVC, the Controller takes both the Presentation Logic + the UI Logic
                             <strong>together in one place</strong>. That makes Testing hard and breaks the SoC
                             principle.</p>
@@ -437,7 +437,7 @@
                             <tbody>
                                 <tr>
                                     <td data-en="Here the Presenter is the replacement for the Controller — it actually separates the Presentation Logic from the UI Logic."
-                                        data-ar="هنا الـ Presenter هو بديل الـ Controller — وبيفصل الـ Presentation Logic عن الـ UI Logic فعلًا.">
+                                        data-ar="هنا الـ Presenter هو بديل الـ Controller — وبيفصل الـ Presentation Logic عن الـ UI Logic فعلا.">
                                         Here the <strong>Presenter</strong> is the replacement for the Controller — it
                                         actually separates the Presentation Logic from the UI Logic.</td>
                                 </tr>
@@ -474,12 +474,12 @@
                         <h2 class="csection__title" data-en="MVVM &amp; the Jetpack ViewModel"
                             data-ar="الـ MVVM والـ Jetpack ViewModel">MVVM &amp; the Jetpack ViewModel
                             <span class="csection__kicker" data-en="The most used pattern today"
-                                data-ar="الأكثر استخدامًا دلوقتي">The most used pattern today</span>
+                                data-ar="الأكتر استخداما دلوقتي">The most used pattern today</span>
                         </h2>
                     </div>
 
                     <p data-en="MVVM (Model View ViewModel) is the most recent and the most widely used pattern today."
-                        data-ar="الـ MVVM (Model View ViewModel) هو الـ Pattern الأحدث والأكثر استخدامًا دلوقتي.">
+                        data-ar="الـ MVVM (Model View ViewModel) هو الـ Pattern الأحدث والأكتر استخداما دلوقتي.">
                         <strong>MVVM</strong> (Model View ViewModel) is the most recent and the most widely used
                         pattern today.</p>
 
@@ -502,19 +502,19 @@
                             <tbody>
                                 <tr>
                                     <td data-en="Instead of the Callback Interface used in MVP, the ViewModel exposes an Observable UI State."
-                                        data-ar="بدل الـ Callback Interface اللي في الـ MVP، الـ ViewModel بيعرّض Observable UI State.">
+                                        data-ar="بدل الـ Callback Interface اللي في الـ MVP، الـ ViewModel بيعرض Observable UI State.">
                                         Instead of the Callback Interface used in MVP, the ViewModel exposes an
                                         <strong>Observable UI State</strong>.</td>
                                 </tr>
                                 <tr>
                                     <td data-en="The Controller observes the UI State changes and updates itself on its own."
-                                        data-ar="الـ Controller بيعمل observe للـ UI State Changes وبيتحدّث لوحده.">
+                                        data-ar="الـ Controller بيعمل observe للـ UI State Changes وبيتحدث لوحده.">
                                         The Controller <strong>observes</strong> the UI State changes and updates
                                         itself on its own.</td>
                                 </tr>
                                 <tr>
                                     <td data-en="Important: the ViewModel knows nothing about the Controller directly — it stays fully decoupled."
-                                        data-ar="مهم: الـ ViewModel ميعرفش حاجة عن الـ Controller بشكل مباشر — بيبقى decoupled تمامًا.">
+                                        data-ar="مهم: الـ ViewModel ميعرفش حاجة عن الـ Controller بشكل مباشر — بيبقى decoupled تماما.">
                                         Important: the ViewModel knows <strong>nothing</strong> about the Controller
                                         directly — it stays fully decoupled.</td>
                                 </tr>
@@ -534,7 +534,7 @@
                     <h3 class="block-title" data-en="The Jetpack ViewModel" data-ar="الـ Jetpack ViewModel">The Jetpack
                         ViewModel</h3>
                     <p data-en="In Android we use the Jetpack ViewModel by extending it inside our own custom ViewModel. That gives us:"
-                        data-ar="في الأندرويد بنستخدم الـ Jetpack ViewModel عن طريق إننا نعمل extend منه جوّه الـ custom ViewModel بتاعنا. ده بيدّينا:">
+                        data-ar="في الأندرويد بنستخدم الـ Jetpack ViewModel عن طريق إننا نعمل extend منه جوه الـ custom ViewModel بتاعنا. ده بيدينا:">
                         In Android we use the <strong>Jetpack ViewModel</strong> by extending it inside our own custom
                         ViewModel. That gives us:</p>
 
@@ -554,16 +554,16 @@
                                 <tr>
                                     <td><span class="ic">Life-cycle aware</span></td>
                                     <td data-en="It is aware of the screen's life cycle."
-                                        data-ar="واعي بدورة حياة الشاشة.">It is aware of the screen's life cycle.</td>
+                                        data-ar="Lifecycle-aware — فاهم الـ Lifecycle بتاع الشاشة.">It is aware of the screen's life cycle.</td>
                                 </tr>
                                 <tr>
                                     <td><span class="ic">No Memory Leak</span></td>
-                                    <td data-en="No memory leaks." data-ar="مفيش تسريب للذاكرة.">No memory leaks.</td>
+                                    <td data-en="No memory leaks." data-ar="مفيش Memory Leaks.">No memory leaks.</td>
                                 </tr>
                                 <tr>
                                     <td><span class="ic">Config Change</span></td>
                                     <td data-en="It keeps the data when the screen rotates, for example."
-                                        data-ar="بيحافظ على البيانات لما الشاشة تلف مثلًا.">
+                                        data-ar="بيحافظ على الداتا لما الشاشة تلف مثلا.">
                                         It keeps the data when the screen rotates, for example.</td>
                                 </tr>
                             </tbody>
@@ -581,10 +581,10 @@
 
                     <aside class="callout callout--def">
                         <p class="callout__title"><span class="emoji">💡</span><span
-                                data-en="Which pattern do I pick?" data-ar="أختار Pattern إزاي؟">Which pattern do I
+                                data-en="Which pattern do I pick?" data-ar="أختار أنهي Pattern؟">Which pattern do I
                                 pick?</span></p>
                         <p data-en="A question that asks itself: when do I pick one pattern over another? The answer depends on the size of the project and its requirements — there is no right or wrong pattern, there is a pattern that fits the case."
-                            data-ar="سؤال يفرض نفسه: أمتى أختار Pattern عن التاني؟ الإجابة بتعتمد على حجم المشروع ومتطلباته — مفيش Pattern صح وغلط، في Pattern مناسب للحالة.">
+                            data-ar="السؤال اللي بييجي على طول: إمتى أختار Pattern عن التاني؟ ده بيعتمد على حجم المشروع واحتياجاته — مفيش Pattern صح و Pattern غلط، فيه Pattern مناسب للحالة.">
                             A question that asks itself: when do I pick one pattern over another? The answer depends on
                             the <strong>size of the project and its requirements</strong> — there is no right or wrong
                             pattern, there is a pattern that fits the case.</p>
@@ -598,7 +598,7 @@
                         <h2 class="csection__title" data-en="Clean Architecture — the 3 layers"
                             data-ar="الـ Clean Architecture — الطبقات التلاتة">Clean Architecture — the 3 layers
                             <span class="csection__kicker" data-en="The clean architecture"
-                                data-ar="المعمارية النظيفة">The clean architecture</span>
+                                data-ar="الـ 3 Layers">The clean architecture</span>
                         </h2>
                     </div>
 
@@ -623,7 +623,7 @@
                         <table class="ctable">
                             <thead>
                                 <tr>
-                                    <th data-en="Layer" data-ar="الطبقة">Layer</th>
+                                    <th data-en="Layer" data-ar="الـ Layer">Layer</th>
                                     <th data-en="Responsible for" data-ar="مسؤولة عن">Responsible for</th>
                                 </tr>
                             </thead>
@@ -638,7 +638,7 @@
                                 <tr>
                                     <td><span class="ic">Domain Layer</span></td>
                                     <td data-en="The Business — the work logic and the rules that matter to the Stockholder (the project owner), like the Filtration logic for example."
-                                        data-ar="الـ Business — منطق الشغل والقواعد اللي بتهم الـ Stockholder (صاحب المشروع)، زي منطق الـ Filtration مثلًا.">
+                                        data-ar="الـ Business — اللوجيك والقواعد اللي تهم الـ Stakeholder (صاحب المشروع)، زي لوجيك الـ Filtration مثلا.">
                                         The Business — the work logic and the rules that matter to the
                                         <strong>Stockholder</strong> (the project owner), like the Filtration logic for
                                         example.</td>
@@ -646,7 +646,7 @@
                                 <tr>
                                     <td><span class="ic">Data Layer</span></td>
                                     <td data-en="The data source, and it comes from two places: an Offline Database (local), or a Server / Remote Data Source (API)."
-                                        data-ar="مصدر البيانات، وبيكون من مصدرين: ‏Offline Database (قاعدة بيانات محلية)، أو Server / Remote Data Source (API).">
+                                        data-ar="مصدر الداتا، وبيبقى من مصدرين: ‏Offline Database (Local)، أو Server / Remote Data Source (API).">
                                         The data source, and it comes from two places: an <strong>Offline
                                             Database</strong> (local), or a <strong>Server / Remote Data Source
                                             (API)</strong>.</td>
@@ -677,7 +677,7 @@
                     </div>
 
                     <p data-en="We represent the Domain (Business) Layer with the UseCase:"
-                        data-ar="بنمثّل الـ Domain (Business) Layer بالـ UseCase:">We represent the Domain (Business)
+                        data-ar="بنمثل الـ Domain (Business) Layer بالـ UseCase:">We represent the Domain (Business)
                         Layer with the <strong>UseCase</strong>:</p>
 
                     <div class="ctable-wrap">
@@ -690,7 +690,7 @@
                             <tbody>
                                 <tr>
                                     <td data-en="It keeps the UseCase down to one responsibility (Single Responsibility)."
-                                        data-ar="بيخلّي الـ UseCase له مسؤولية واحدة (Single Responsibility).">
+                                        data-ar="بيخلي الـ UseCase له مسؤولية واحدة (Single Responsibility).">
                                         It keeps the UseCase down to <strong>one responsibility</strong> (Single
                                         Responsibility).</td>
                                 </tr>
@@ -713,7 +713,7 @@
                         <p class="callout__title"><span class="emoji">💡</span><span data-en="Practical example"
                                 data-ar="مثال عملي">Practical example</span></p>
                         <p data-en="In an E-commerce app, the Filtration feature that the user uses — its logic lives inside the UseCase, in the Business Logic, not inside the ViewModel."
-                            data-ar="في تطبيق E-commerce، خاصية الـ Filtration اللي بيستخدمها الـ User — منطقها بيبقى جوّه الـ UseCase، في الـ Business Logic، مش جوّه الـ ViewModel.">
+                            data-ar="في تطبيق E-commerce، الـ Filtration اللي بيستخدمها اليوزر — اللوجيك بتاعها بيبقى جوه الـ UseCase، في الـ Business Logic، مش جوه الـ ViewModel.">
                             In an E-commerce app, the <strong>Filtration</strong> feature that the user uses — its
                             logic lives inside the UseCase, in the Business Logic, <strong>not</strong> inside the
                             ViewModel.</p>
@@ -724,7 +724,7 @@
                                 data-en="The important distinction" data-ar="الفرق المهم">The important
                                 distinction</span></p>
                         <p data-en="Why do we put the Filtration in the Business Logic and not in the Presentation Logic? Because it is a work rule that belongs to the Stockholder — so it should be reusable and open to Testing away from the UI."
-                            data-ar="ليه نحط الـ Filtration في الـ Business Logic مش في الـ Presentation Logic؟ لأنها قاعدة شغل تخص الـ Stockholder — فالمفروض تكون قابلة لإعادة الاستخدام والـ Testing بعيدًا عن الـ UI.">
+                            data-ar="ليه نحط الـ Filtration في الـ Business Logic مش في الـ Presentation Logic؟ لأنها Business Rule تخص الـ Stakeholder — فالمفروض تبقى Reusable وتتعملها Testing بعيد عن الـ UI.">
                             Why do we put the Filtration in the Business Logic and not in the Presentation Logic?
                             Because it is a <strong>work rule that belongs to the Stockholder</strong> — so it should
                             be reusable and open to Testing away from the UI.</p>
@@ -754,19 +754,19 @@
                         <h2 class="csection__title" data-en="Models &amp; Mapping" data-ar="الـ Models والـ Mapping">
                             Models &amp; Mapping
                             <span class="csection__kicker" data-en="A Model for every layer"
-                                data-ar="لكل طبقة الـ Model بتاعها">A Model for every layer</span>
+                                data-ar="كل Layer ليها الـ Model بتاعها">A Model for every layer</span>
                         </h2>
                     </div>
 
                     <p data-en="Each layer has its own Model, and we do Mapping between them:"
-                        data-ar="كل طبقة ليها الـ Model الخاص بيها، وبنعمل Mapping بينهم:">Each layer has its
+                        data-ar="كل Layer ليها الـ Model بتاعها، وبنعمل Mapping بينهم:">Each layer has its
                         <strong>own Model</strong>, and we do <strong>Mapping</strong> between them:</p>
 
                     <div class="ctable-wrap">
                         <table class="ctable">
                             <thead>
                                 <tr>
-                                    <th data-en="Layer" data-ar="الطبقة">Layer</th>
+                                    <th data-en="Layer" data-ar="الـ Layer">Layer</th>
                                     <th>Model</th>
                                 </tr>
                             </thead>
@@ -803,7 +803,7 @@
                         <p class="callout__title"><span class="emoji">💡</span><span data-en="Why do we do Mapping?"
                                 data-ar="ليه بنعمل Mapping؟">Why do we do Mapping?</span></p>
                         <p data-en="So that every layer stays independent. If the API changes the shape of its data, the change stops at the Data Layer and never reaches the Presentation."
-                            data-ar="عشان كل layer تفضل مستقلة. لو الـ API غيّر شكل بياناته، التغيير بيقف عند الـ Data Layer بس ومبيوصلش للـ Presentation.">
+                            data-ar="عشان كل layer تفضل مستقلة. لو الـ API غير شكل بياناته، التغيير بيقف عند الـ Data Layer بس ومبيوصلش للـ Presentation.">
                             So that every layer stays <strong>independent</strong>. If the API changes the shape of its
                             data, the change stops at the Data Layer and <strong>never reaches</strong> the
                             Presentation.</p>
@@ -843,7 +843,7 @@
                                 <tr>
                                     <td><span class="ic">2 · By Feature</span></td>
                                     <td data-en="Each feature contains its own (data · domain · presentation)."
-                                        data-ar="كل feature جواها الـ (data · domain · presentation) بتاعتها.">
+                                        data-ar="كل Feature جواها الـ (data · domain · presentation) بتاعتها.">
                                         Each feature contains its own (data · domain · presentation).</td>
                                 </tr>
                                 <tr>
@@ -859,48 +859,48 @@
                         <p class="callout__title"><span class="emoji">🎯</span><span data-en="The best pick"
                                 data-ar="الأفضل">The best pick</span></p>
                         <p data-en="By Feature suits large projects best, because every feature stays grouped in one place — easier to understand and to maintain."
-                            data-ar="الـ By Feature أنسب للمشاريع الكبيرة، لأن كل خاصية بتبقى متجمّعة في مكان واحد — فأسهل في الفهم والصيانة.">
+                            data-ar="الـ By Feature أنسب للمشاريع الكبيرة، لأن كل Feature بتبقى متجمعة في مكان واحد — فأسهل تفهمها وتعملها Maintenance.">
                             <strong>By Feature</strong> suits large projects best, because every feature stays grouped
                             in one place — easier to understand and to maintain.</p>
                     </aside>
 
                     <h3 class="block-title" data-en="Testing" data-ar="الـ Testing">Testing</h3>
                     <p data-en="We test the Screen (UI) + the ViewModel, each on its own:"
-                        data-ar="بنختبر الـ Screen (UI) + الـ ViewModel، كلٌّ على حدة:">We test the Screen (UI) + the
+                        data-ar="بنعمل Test للـ Screen (UI) وللـ ViewModel، كل واحد لوحده:">We test the Screen (UI) + the
                         ViewModel, <strong>each on its own</strong>:</p>
 
                     <div class="ctable-wrap">
                         <table class="ctable">
                             <thead>
                                 <tr>
-                                    <th data-en="Test" data-ar="الاختبار">Test</th>
+                                    <th data-en="Test" data-ar="الـ Test">Test</th>
                                     <th data-en="What it covers" data-ar="بيغطي إيه">What it covers</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td><span class="ic">Screen UI Test</span></td>
-                                    <td data-en="Testing the interface." data-ar="اختبار الواجهة.">Testing the
+                                    <td data-en="Testing the interface." data-ar="Test للـ UI.">Testing the
                                         interface.</td>
                                 </tr>
                                 <tr>
                                     <td><span class="ic">ViewModel Test</span></td>
-                                    <td data-en="Testing the logic." data-ar="اختبار المنطق.">Testing the logic.</td>
+                                    <td data-en="Testing the logic." data-ar="Test للوجيك.">Testing the logic.</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
 
                     <p data-en="We pass the Screen as a Parameter and use a Mock to isolate the part we are testing."
-                        data-ar="بنمرّر الـ Screen as a Parameter وبنستخدم Mock عشان نعزل الجزء اللي بنختبره.">
+                        data-ar="بنمرر الـ Screen as a Parameter وبنستخدم Mock عشان نعزل الجزء اللي بنختبره.">
                         We pass the Screen as a <strong>Parameter</strong> and use a <strong>Mock</strong> to isolate
                         the part we are testing.</p>
 
                     <aside class="callout callout--goal">
                         <p class="callout__title"><span class="emoji">🎯</span><span data-en="The whole point"
-                                data-ar="بيت الفايدة">The whole point</span></p>
+                                data-ar="الزتونة">The whole point</span></p>
                         <p data-en="As long as the ViewModel is separate from the UI, you can test all the logic without ever launching a screen — and that is the whole point of everything above."
-                            data-ar="طول ما الـ ViewModel منفصل عن الـ UI، تقدر تختبر كل المنطق من غير ما تشغّل شاشة أصلًا — وده بيت الفايدة من كل الكلام اللي فات.">
+                            data-ar="طول ما الـ ViewModel منفصل عن الـ UI، تقدر تعمل Test لكل اللوجيك من غير ما تشغل شاشة أصلا — ودي الزتونة من كل الكلام اللي فات.">
                             As long as the ViewModel is separate from the UI, you can test all the logic
                             <strong>without ever launching a screen</strong> — and that is the whole point of
                             everything above.</p>
@@ -910,7 +910,7 @@
                         <p class="cend__marks">◆ ◆ ◆</p>
                         <p class="cend__title"
                             data-en="That's the full journey — from why we use presentation patterns at all, through MVC, MVP & MVVM, to a complete Clean Architecture with its structure and testing."
-                            data-ar="دي الرحلة الكاملة — من ليه بنستخدم الـ Presentation Patterns أصلًا، مرورًا بالـ MVC والـ MVP والـ MVVM، لحد Clean Architecture كاملة بتنظيمها واختبارها.">
+                            data-ar="ودي الرحلة كلها — من ليه بنستخدم الـ Presentation Patterns أصلا، والـ MVC والـ MVP والـ MVVM، لحد Clean Architecture كاملة بتنظيمها والـ Testing بتاعها.">
                             That's the full journey — from why we use presentation patterns at all, through MVC, MVP
                             &amp; MVVM, to a complete Clean Architecture with its structure and testing.</p>
                         <p class="cend__by" data-en="The end — Ahmed Habib" data-ar="تمت بحمد الله — أحمد حبيب">The end
@@ -919,11 +919,11 @@
                         <div class="cnext">
                             <a href="jetpack-compose.html" class="btn btn--primary"
                                 data-en="Next course: Jetpack Compose"
-                                data-ar="الكورس التالي: Jetpack Compose">Next course: Jetpack Compose</a>
+                                data-ar="الكورس الجاي: Jetpack Compose">Next course: Jetpack Compose</a>
                             <a href="solid.html" class="btn btn--ghost" data-en="Previous course: SOLID Principles"
-                                data-ar="الكورس السابق: مبادئ SOLID">Previous course: SOLID Principles</a>
+                                data-ar="الكورس اللي فات: SOLID Principles">Previous course: SOLID Principles</a>
                             <a href="../index.html#academy" class="btn btn--ghost" data-en="Back to all courses"
-                                data-ar="الرجوع لكل الكورسات">Back to all courses</a>
+                                data-ar="ارجع لكل الكورسات">Back to all courses</a>
                         </div>
                     </div>
                 </section>
@@ -940,7 +940,7 @@
                     class="logo__bracket">/&gt;</span>
             </a>
             <p class="footer__copy" data-en="© 2026 Ahmed Habib. All rights reserved."
-                data-ar="© 2026 أحمد حبيب. جميع الحقوق محفوظة.">© 2026 Ahmed Habib. All rights reserved.</p>
+                data-ar="© 2026 أحمد حبيب. كل الحقوق محفوظة.">© 2026 Ahmed Habib. All rights reserved.</p>
             <p class="footer__loc mono" data-en="6th of October, Egypt" data-ar="السادس من أكتوبر، مصر">6th of October,
                 Egypt</p>
         </div>

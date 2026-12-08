@@ -188,7 +188,7 @@
     const Typer = (node) => {
         const roles = {
             en: ['Senior Android Developer', 'Kotlin Engineer', 'Clean Architecture Advocate', 'Problem Solver'],
-            ar: ['Senior Android Developer', 'Kotlin Engineer', 'من محبّي الـ Clean Architecture', 'Problem Solver'],
+            ar: ['Senior Android Developer', 'Kotlin Engineer', 'من محبي الـ Clean Architecture', 'Problem Solver'],
         };
         let i = 0, j = 0, deleting = false, timer = null;
 
