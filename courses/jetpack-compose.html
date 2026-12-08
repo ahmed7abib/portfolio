@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-title-en="Jetpack Compose · Ahmed Habib"
+    data-title-ar="Jetpack Compose — أحمد حبيب">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jetpack Compose · Ahmed Habib</title>
+    <meta name="description"
+        content="Jetpack Compose — a complete, simplified walkthrough of modern Android UI: Composable functions, State, Recomposition, Stability & performance, and Side Effects, by Ahmed Habib, Senior Android Developer.">
+    <meta name="keywords"
+        content="Jetpack Compose, Android, Kotlin, Composable, State, Recomposition, Stability, LaunchedEffect, Side Effects, Declarative UI, Ahmed Habib, أحمد حبيب">
+    <meta name="author" content="Ahmed Habib">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0b0f17">
+    <link rel="canonical" href="https://ahmedhabib.netlify.app/courses/jetpack-compose.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Ahmed Habib">
+    <meta property="og:title" content="Jetpack Compose · Ahmed Habib">
+    <meta property="og:description"
+        content="A complete, simplified walkthrough of Jetpack Compose — from the Composable function to Side Effects and performance, by Ahmed Habib.">
+    <meta property="og:url" content="https://ahmedhabib.netlify.app/courses/jetpack-compose.html">
+    <meta property="og:image" content="https://ahmedhabib.netlify.app/assets/img/profile.jpg">
+    <meta property="article:author" content="Ahmed Habib">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jetpack Compose · Ahmed Habib">
+    <meta name="twitter:image" content="https://ahmedhabib.netlify.app/assets/img/profile.jpg">
+
+    <link rel="icon" type="image/x-icon" href="../assets/img/profile.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Jetpack Compose",
+      "inLanguage": ["en", "ar"],
+      "url": "https://ahmedhabib.netlify.app/courses/jetpack-compose.html",
+      "mainEntityOfPage": "https://ahmedhabib.netlify.app/courses/jetpack-compose.html",
+      "author": {
+        "@type": "Person",
+        "name": "Ahmed Habib",
+        "url": "https://ahmedhabib.netlify.app/"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/courses.css">
+</head>
+
+<body>
+    <div class="reading-progress" id="reading-progress"></div>
+
+    <!-- ===== Top nav ===== -->
+    <header class="cnav">
+        <div class="container cnav__inner">
+            <a href="../index.html#academy" class="cnav__back">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span data-en="All courses" data-ar="كل الكورسات">All courses</span>
+            </a>
+
+            <span class="cnav__title" data-en="Jetpack Compose" data-ar="Jetpack Compose">Jetpack Compose</span>
+
+            <div class="cnav__actions">
+                <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch language"
+                    title="Switch language">
+                    <span class="icon-btn__label" id="lang-label">AR</span>
+                </button>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+                    <svg class="icon icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg class="icon icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <section class="chero">
+        <div class="chero__bg" aria-hidden="true"></div>
+        <div class="container chero__inner">
+            <span class="chero__tag" data-en="Android Development | Declarative UI"
+                data-ar="تطوير أندرويد | واجهات تصريحية">Android Development | Declarative UI</span>
+            <h1 class="chero__title" data-en="Jetpack Compose" data-ar="Jetpack Compose">Jetpack Compose</h1>
+            <p class="chero__sub"
+                data-en="A complete, simplified walkthrough of Jetpack Compose — from the Composable function all the way to Side Effects and performance, written in my own style."
+                data-ar="ملخص شامل ومبسط للـ Jetpack Compose — من الـ Composable Function لحد الـ Side Effects والأداء، بأسلوبي الخاص.">
+                A complete, simplified walkthrough of Jetpack Compose — from the Composable function all the way to
+                Side Effects and performance, written in my own style.
+            </p>
+            <div class="chero__meta">
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span data-en="Ahmed Habib" data-ar="أحمد حبيب">Ahmed Habib</span>
+                </span>
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    <span data-en="June 2026" data-ar="يونيو 2026">June 2026</span>
+                </span>
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                    <span data-en="14 lessons" data-ar="14 درس">14 lessons</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Layout ===== -->
+    <div class="container">
+        <div class="clayout">
+            <!-- TOC -->
+            <aside class="toc">
+                <p class="toc__label" data-en="Contents" data-ar="المحتويات">Contents</p>
+                <nav class="toc__list">
+                    <a class="toc__link" href="#s1"><span>01</span><b data-en="What is Jetpack Compose?"
+                            data-ar="يعني إيه Jetpack Compose؟">What is Jetpack Compose?</b></a>
+                    <a class="toc__link" href="#s2"><span>02</span><b data-en="XML vs Compose"
+                            data-ar="XML ضد Compose">XML vs Compose</b></a>
+                    <a class="toc__link" href="#s3"><span>03</span><b data-en="Composition vs Inheritance"
+                            data-ar="Composition ضد Inheritance">Composition vs Inheritance</b></a>
+                    <a class="toc__link" href="#s4"><span>04</span><b data-en="Unidirectional Data Flow"
+                            data-ar="تدفّق البيانات باتجاه واحد">Unidirectional Data Flow</b></a>
+                    <a class="toc__link" href="#s5"><span>05</span><b data-en="Composition Life Cycle"
+                            data-ar="دورة حياة الـ Composition">Composition Life Cycle</b></a>
+                    <a class="toc__link" href="#s6"><span>06</span><b data-en="ComponentActivity &amp; @Preview"
+                            data-ar="ComponentActivity و @Preview">ComponentActivity &amp; @Preview</b></a>
+                    <a class="toc__link" href="#s7"><span>07</span><b data-en="Building Blocks &amp; Layouts"
+                            data-ar="الـ Building Blocks والـ Layouts">Building Blocks &amp; Layouts</b></a>
+                    <a class="toc__link" href="#s8"><span>08</span><b data-en="State &amp; State Hoisting"
+                            data-ar="الـ State والـ State Hoisting">State &amp; State Hoisting</b></a>
+                    <a class="toc__link" href="#s9"><span>09</span><b data-en="Process Death &amp; rememberSaveable"
+                            data-ar="موت العملية و rememberSaveable">Process Death &amp; rememberSaveable</b></a>
+                    <a class="toc__link" href="#s10"><span>10</span><b data-en="Stability &amp; Performance"
+                            data-ar="الـ Stability والأداء">Stability &amp; Performance</b></a>
+                    <a class="toc__link" href="#s11"><span>11</span><b data-en="Skippable, @Stable &amp; @Immutable"
+                            data-ar="Skippable و @Stable و @Immutable">Skippable, @Stable &amp; @Immutable</b></a>
+                    <a class="toc__link" href="#s12"><span>12</span><b data-en="The key in LazyColumn &amp; Callbacks"
+                            data-ar="الـ key في LazyColumn والـ Callbacks">The key in LazyColumn &amp; Callbacks</b></a>
+                    <a class="toc__link" href="#s13"><span>13</span><b data-en="CompositionLocalProvider"
+                            data-ar="الـ CompositionLocalProvider">CompositionLocalProvider</b></a>
+                    <a class="toc__link" href="#s14"><span>14</span><b data-en="Side Effects &amp; LaunchedEffect"
+                            data-ar="الـ Side Effects والـ LaunchedEffect">Side Effects &amp; LaunchedEffect</b></a>
+                </nav>
+            </aside>
+
+            <!-- Content -->
+            <main class="cmain">
+
+                <!-- 1 -->
+                <section class="csection reveal" id="s1">
+                    <div class="csection__head">
+                        <span class="csection__num">01</span>
+                        <h2 class="csection__title" data-en="What is Jetpack Compose?"
+                            data-ar="يعني إيه Jetpack Compose؟">What is Jetpack Compose?
+                            <span class="csection__kicker" data-en="The Composable Function"
+                                data-ar="الـ Composable Function">The Composable Function</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="The core building block in Compose is the Composable Function — the thing that draws (renders) the UI on the screen. We mark it with the @Composable annotation so the compiler knows it is not a normal function; it is a Composable that gets special treatment."
+                            data-ar="الـ Building Block الأساسي في الـ Compose هو الـ Composable Function — ودي الحاجة اللي بترسم الـ UI على الشاشة (الـ Render). بنحط فوقيها الـ @Composable annotation علشان الـ Compiler يعرف إنها مش function عادية، دي Composable ليها معاملة خاصة.">
+                            The core <strong>building block</strong> in Compose is the <strong>Composable
+                                Function</strong> — the thing that draws (<span class="ic">renders</span>) the UI on the
+                            screen. We mark it with the <span class="ic">@Composable</span> annotation so the compiler
+                            knows it is not a normal function; it is a Composable that gets special treatment.</p>
+                    </aside>
+
+                    <pre class="code" dir="ltr"><code><span class="c-an">@Composable</span>
+<span class="c-kw">fun</span> <span class="c-fn">ErrorMessage</span>() {
+    <span class="c-ty">Text</span>(<span class="c-str">"Something went wrong"</span>)
+}</code></pre>
+
+                    <h3 class="block-title" data-en="Rules of a Composable function"
+                        data-ar="قواعد الـ Composable Function">Rules of a Composable function</h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Rule" data-ar="القاعدة">Rule</th>
+                                    <th data-en="What it means" data-ar="معناها">What it means</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="Capital letter" data-ar="حرف كبير">Capital letter</td>
+                                    <td data-en="Written like any function but starts with a Capital letter — exactly like a class — e.g. ErrorMessage() and FavoriteIcon()."
+                                        data-ar="بتتكتب زي أي function عادية، لكن بتبدأ بحرف Capital — زي الكلاس بالظبط — مثلًا ErrorMessage() و FavoriteIcon().">
+                                        Written like any function but starts with a <strong>Capital</strong> letter —
+                                        exactly like a class — e.g. <span class="ic">ErrorMessage()</span> and <span
+                                            class="ic">FavoriteIcon()</span>.</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="Nesting" data-ar="التداخل">Nesting</td>
+                                    <td data-en="A Composable can call another Composable inside it (composition / nesting)."
+                                        data-ar="الـ Composable ممكن تنادي على Composable تانية جوّاها (تركيب / تداخل).">
+                                        A Composable can call another Composable inside it (composition / nesting).</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="Public" data-ar="Public">Public</td>
+                                    <td data-en="Usually public so you can use it in more than one place — that gives us Reusability."
+                                        data-ar="بتبقى public علشان تقدر تستخدمها في أكتر من مكان — وده اللي بيدّينا الـ Reusability.">
+                                        Usually <span class="ic">public</span> so you can use it in more than one place
+                                        — that gives us <strong>Reusability</strong>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 2 -->
+                <section class="csection reveal" id="s2">
+                    <div class="csection__head">
+                        <span class="csection__num">02</span>
+                        <h2 class="csection__title" data-en="XML vs Compose" data-ar="XML ضد Compose">XML vs Compose
+                            <span class="csection__kicker" data-en="Imperative vs Declarative paradigm"
+                                data-ar="الأسلوب الأمري ضد التصريحي">Imperative vs Declarative paradigm</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="Before Compose we built the UI with XML (the View System) — the old way. Jetpack Compose came to solve its problems, and the core difference is the paradigm (the way of thinking):"
+                        data-ar="قبل الـ Compose كنا بنبني الواجهة بالـ XML (الـ View System) — ودي الطريقة القديمة. الـ Jetpack Compose جه يحل مشاكلها، والفرق الجوهري في الـ Paradigm (أسلوب التفكير):">
+                        Before Compose we built the UI with <strong>XML (the View System)</strong> — the old way.
+                        Jetpack Compose came to solve its problems, and the core difference is the
+                        <strong>paradigm</strong> (the way of thinking):</p>
+
+                    <div class="flow">
+                        <span class="flow__box">View System / XML</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Imperative Paradigm</span>
+                    </div>
+                    <div class="flow">
+                        <span class="flow__box flow__box--accent">Jetpack Compose</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box flow__box--accent">Declarative Paradigm</span>
+                    </div>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Declarative (Compose)" data-ar="التصريحي (Compose)">Declarative
+                                        (Compose)</th>
+                                    <th data-en="Imperative (XML)" data-ar="الأمري (XML)">Imperative (XML)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="You describe the UI based on the current State — you never grab an element by hand to edit it."
+                                        data-ar="بتوصف الـ UI على حسب الـ State الحالي — مش بتمسك العنصر بإيدك وتعدّله.">
+                                        You describe the UI based on the current <strong>State</strong> — you never grab
+                                        an element by hand to edit it.</td>
+                                    <td data-en="You grab the View yourself and edit it with getters / setters (getText / setText)."
+                                        data-ar="بتمسك الـ View بنفسك وتعدّل عليه بالـ getter / setter (زي getText / setText).">
+                                        You grab the View yourself and edit it with getters / setters (<span
+                                            class="ic">getText</span> / <span class="ic">setText</span>).</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="Stateless by default — the View holds no saved state, and the UI is a Tree that gets re-created when the State changes."
+                                        data-ar="Stateless by default — الـ View مالوش حالة محفوظة، والـ UI عبارة عن Tree بيتعمله Re-create مع تغيّر الـ State.">
+                                        <strong>Stateless by default</strong> — the View holds no saved state, and the
+                                        UI is a <strong>Tree</strong> that gets re-created when the State changes.</td>
+                                    <td data-en="The View is Stateful by default — the element holds its own state inside."
+                                        data-ar="الـ View بيكون Stateful by default — العنصر ماسك حالته جوّاه.">
+                                        The View is <strong>Stateful by default</strong> — the element holds its own
+                                        state inside.</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="Relies on the Composition pattern — a “Has a” relation."
+                                        data-ar="بيعتمد على الـ Composition Pattern — علاقة «Has a».">
+                                        Relies on the <strong>Composition</strong> pattern — a <em>Has a</em> relation.
+                                    </td>
+                                    <td data-en="Relies on Inheritance — an “Is a” relation."
+                                        data-ar="بيعتمد على الـ Inheritance — علاقة «Is a».">
+                                        Relies on <strong>Inheritance</strong> — an <em>Is a</em> relation.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 3 -->
+                <section class="csection reveal" id="s3">
+                    <div class="csection__head">
+                        <span class="csection__num">03</span>
+                        <h2 class="csection__title" data-en="Composition vs Inheritance"
+                            data-ar="Composition ضد Inheritance">Composition vs Inheritance
+                            <span class="csection__kicker" data-en="Has a / Is a" data-ar="Has a / Is a">Has a / Is
+                                a</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="Compose uses Composition (a Has-a relation): the element is made up of other elements nested inside it."
+                        data-ar="الـ Compose بيستخدم الـ Composition (علاقة Has a): العنصر مُكوَّن من عناصر تانية جوّاه.">
+                        Compose uses <strong>Composition</strong> (a <em>Has-a</em> relation): the element is made up of
+                        other elements nested inside it.</p>
+
+                    <div class="flow">
+                        <span class="flow__box flow__box--accent">Button( Text(), Image() )</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Button «Has a» Text &amp; Image</span>
+                    </div>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="Why it wins"
+                                data-ar="ليه ده أحسن">Why it wins</span></p>
+                        <p data-en="Customization becomes easy: want a button with an image and a word? Just nest a Text and an Image inside it."
+                            data-ar="الـ Customization بقت أسهل: عايز زرار فيه صورة وكلمة؟ بتركّب جوّاه Text و Image وخلاص.">
+                            Customization becomes easy: want a button with an image and a word? Just nest a <span
+                                class="ic">Text</span> and an <span class="ic">Image</span> inside it.</p>
+                    </aside>
+
+                    <p data-en="XML on the other hand uses Inheritance (an Is-a relation): the element inherits from another element."
+                        data-ar="الـ XML على الناحية التانية بيستخدم الـ Inheritance (علاقة Is a): العنصر بيورّث من عنصر تاني.">
+                        XML on the other hand uses <strong>Inheritance</strong> (an <em>Is-a</em> relation): the element
+                        inherits from another element.</p>
+
+                    <pre class="code" dir="ltr"><code><span class="c-ty">ImageButton</span> <span class="c-kw">extends</span> <span class="c-ty">ImageView</span> <span class="c-kw">extends</span> <span class="c-ty">View</span>
+<span class="c-ty">Button</span>      <span class="c-kw">extends</span> <span class="c-ty">TextView</span>  <span class="c-kw">extends</span> <span class="c-ty">View</span></code></pre>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="The problem"
+                                data-ar="المشكلة">The problem</span></p>
+                        <p data-en="With inheritance, customization gets harder — a different look usually means a Custom Layout and a lot of effort."
+                            data-ar="مع الوراثة الـ Customization بيبقى أصعب — ولو عايز شكل مختلف غالبًا هتحتاج Custom Layout وتعب كتير.">
+                            With inheritance, customization gets harder — a different look usually means a
+                            <strong>Custom Layout</strong> and a lot of effort.</p>
+                    </aside>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="Where this leads"
+                                data-ar="بيوصلنا لإيه">Where this leads</span></p>
+                        <p data-en="This philosophy leads to an important principle called Unidirectional Data Flow — data flows in one direction. That is the next lesson."
+                            data-ar="خلاصة الفلسفة دي بتوصلنا لمبدأ مهم اسمه Unidirectional Data Flow — البيانات بتتدفّق في اتجاه واحد. وده الدرس الجاي.">
+                            This philosophy leads to an important principle called <strong>Unidirectional Data
+                                Flow</strong> — data flows in one direction. That is the next lesson.</p>
+                    </aside>
+                </section>
+
+                <!-- 4 -->
+                <section class="csection reveal" id="s4">
+                    <div class="csection__head">
+                        <span class="csection__num">04</span>
+                        <h2 class="csection__title" data-en="Unidirectional Data Flow"
+                            data-ar="تدفّق البيانات باتجاه واحد">Unidirectional Data Flow
+                            <span class="csection__kicker" data-en="State down, events up"
+                                data-ar="الـ State بينزل والـ Events بتطلع">State down, events up</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="The flow in Compose moves in one fixed direction:"
+                        data-ar="الـ Flow في الـ Compose بيمشي في اتجاه واحد ثابت:">The flow in Compose moves in
+                        <strong>one fixed direction</strong>:</p>
+
+                    <div class="flow">
+                        <span class="flow__box flow__box--accent">State</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box" data-en="Composable (draws)" data-ar="Composable (بترسم)">Composable
+                            (draws)</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Event / Callback</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box flow__box--accent" data-en="updates the State"
+                            data-ar="بيحدّث الـ State">updates the State</span>
+                    </div>
+
+                    <p data-en="The Composable takes the State and draws based on it — and it is itself Stateless (it does not hold the state). When the State changes, only the affected part gets re-created (Recomposed). This is the opposite of the View System, which re-creates more than it needs to — and that is expensive."
+                        data-ar="الـ Composable بياخد الـ State وبيرسم على أساسه — وهو نفسه Stateless (مش ماسك الحالة). لما الـ State يتغيّر، الجزء المتأثر بس هو اللي بيتعمله Re-create (يعني Recompose). ده عكس الـ View System اللي بيعمل Re-create لحاجات أكتر من اللازم — وده مكلّف.">
+                        The Composable takes the State and draws based on it — and it is itself
+                        <strong>Stateless</strong> (it does not hold the state). When the State changes, <strong>only
+                            the affected part</strong> gets re-created (Recomposed). This is the opposite of the View
+                        System, which re-creates more than it needs to — and that is expensive.</p>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="The idea"
+                                data-ar="الفكرة">The idea</span></p>
+                        <p data-en="Keep the State in one place (like a ViewModel) and let the Composable just read from it. Data comes in from the outside, and no element randomly changes another element's state."
+                            data-ar="خلّي الـ State جوّه مكان واحد (زي الـ ViewModel)، والـ Composable يقرأ منه بس. كده الداتا داخلة من برّه ومافيش عنصر بيغيّر حالة عنصر تاني عشوائي.">
+                            Keep the State in <strong>one place</strong> (like a <span class="ic">ViewModel</span>) and
+                            let the Composable just read from it. Data comes in from the outside, and no element
+                            randomly changes another element's state.</p>
+                    </aside>
+                </section>
+
+                <!-- 5 -->
+                <section class="csection reveal" id="s5">
+                    <div class="csection__head">
+                        <span class="csection__num">05</span>
+                        <h2 class="csection__title" data-en="Composition Life Cycle"
+                            data-ar="دورة حياة الـ Composition">Composition Life Cycle
+                            <span class="csection__kicker" data-en="Enter · Recompose · Leave"
+                                data-ar="دخول · إعادة رسم · خروج">Enter · Recompose · Leave</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="The Composition is the process of running the Composable functions for the first time to draw the UI, plus doing the State handling."
+                            data-ar="الـ Composition هي عملية تنفيذ الـ Composable functions أول مرة علشان نرسم الـ UI، بالإضافة لعمل الـ State handling.">
+                            The <strong>Composition</strong> is the process of running the Composable functions for the
+                            first time to draw the UI, plus doing the State handling.</p>
+                    </aside>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Phase" data-ar="المرحلة">Phase</th>
+                                    <th data-en="What happens" data-ar="بيحصل إيه">What happens</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Enter the Composition</span></td>
+                                    <td data-en="The first time the Composable is drawn — the UI is set up and the State is created."
+                                        data-ar="أول مرة الـ Composable يترسم — بيتعمل تهيئة للـ UI وإنشاء للـ State.">
+                                        The first time the Composable is drawn — the UI is set up and the State is
+                                        created.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Recomposition</span></td>
+                                    <td data-en="When the State changes — the Composable runs again (without re-creating the State)."
+                                        data-ar="لما الـ State يتغيّر — الـ Composable بيتنفّذ تاني (من غير ما يعمل State من جديد).">
+                                        When the State changes — the Composable runs again (without re-creating the
+                                        State).</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Leave the Composition</span></td>
+                                    <td data-en="When the element disappears from the screen — it is removed from the Composition."
+                                        data-ar="لما العنصر يختفي من الشاشة — بيتشال من الـ Composition.">
+                                        When the element disappears from the screen — it is removed from the
+                                        Composition.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span
+                                data-en="Intelligent Recomposition" data-ar="الـ Recomposition الذكي">Intelligent
+                                Recomposition</span></p>
+                        <p data-en="Compose is smart — it redraws only the changed part, not the whole screen. That keeps the phone's performance good and uses fewer resources."
+                            data-ar="الـ Compose ذكي — بيعيد رسم الجزء المتغيّر بس، مش الشاشة كلها. وده بيحافظ على أداء الموبايل واستهلاك أقل للموارد.">
+                            Compose is smart — it redraws <strong>only the changed part</strong>, not the whole screen.
+                            That keeps the phone's performance good and uses fewer resources.</p>
+                    </aside>
+                </section>
+
+                <!-- 6 -->
+                <section class="csection reveal" id="s6">
+                    <div class="csection__head">
+                        <span class="csection__num">06</span>
+                        <h2 class="csection__title" data-en="ComponentActivity &amp; @Preview"
+                            data-ar="ComponentActivity و @Preview">ComponentActivity &amp; @Preview
+                            <span class="csection__kicker" data-en="Where the Composables live"
+                                data-ar="فين الـ Composables بتعيش">Where the Composables live</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="We build the Composables inside an Activity — but not just any Activity. It must be a ComponentActivity (which AppCompatActivity inherits from), because it has the support needed to build the Composition block."
+                        data-ar="إحنا بنبني الـ Composables جوّه Activity — لكن مش أي Activity. لازم تكون ComponentActivity (اللي بتورّث منها AppCompatActivity)، لأن فيها الدعم المطلوب لبناء الـ Composition Block.">
+                        We build the Composables inside an Activity — but not just any Activity. It must be a
+                        <strong>ComponentActivity</strong> (which <span class="ic">AppCompatActivity</span> inherits
+                        from), because it has the support needed to build the Composition block.</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Difference" data-ar="الفرق">Difference</th>
+                                    <th>ComponentActivity</th>
+                                    <th data-en="AppCompatActivity (old)" data-ar="AppCompatActivity (القديمة)">
+                                        AppCompatActivity (old)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="How it draws" data-ar="طريقة الرسم">How it draws</td>
+                                    <td data-en="Uses setContent { } to place the Composable."
+                                        data-ar="بتستخدم setContent { } علشان تحط الـ Composable.">
+                                        Uses <span class="ic">setContent { }</span> to place the Composable.</td>
+                                    <td data-en="Uses setContentView() with XML."
+                                        data-ar="بتستخدم setContentView() مع XML.">
+                                        Uses <span class="ic">setContentView()</span> with XML.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="block-title" data-en="The @Preview annotation" data-ar="الـ @Preview annotation">The
+                        @Preview annotation</h3>
+                    <p data-en="Want to see the design without running the emulator? Put the @Preview annotation on top of the Composable. And it is flexible:"
+                        data-ar="عايز تشوف شكل الـ design من غير ما تشغّل الـ Emulator؟ حط الـ @Preview annotation فوق الـ Composable. وفيها مرونة:">
+                        Want to see the design without running the emulator? Put the <span class="ic">@Preview</span>
+                        annotation on top of the Composable. And it is flexible:</p>
+
+                    <pre class="code" dir="ltr"><code><span class="c-an">@Preview</span>(device = Devices.<span class="c-ty">NEXUS_X</span>)   <span class="c-cmt">// show it on a specific device</span>
+<span class="c-an">@Composable</span>
+<span class="c-kw">fun</span> <span class="c-fn">MyScreenPreview</span>() {
+    <span class="c-fn">MyScreen</span>()
+}</code></pre>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Option" data-ar="الإمكانية">Option</th>
+                                    <th data-en="What it does" data-ar="بتعمل إيه">What it does</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="Theme" data-ar="الثيم">Theme</td>
+                                    <td data-en="Show the screen in Dark Mode or Light Mode."
+                                        data-ar="تعرض الشاشة في Dark Mode أو Light Mode.">
+                                        Show the screen in <strong>Dark Mode</strong> or <strong>Light Mode</strong>.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-en="Device" data-ar="الجهاز">Device</td>
+                                    <td data-en="Show it on a specific device: device = Devices.NEXUS_X."
+                                        data-ar="تعرضها على جهاز معيّن: device = Devices.NEXUS_X.">
+                                        Show it on a specific device: <span class="ic">device =
+                                            Devices.NEXUS_X</span>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 7 -->
+                <section class="csection reveal" id="s7">
+                    <div class="csection__head">
+                        <span class="csection__num">07</span>
+                        <h2 class="csection__title" data-en="Building Blocks &amp; Layouts"
+                            data-ar="الـ Building Blocks والـ Layouts">Building Blocks &amp; Layouts
+                            <span class="csection__kicker" data-en="The Composer &amp; the main elements"
+                                data-ar="الـ Composer والعناصر الأساسية">The Composer &amp; the main elements</span>
+                        </h2>
+                    </div>
+
+                    <h3 class="block-title" data-en="Main Compose building blocks"
+                        data-ar="الـ Building Blocks الأساسية">Main Compose building blocks</h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Element" data-ar="العنصر">Element</th>
+                                    <th data-en="Its job" data-ar="وظيفته">Its job</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Text</span></td>
+                                    <td data-en="Display text." data-ar="عرض النصوص.">Display text.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">TextField</span></td>
+                                    <td data-en="Take text input from the user." data-ar="إدخال النص من المستخدم.">Take
+                                        text input from the user.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Button</span></td>
+                                    <td data-en="A button." data-ar="زرار.">A button.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Image</span></td>
+                                    <td data-en="An image." data-ar="صورة.">An image.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Layout</span></td>
+                                    <td data-en="Arranges the elements — Box, Row, Column &amp; Constraint."
+                                        data-ar="ترتيب العناصر — Box و Row و Column و Constraint.">
+                                        Arranges the elements — <span class="ic">Box</span>, <span
+                                            class="ic">Row</span>, <span class="ic">Column</span> &amp; <span
+                                            class="ic">Constraint</span>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="The Composer"
+                                data-ar="الـ Composer">The Composer</span></p>
+                        <p data-en="The Composer is the heart that deals with the Composable functions. It injects code, runs at compilation time, and its jobs are: draw the UI on the screen (the root is set by setContent — the Root View), and observe the UI State changes and redraw automatically."
+                            data-ar="الـ Composer هو القلب اللي بيتعامل مع الـ Composable functions. بيعمل Inject للكود، وبيشتغل وقت الـ Compilation، ومهامه: يرسم الـ UI على الشاشة (الجذر بيتحدد بـ setContent — الـ Root View)، ويعمل observe لتغيّر الـ UI State ويعيد الرسم automatically.">
+                            The <strong>Composer</strong> is the heart that deals with the Composable functions. It
+                            injects code, runs at <strong>compilation time</strong>, and its jobs are: draw the UI on
+                            the screen (the root is set by <span class="ic">setContent</span> — the Root View), and
+                            <strong>observe</strong> the UI State changes and redraw <strong>automatically</strong>.
+                        </p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="The Layouts in detail" data-ar="أنواع الـ Layouts بالتفصيل">The
+                        Layouts in detail</h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th>Layout</th>
+                                    <th data-en="How it arranges" data-ar="بيرتّب إزاي">How it arranges</th>
+                                    <th data-en="XML equivalent" data-ar="المقابل في XML">XML equivalent</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Box</span></td>
+                                    <td data-en="Elements on top of each other — align with Modifier.align(Alignment.Center / Top …)."
+                                        data-ar="عناصر فوق بعض — المحاذاة بـ Modifier.align(Alignment.Center / Top …).">
+                                        Elements on top of each other — align with <span
+                                            class="ic">Modifier.align(Alignment.Center / Top …)</span>.</td>
+                                    <td>RelativeLayout</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Row</span></td>
+                                    <td data-en="Next to each other, horizontally — Horizontal Arrangement (Left / Center / Right)."
+                                        data-ar="بجانب بعض أفقي — Horizontal Arrangement (Left / Center / Right).">
+                                        Next to each other, horizontally — Horizontal Arrangement (Left / Center /
+                                        Right).</td>
+                                    <td>Linear Horizontal</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Column</span></td>
+                                    <td data-en="Under each other, vertically — Vertical Arrangement (Top / Center / Bottom)."
+                                        data-ar="تحت بعض رأسي — Vertical Arrangement (Top / Center / Bottom).">
+                                        Under each other, vertically — Vertical Arrangement (Top / Center / Bottom).
+                                    </td>
+                                    <td>Linear Vertical</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Constraint</span></td>
+                                    <td data-en="Relations between the elements on the screen."
+                                        data-ar="علاقات بين العناصر على الشاشة.">
+                                        Relations between the elements on the screen.</td>
+                                    <td>ConstraintLayout</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="Lazy initialization"
+                                data-ar="الـ Lazy Initialization">Lazy initialization</span></p>
+                        <p data-en="The LazyColumn (like the RecyclerView) makes a Column with vertical scroll and loads only the items that are visible, on demand — better performance for long lists."
+                            data-ar="الـ LazyColumn (زي الـ RecyclerView) بيعمل Column بـ Vertical Scroll وبيحمّل العناصر اللي ظاهرة بس على حسب الحاجة — أداء أفضل للقوائم الطويلة.">
+                            The <span class="ic">LazyColumn</span> (like the <span class="ic">RecyclerView</span>)
+                            makes a Column with vertical scroll and loads <strong>only the items that are
+                                visible</strong>, on demand — better performance for long lists.</p>
+                    </aside>
+                </section>
+
+                <!-- 8 -->
+                <section class="csection reveal" id="s8">
+                    <div class="csection__head">
+                        <span class="csection__num">08</span>
+                        <h2 class="csection__title" data-en="State &amp; State Hoisting"
+                            data-ar="الـ State والـ State Hoisting">State &amp; State Hoisting
+                            <span class="csection__kicker" data-en="Stateful / Stateless"
+                                data-ar="Stateful / Stateless">Stateful / Stateless</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="State is any value that, when it changes, the UI must update and reflect the change."
+                            data-ar="الـ State هو أي قيمة لما تتغيّر، الـ UI لازم يتحدّث ويعكس التغيير.">
+                            <strong>State</strong> is any value that, when it changes, the UI must update and reflect
+                            the change.</p>
+                    </aside>
+
+                    <div class="flow">
+                        <span class="flow__box">User</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Interact</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">UI</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Event</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box flow__box--accent">Update State</span>
+                    </div>
+
+                    <p data-en="We create State like this:" data-ar="بنعمل State كده:">We create State like this:</p>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">var</span> email <span class="c-kw">by</span> <span class="c-fn">remember</span> { <span class="c-fn">mutableStateOf</span>(<span class="c-str">""</span>) }</code></pre>
+
+                    <p data-en="mutableStateOf makes an observable value for the UI State. The Composer observes the State, and the moment it changes, it redraws."
+                        data-ar="الـ mutableStateOf بتعمل قيمة observable للـ UI State. والـ Composer بيعمل observe للـ State، وأول ما يتغيّر بيعيد الرسم.">
+                        <span class="ic">mutableStateOf</span> makes an <strong>observable</strong> value for the UI
+                        State. The Composer observes the State, and the moment it changes, it redraws.</p>
+
+                    <h3 class="block-title" data-en="State Hoisting — Stateful &amp; Stateless"
+                        data-ar="الـ State Hoisting — Stateful و Stateless">State Hoisting — Stateful &amp; Stateless
+                    </h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th>Stateful</th>
+                                    <th>Stateless</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="The Composable holds the State inside it and handles it by itself."
+                                        data-ar="الـ Composable ماسك الـ State جوّاه وبيعمل له handling بنفسه.">
+                                        The Composable holds the State <strong>inside</strong> it and handles it by
+                                        itself.</td>
+                                    <td data-en="The default in Compose — the Composable has no State; it takes it from the Parent."
+                                        data-ar="الـ default في الـ Compose — الـ Composable مالوش State، بياخده من الـ Parent.">
+                                        The <strong>default</strong> in Compose — the Composable has no State; it takes
+                                        it from the <strong>Parent</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="Useful in simple cases like animations."
+                                        data-ar="مفيد في الحالات البسيطة زي الـ Animations.">
+                                        Useful in simple cases like animations.</td>
+                                    <td data-en="It lifts the State up and sends a Callback / delegate to the Parent — that is State Hoisting."
+                                        data-ar="بيرفع الـ State لفوق وبيبعت Callback / delegate للـ Parent — ودي الـ State Hoisting.">
+                                        It lifts the State up and sends a <strong>Callback / delegate</strong> to the
+                                        Parent — that is <strong>State Hoisting</strong>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 9 -->
+                <section class="csection reveal" id="s9">
+                    <div class="csection__head">
+                        <span class="csection__num">09</span>
+                        <h2 class="csection__title" data-en="Process Death &amp; rememberSaveable"
+                            data-ar="موت العملية و rememberSaveable">Process Death &amp; rememberSaveable
+                            <span class="csection__kicker" data-en="System-initiated Process Death"
+                                data-ar="System-initiated Process Death">System-initiated Process Death</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="When the app goes to the background, the system may kill the app process to free resources (memory)."
+                        data-ar="لما التطبيق يروح للـ Background، الـ System ممكن يعمل Kill للـ App Process علشان يوفّر موارد (الذاكرة).">
+                        When the app goes to the <strong>background</strong>, the system may <strong>kill</strong> the
+                        app process to free resources (memory).</p>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="The problem"
+                                data-ar="المشكلة">The problem</span></p>
+                        <p data-en="When the user comes back to the app, it opens fresh and the data they typed is lost. So we need to save the State."
+                            data-ar="لما الـ User يرجع للتطبيق، بيتفتح من جديد وبتضيع البيانات اللي كان كاتبها. علشان كده محتاجين نحفظ الـ State.">
+                            When the user comes back to the app, it opens fresh and the data they typed is
+                            <strong>lost</strong>. So we need to save the State.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="The fix — Saved State handling"
+                        data-ar="الحل — الـ Saved State Handling">The fix — Saved State handling</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">var</span> data <span class="c-kw">by</span> <span class="c-fn">rememberSaveable</span> { <span class="c-fn">mutableStateOf</span>(<span class="c-str">""</span>) }</code></pre>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="How it works"
+                                data-ar="بيشتغل إزاي">How it works</span></p>
+                        <p data-en="rememberSaveable saves the value and restores it after Process Death (like onSaveInstanceState). It works like SharedPreferences but it is lightweight caching, suitable for small (lite-weight) items only."
+                            data-ar="الـ rememberSaveable بيحفظ القيمة وبيرجّعها بعد الـ Process Death (زي onSaveInstanceState). بيشتغل زي SharedPreferences لكنه Caching خفيف، مناسب للحاجات الصغيرة (lite-weight items) بس.">
+                            <span class="ic">rememberSaveable</span> saves the value and restores it after Process
+                            Death (like <span class="ic">onSaveInstanceState</span>). It works like
+                            SharedPreferences but it is lightweight <strong>caching</strong>, suitable for small
+                            (lite-weight) items only.</p>
+                    </aside>
+                </section>
+
+                <!-- 10 -->
+                <section class="csection reveal" id="s10">
+                    <div class="csection__head">
+                        <span class="csection__num">10</span>
+                        <h2 class="csection__title" data-en="Stability &amp; Performance"
+                            data-ar="الـ Stability والأداء">Stability &amp; Performance
+                            <span class="csection__kicker" data-en="Stable vs Non-Stable"
+                                data-ar="Stable ضد Non-Stable">Stable vs Non-Stable</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="To boost Compose performance we need to understand Stability — because if Recomposition runs for things that do not need it, that hurts performance. Compose splits data into two kinds, and based on them it decides whether to Recompose or not:"
+                        data-ar="علشان نحسّن أداء الـ Compose لازم نفهم الـ Stability — لأن الـ Recomposition لو اتعمل لحاجات مش محتاجاه، ده بيضرب الأداء. الـ Compose بيقسم الداتا لنوعين وبيقرّر بيهم يعمل Recompose ولا لأ:">
+                        To boost Compose performance we need to understand <strong>Stability</strong> — because if
+                        Recomposition runs for things that do not need it, that hurts performance. Compose splits data
+                        into two kinds, and based on them it decides whether to Recompose or not:</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Stable ✔" data-ar="Stable ✔">Stable ✔</th>
+                                    <th data-en="Non-Stable ✘" data-ar="Non-Stable ✘">Non-Stable ✘</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="Immutable — the value is fixed and never changes, so Compose is confident about it. Or it is mutable but Compose is aware of any change (like mutableStateOf)."
+                                        data-ar="Immutable — قيمته ثابتة مش بتتغيّر، فالـ Compose مطمئن ليها. أو Mutable لكن الـ Compose واخد باله من أي تغيير (زي mutableStateOf).">
+                                        <strong>Immutable</strong> — the value is fixed and never changes, so Compose
+                                        is confident about it. Or it is mutable but Compose is aware of any change
+                                        (like <span class="ic">mutableStateOf</span>).</td>
+                                    <td data-en="Mutable — the value changes and Compose does not know when it changed."
+                                        data-ar="Mutable — قيمته بتتغيّر والـ Compose مش عارف إمتى اتغيّرت.">
+                                        <strong>Mutable</strong> — the value changes and Compose does not know when it
+                                        changed.</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="If the value will not change — Compose skips the Recompose (Skip)."
+                                        data-ar="لو القيمة مش هتتغيّر — الـ Compose بيتخطى الـ Recompose (يعمل Skip).">
+                                        If the value will not change — Compose <strong>skips</strong> the Recompose.
+                                    </td>
+                                    <td data-en="If it is not sure about the value — it Recomposes for no reason (wasted performance)."
+                                        data-ar="لو مش متأكد من القيمة — بيعمل Recompose من غير داعي (تبذير أداء).">
+                                        If it is not sure about the value — it Recomposes <strong>for no
+                                            reason</strong> (wasted performance).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="block-title" data-en="A practical example — the Stable Screen"
+                        data-ar="مثال عملي — الـ Stable Screen">A practical example — the Stable Screen</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-cmt">// the var makes the class mutable ⟶ unstable</span>
+<span class="c-kw">data class</span> <span class="c-ty">Person</span>(<span class="c-kw">var</span> name: <span class="c-ty">String</span>)   <span class="c-cmt">// change it to val to make it Immutable</span>
+
+<span class="c-an">@Composable</span>
+<span class="c-kw">fun</span> <span class="c-fn">FirstScreen</span>() {
+    <span class="c-kw">val</span> person = <span class="c-ty">Person</span>(name = <span class="c-str">"Ahmed"</span>)
+    <span class="c-kw">var</span> check <span class="c-kw">by</span> <span class="c-fn">remember</span> { <span class="c-fn">mutableStateOf</span>(<span class="c-kw">false</span>) }
+
+    <span class="c-ty">Row</span> {
+        <span class="c-ty">Text</span>(text = person.name)
+        <span class="c-ty">CheckBox</span>(
+            checked = check,
+            onCheckedChange = { check = it }
+        )
+    }
+}</code></pre>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="The question"
+                                data-ar="السؤال">The question</span></p>
+                        <p data-en="Why does the Text sometimes Recompose with the CheckBox even though it has no reason to? Because the model has a var (mutable values), so Compose is not sure — it treats it as not Skippable. The fix: make the values val (Immutable) so it becomes Skippable and avoids the extra Recompose."
+                            data-ar="ليه ساعات الـ Text بيعمل Recompose مع الـ CheckBox رغم إن مالوش لازمة؟ السبب إن الـ Model فيه var (قيم mutable)، فالـ Compose مش متأكد — فبيعتبره مش Skippable. الحل: خلّي القيم val (Immutable) علشان يبقى Skippable ويتجنّب الـ Recompose الزائد.">
+                            Why does the <span class="ic">Text</span> sometimes Recompose with the CheckBox even though
+                            it has no reason to? Because the model has a <span class="ic">var</span> (mutable values),
+                            so Compose is not sure — it treats it as <strong>not Skippable</strong>. The fix: make the
+                            values <span class="ic">val</span> (Immutable) so it becomes Skippable and avoids the extra
+                            Recompose.</p>
+                    </aside>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="The Layout Inspector"
+                                data-ar="الـ Layout Inspector">The Layout Inspector</span></p>
+                        <p data-en="To check what is actually being Recomposed, use the Layout Inspector in Android Studio: Tools ⟶ Layout Inspector ⟶ run the emulator then run the application, and you will see which elements are Recomposing."
+                            data-ar="علشان تتأكد إيه اللي بيتعمل له Recompose فعلًا، استخدم الـ Layout Inspector في Android Studio: ‏Tools ⟶ Layout Inspector ⟶ شغّل الـ Emulator وبعدين شغّل التطبيق، وهتشوف العناصر اللي بتعمل Recompose.">
+                            To check what is actually being Recomposed, use the <strong>Layout Inspector</strong> in
+                            Android Studio: <span class="ic">Tools ⟶ Layout Inspector ⟶ run the emulator</span> then
+                            run the application, and you will see which elements are Recomposing.</p>
+                    </aside>
+                </section>
+
+                <!-- 11 -->
+                <section class="csection reveal" id="s11">
+                    <div class="csection__head">
+                        <span class="csection__num">11</span>
+                        <h2 class="csection__title" data-en="Skippable, @Stable &amp; @Immutable"
+                            data-ar="Skippable و @Stable و @Immutable">Skippable, @Stable &amp; @Immutable
+                            <span class="csection__kicker" data-en="The Immutable rule &amp; the instability fixes"
+                                data-ar="قاعدة الـ Immutable وحلول الـ Instability">The Immutable rule &amp; the
+                                instability fixes</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="The rule"
+                                data-ar="القاعدة">The rule</span></p>
+                        <p data-en="Any Immutable value — Compose marks it as Skippable. The compiler then knows the value will not change and will not create a new object for it. Stable means: if the value changes, Compose stays aware of it and deals with it correctly."
+                            data-ar="أي قيمة Immutable — الـ Compose بيعلّم عليها Skippable. ساعتها الـ Compiler بيعرف إن القيمة مش هتتغيّر، ومش هيعمل لها object جديد. والـ Stable معناها: القيمة لو اتغيّرت الـ Compose بيبقى عارف، فبيتعامل معاها صح.">
+                            Any <strong>Immutable</strong> value — Compose marks it as <strong>Skippable</strong>. The
+                            compiler then knows the value will not change and will not create a new object for it.
+                            <strong>Stable</strong> means: if the value changes, Compose stays aware of it and deals
+                            with it correctly.</p>
+                    </aside>
+
+                    <div class="flow">
+                        <span class="flow__box">Immutable</span>
+                        <span class="flow__arrow">⟵</span>
+                        <span class="flow__box flow__box--accent">Skippable</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Mutable but Stable</span>
+                    </div>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="The List problem"
+                                data-ar="مشكلة الـ List">The List problem</span></p>
+                        <p data-en="If you have a List of String inside the Composable, even if it is fixed, Compose treats it as not Immutable — because the List type is itself an interface that could have a mutable implementation behind it."
+                            data-ar="لو عندك List من String داخل الـ Composable، حتى لو هي ثابتة، الـ Compose بيعتبرها غير Immutable — لأن النوع List أصله interface ممكن يكون وراه implementation قابل للتغيير.">
+                            If you have a <span class="ic">List&lt;String&gt;</span> inside the Composable, even if it
+                            is fixed, Compose treats it as <strong>not Immutable</strong> — because the List type is
+                            itself an <strong>interface</strong> that could have a mutable implementation behind it.
+                        </p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="The fix — reassure Compose with annotations"
+                        data-ar="الحل — نطمّن الـ Compose بالـ annotations">The fix — reassure Compose with annotations
+                    </h3>
+                    <pre class="code" dir="ltr"><code><span class="c-an">@Immutable</span>
+<span class="c-kw">data class</span> <span class="c-ty">Person</span>(<span class="c-kw">val</span> name: <span class="c-ty">List&lt;String&gt;</span>)
+
+<span class="c-cmt">// or</span>
+<span class="c-an">@Stable</span>
+<span class="c-kw">data class</span> <span class="c-ty">Person</span>(<span class="c-cmt">/* ... */</span>)</code></pre>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th>@Immutable</th>
+                                    <th>@Stable</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="Guarantees to Compose that the values are completely fixed and will never change."
+                                        data-ar="بتأكّد للـ Compose إن القيم ثابتة تمامًا مش هتتغيّر أبدًا.">
+                                        Guarantees to Compose that the values are <strong>completely fixed</strong> and
+                                        will never change.</td>
+                                    <td data-en="A bit broader: the values can change, but Compose will detect the change correctly."
+                                        data-ar="أوسع شوية: القيم ممكن تتغيّر، لكن الـ Compose هيتعرّف على التغيير صح.">
+                                        A bit broader: the values <strong>can change</strong>, but Compose will detect
+                                        the change correctly.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="block-title" data-en="Instability fixes — the checklist"
+                        data-ar="حلول الـ Instability — الخطوات">Instability fixes — the checklist</h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Area" data-ar="المكان">Area</th>
+                                    <th data-en="The fix" data-ar="الحل">The fix</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="① Parameters" data-ar="① الـ Parameters">① Parameters</td>
+                                    <td data-en="Any var (mutable) that does not need to change — convert it to val (Immutable)."
+                                        data-ar="أي var (mutable) مش محتاج تغيير — حوّله لـ val (Immutable).">
+                                        Any <span class="ic">var</span> (mutable) that does not need to change —
+                                        convert it to <span class="ic">val</span> (Immutable).</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="② Collections" data-ar="② الـ Collections">② Collections</td>
+                                    <td data-en="By default Compose treats List, Set &amp; Map as Unstable. Use them with @Stable or @Immutable, or use kotlinx.collections.immutable."
+                                        data-ar="بشكل افتراضي الـ Compose بيعتبر List و Set و Map حاجات Unstable. استخدم معاها @Stable أو @Immutable، أو استخدم kotlinx.collections.immutable.">
+                                        By default Compose treats <span class="ic">List</span>, <span
+                                            class="ic">Set</span> &amp; <span class="ic">Map</span> as
+                                        <strong>Unstable</strong>. Use them with <span class="ic">@Stable</span> or
+                                        <span class="ic">@Immutable</span>, or use <span
+                                            class="ic">kotlinx.collections.immutable</span>.</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="③ remember (caching)" data-ar="③ الـ remember (تخزين مؤقت)">③ remember
+                                        (caching)</td>
+                                    <td data-en="Heavy computations inside the Composable (like sortedBy) go inside remember so they are not recomputed on every Recomposition."
+                                        data-ar="العمليات الحسابية التقيلة جوّه الـ Composable (زي sortedBy) بنحطها جوّه remember علشان ماتتحسبش من جديد مع كل Recomposition.">
+                                        Heavy computations inside the Composable (like <span
+                                            class="ic">sortedBy</span>) go inside <span class="ic">remember</span> so
+                                        they are not recomputed on every Recomposition.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <pre class="code" dir="ltr"><code><span class="c-cmt">// ❌ wrong: sorts on every Recomposition</span>
+<span class="c-ty">LazyColumn</span> { <span class="c-fn">items</span>( contacts.<span class="c-fn">sortedBy</span> { it.name } ) }
+
+<span class="c-cmt">// ✔ correct: computed once and cached</span>
+<span class="c-kw">val</span> sortedList <span class="c-kw">by</span> <span class="c-fn">remember</span> { contacts.<span class="c-fn">sortedBy</span> { it.name } }
+<span class="c-ty">LazyColumn</span> { <span class="c-fn">items</span>(sortedList) }</code></pre>
+                </section>
+
+                <!-- 12 -->
+                <section class="csection reveal" id="s12">
+                    <div class="csection__head">
+                        <span class="csection__num">12</span>
+                        <h2 class="csection__title" data-en="The key in LazyColumn &amp; Callbacks"
+                            data-ar="الـ key في LazyColumn والـ Callbacks">The key in LazyColumn &amp; Callbacks
+                            <span class="csection__kicker" data-en="Recompose only what changed"
+                                data-ar="اعمل Recompose للي اتغيّر بس">Recompose only what changed</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="The problem"
+                                data-ar="المشكلة">The problem</span></p>
+                        <p data-en="The LazyColumn Recomposes the whole list if one item changes — and that is expensive."
+                            data-ar="الـ LazyColumn بيعمل Recompose للـ list كلها لو اتغيّر عنصر واحد — وده مكلّف.">
+                            The <span class="ic">LazyColumn</span> Recomposes the <strong>whole list</strong> if one
+                            item changes — and that is expensive.</p>
+                    </aside>
+
+                    <p data-en="The fix is to give each item a unique key, so Compose knows exactly which element changed and Recomposes only that one:"
+                        data-ar="الحل إننا ندّي كل item مفتاح key فريد، علشان الـ Compose يعرف العنصر اللي اتغيّر بالظبط ويعمل Recompose ليه هو بس:">
+                        The fix is to give each item a unique <strong>key</strong>, so Compose knows exactly which
+                        element changed and Recomposes only that one:</p>
+
+                    <pre class="code" dir="ltr"><code><span class="c-ty">LazyColumn</span> {
+    <span class="c-fn">items</span>(
+        items = list,
+        key = { it.id }   <span class="c-cmt">// a unique object-id per element</span>
+    ) { item -&gt;
+        <span class="c-fn">ContactRow</span>(item)
+    }
+}</code></pre>
+
+                    <h3 class="block-title" data-en="Callbacks (lambdas)" data-ar="الـ Callbacks (lambdas)">Callbacks
+                        (lambdas)</h3>
+                    <p data-en="If you pass a callback (lambda) as a parameter to a Composable, be careful — it might get re-created on every Recomposition. Use remember for callbacks whose result is fixed."
+                        data-ar="لو بتمرّر callback (lambda) كـ parameter لـ Composable، خلّي بالك — ممكن يتعمل له إنشاء من جديد مع كل Recomposition. استخدم remember للـ callbacks اللي نتيجتها ثابتة.">
+                        If you pass a <strong>callback</strong> (lambda) as a parameter to a Composable, be careful —
+                        it might get re-created on every Recomposition. Use <span class="ic">remember</span> for
+                        callbacks whose result is fixed.</p>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="One principle"
+                                data-ar="مبدأ واحد">One principle</span></p>
+                        <p data-en="All of this goes back to one principle: Single Flow Direction — data flows one way, and events come back as callbacks."
+                            data-ar="كل ده بيرجع لمبدأ واحد: Single Flow Direction — البيانات بتمشي في اتجاه واحد، والأحداث بترجع كـ callbacks.">
+                            All of this goes back to one principle: <strong>Single Flow Direction</strong> — data flows
+                            one way, and events come back as callbacks.</p>
+                    </aside>
+                </section>
+
+                <!-- 13 -->
+                <section class="csection reveal" id="s13">
+                    <div class="csection__head">
+                        <span class="csection__num">13</span>
+                        <h2 class="csection__title" data-en="CompositionLocalProvider"
+                            data-ar="الـ CompositionLocalProvider">CompositionLocalProvider
+                            <span class="csection__kicker" data-en="No more parameter drilling"
+                                data-ar="من غير تمرير parameters في كل مستوى">No more parameter drilling</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="Sometimes you have a value you want to pass to a Composable that is nested deep down, and it would not make sense to pass it as a parameter through every function along the way. That is where the CompositionLocalProvider comes in."
+                        data-ar="أحيانًا بتبقى عندك قيمة (Value) عايز توصّلها لـ Composable function جوّه جوّه (متداخلة عميق)، ومايكونش منطقي تمرّرها كـ Parameter في كل function في الطريق. هنا بييجي دور الـ CompositionLocalProvider.">
+                        Sometimes you have a value you want to pass to a Composable that is <strong>nested deep
+                            down</strong>, and it would not make sense to pass it as a parameter through every function
+                        along the way. That is where the <span class="ic">CompositionLocalProvider</span> comes in.</p>
+
+                    <h3 class="block-title" data-en="Steps to use it" data-ar="خطوات الاستخدام">Steps to use it</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-cmt">// 1) define the Local</span>
+<span class="c-kw">val</span> LocalSpacing = <span class="c-fn">compositionLocalOf</span> { <span class="c-kw">false</span> }
+
+<span class="c-cmt">// 2) wrap the first Composable with the Provider and give it a value</span>
+<span class="c-ty">CompositionLocalProvider</span>(LocalSpacing <span class="c-kw">provides</span> <span class="c-kw">true</span>) {
+    <span class="c-fn">MyFun</span>()
+}
+
+<span class="c-cmt">// 3) read the value inside any nested Composable</span>
+<span class="c-kw">val</span> isSpacing = LocalSpacing.current</code></pre>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The benefit"
+                                data-ar="الفايدة">The benefit</span></p>
+                        <p data-en="The value is now available to any Composable function under the Provider, without passing it manually at every level."
+                            data-ar="القيمة بقت متاحة لأي Composable function تحت الـ Provider، من غير ما تمرّرها يدويًا في كل level.">
+                            The value is now available to <strong>any Composable function under the Provider</strong>,
+                            without passing it manually at every level.</p>
+                    </aside>
+                </section>
+
+                <!-- 14 -->
+                <section class="csection reveal" id="s14">
+                    <div class="csection__head">
+                        <span class="csection__num">14</span>
+                        <h2 class="csection__title" data-en="Side Effects &amp; LaunchedEffect"
+                            data-ar="الـ Side Effects والـ LaunchedEffect">Side Effects &amp; LaunchedEffect
+                            <span class="csection__kicker" data-en="remember vs rememberUpdatedState &amp; the key"
+                                data-ar="remember ضد rememberUpdatedState والـ key">remember vs rememberUpdatedState
+                                &amp; the key</span>
+                        </h2>
+                    </div>
+
+                    <h3 class="block-title" data-en="remember vs rememberUpdatedState"
+                        data-ar="remember ضد rememberUpdatedState">remember vs rememberUpdatedState</h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th>remember</th>
+                                    <th>rememberUpdatedState</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="Works internally inside the Composable — it saves the State and preserves it across Recomposition (it is not re-created)."
+                                        data-ar="بيشتغل بشكل internal جوّه الـ Composable — بيحفظ الـ State ويحافظ عليه عبر الـ Recomposition (مش بيتعمل له إنشاء من جديد).">
+                                        Works <strong>internally</strong> inside the Composable — it saves the State
+                                        and preserves it across Recomposition (it is not re-created).</td>
+                                    <td data-en="Deals with State coming from the outside (external) — it keeps the updated value available inside long-running operations without restarting them."
+                                        data-ar="بيتعامل مع State جاي من برّه (external) — بيخلّي القيمة المحدّثة متاحة جوّه العمليات طويلة الأمد من غير ما يعيد تشغيلها.">
+                                        Deals with State coming from the <strong>outside</strong> (external) — it keeps
+                                        the updated value available inside long-running operations without restarting
+                                        them.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <pre class="code" dir="ltr"><code><span class="c-an">@Composable</span>
+<span class="c-kw">fun</span> <span class="c-fn">Print</span>(input: <span class="c-ty">Int</span>) {
+    <span class="c-kw">val</span> number <span class="c-kw">by</span> <span class="c-fn">rememberUpdatedState</span>(input)
+    <span class="c-cmt">// if input changes from outside, Print will see the latest value</span>
+    <span class="c-fn">Println</span>(<span class="c-str">"New number = "</span> + number)
+}</code></pre>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="Why it matters"
+                                data-ar="ليه ده مهم">Why it matters</span></p>
+                        <p data-en="If you use a plain remember with a long side effect, it might keep seeing the old value. rememberUpdatedState ensures the side effect (like Print / LaunchedEffect) sees the newest State without restarting."
+                            data-ar="لو استخدمت remember عادي مع side effect طويل، ممكن يفضل شايف القيمة القديمة. الـ rememberUpdatedState بيضمن إن الـ side effect (زي Print / LaunchedEffect) يشوف أحدث State من غير ما يعيد التشغيل.">
+                            If you use a plain <span class="ic">remember</span> with a long side effect, it might keep
+                            seeing the <strong>old value</strong>. <span class="ic">rememberUpdatedState</span> ensures
+                            the side effect (like Print / LaunchedEffect) sees the newest State without restarting.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="remember vs rememberSaveable"
+                        data-ar="remember ضد rememberSaveable">remember vs rememberSaveable</h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th>remember</th>
+                                    <th>rememberSaveable</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="Preserves the State during Recomposition only — it is cleared if a Configuration Change happens."
+                                        data-ar="بيحافظ على الـ State أثناء الـ Recomposition بس — وبيتمسح لو حصل Config Change.">
+                                        Preserves the State during <strong>Recomposition only</strong> — it is cleared
+                                        if a Configuration Change happens.</td>
+                                    <td data-en="Preserves the State even after a Configuration Change (rotation, …) — saves it as a Bundle (like onSaveInstanceState) and restores it."
+                                        data-ar="بيحافظ على الـ State حتى بعد الـ Configuration Change (تدوير الشاشة، …) — بيحفظه كـ Bundle (زي onSaveInstanceState) وبيرجّعه.">
+                                        Preserves the State even after a <strong>Configuration Change</strong>
+                                        (rotation, …) — saves it as a Bundle (like <span
+                                            class="ic">onSaveInstanceState</span>) and restores it.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="block-title" data-en="Side Effect — LaunchedEffect"
+                        data-ar="الـ Side Effect — LaunchedEffect">Side Effect — LaunchedEffect</h3>
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="A Side Effect is anything that happens outside the normal Composable scope (like an API call or a Coroutine). Its most famous tool is LaunchedEffect: it runs a Coroutine tied to the Composable's lifecycle (when it leaves the Composition it is cancelled automatically), and it takes a key that controls when it restarts."
+                            data-ar="الـ Side Effect هو أي حاجة بتحصل برّه نطاق الـ Composable العادي (زي نداء API أو Coroutine). وأشهر أداة ليه هي LaunchedEffect: بيشغّل Coroutine مربوط بدورة حياة الـ Composable (لما يخرج من الـ Composition بيتلغي تلقائيًا)، وبياخد key بيتحكّم إمتى يعيد التشغيل.">
+                            A <strong>Side Effect</strong> is anything that happens outside the normal Composable scope
+                            (like an API call or a Coroutine). Its most famous tool is <span
+                                class="ic">LaunchedEffect</span>: it runs a Coroutine tied to the Composable's
+                            lifecycle (when it leaves the Composition it is cancelled automatically), and it takes a
+                            <strong>key</strong> that controls when it restarts.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="The key of LaunchedEffect — 3 cases"
+                        data-ar="الـ key بتاع LaunchedEffect — 3 حالات">The key of LaunchedEffect — 3 cases</h3>
+
+                    <pre class="code" dir="ltr"><code><span class="c-cmt">// ① key = Unit (constant) — runs only once for the Composable's whole life</span>
+<span class="c-ty">LaunchedEffect</span>(<span class="c-ty">Unit</span>) {
+    <span class="c-cmt">// not affected by any change, unless it leaves the Composition</span>
+}
+
+<span class="c-cmt">// ② key = State / variable — every time it changes, the effect restarts</span>
+<span class="c-ty">LaunchedEffect</span>(state) {
+    <span class="c-cmt">// depends on that value</span>
+}
+
+<span class="c-cmt">// ③ key = Any (object) — restarts when the object itself changes</span>
+<span class="c-ty">LaunchedEffect</span>(myObject) {
+    <span class="c-cmt">// tied to a specific object</span>
+}</code></pre>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="Summary"
+                                data-ar="الخلاصة">Summary</span></p>
+                        <p data-en="The key is what controls the timing of the LaunchedEffect's restart — constant (once), tied to a State (on every change), or tied to a specific object."
+                            data-ar="الـ key هو اللي بيتحكّم في توقيت إعادة تشغيل الـ LaunchedEffect — ثابت (مرة واحدة)، أو مربوط بـ State (مع كل تغيير)، أو مربوط بـ object معيّن.">
+                            The <strong>key</strong> is what controls the timing of the LaunchedEffect's restart —
+                            constant (once), tied to a State (on every change), or tied to a specific object.</p>
+                    </aside>
+
+                    <div class="cend">
+                        <p class="cend__marks">◆ ◆ ◆</p>
+                        <p class="cend__title"
+                            data-en="That's the full journey — from the Composable function and the declarative paradigm, all the way to Stability, performance, and Side Effects."
+                            data-ar="دي الرحلة الكاملة — من الـ Composable Function والأسلوب التصريحي، لحد الـ Stability والأداء والـ Side Effects.">
+                            That's the full journey — from the Composable function and the declarative paradigm, all
+                            the way to Stability, performance, and Side Effects.</p>
+                        <p class="cend__by" data-en="The end — Ahmed Habib" data-ar="تمت بحمد الله — أحمد حبيب">The end
+                            — Ahmed Habib</p>
+
+                        <div class="cnext">
+                            <a href="presentation-patterns.html" class="btn btn--primary"
+                                data-en="Previous course: Presentation Patterns &amp; Clean Architecture"
+                                data-ar="الكورس السابق: Presentation Patterns & Clean Architecture">Previous course:
+                                Presentation Patterns &amp; Clean Architecture</a>
+                            <a href="../index.html#academy" class="btn btn--ghost" data-en="Back to all courses"
+                                data-ar="الرجوع لكل الكورسات">Back to all courses</a>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <a href="../index.html#home" class="logo logo--sm">
+                <span class="logo__bracket">&lt;</span><span class="logo__text">Ahmed Habib</span><span
+                    class="logo__bracket">/&gt;</span>
+            </a>
+            <p class="footer__copy" data-en="© 2026 Ahmed Habib. All rights reserved."
+                data-ar="© 2026 أحمد حبيب. جميع الحقوق محفوظة.">© 2026 Ahmed Habib. All rights reserved.</p>
+            <p class="footer__loc mono" data-en="6th of October, Egypt" data-ar="السادس من أكتوبر، مصر">6th of October,
+                Egypt</p>
+        </div>
+    </footer>
+
+    <button id="to-top" class="to-top" type="button" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 15-6-6-6 6" />
+        </svg>
+    </button>
+
+    <script src="../assets/js/course.js"></script>
+</body>
+
+</html>

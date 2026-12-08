@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-title-en="Presentation Patterns &amp; Clean Architecture · Ahmed Habib"
+    data-title-ar="Presentation Patterns & Clean Architecture — أحمد حبيب">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation Patterns &amp; Clean Architecture · Ahmed Habib</title>
+    <meta name="description"
+        content="Presentation Patterns &amp; Clean Architecture — a journey from organizing the Presentation Layer (MVC, MVP, MVVM) all the way to a complete Clean Architecture, by Ahmed Habib, Senior Android Developer.">
+    <meta name="keywords"
+        content="Presentation Patterns, Clean Architecture, MVC, MVP, MVVM, ViewModel, UseCase, Separation of Concern, Android, Kotlin, Ahmed Habib, أحمد حبيب">
+    <meta name="author" content="Ahmed Habib">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0b0f17">
+    <link rel="canonical" href="https://ahmedhabib.netlify.app/courses/presentation-patterns.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Ahmed Habib">
+    <meta property="og:title" content="Presentation Patterns &amp; Clean Architecture · Ahmed Habib">
+    <meta property="og:description"
+        content="A journey from organizing the Presentation Layer (MVC, MVP, MVVM) all the way to a complete Clean Architecture, by Ahmed Habib.">
+    <meta property="og:url" content="https://ahmedhabib.netlify.app/courses/presentation-patterns.html">
+    <meta property="og:image" content="https://ahmedhabib.netlify.app/assets/img/profile.jpg">
+    <meta property="article:author" content="Ahmed Habib">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Presentation Patterns &amp; Clean Architecture · Ahmed Habib">
+    <meta name="twitter:image" content="https://ahmedhabib.netlify.app/assets/img/profile.jpg">
+
+    <link rel="icon" type="image/x-icon" href="../assets/img/profile.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Presentation Patterns & Clean Architecture",
+      "inLanguage": ["en", "ar"],
+      "url": "https://ahmedhabib.netlify.app/courses/presentation-patterns.html",
+      "mainEntityOfPage": "https://ahmedhabib.netlify.app/courses/presentation-patterns.html",
+      "author": {
+        "@type": "Person",
+        "name": "Ahmed Habib",
+        "url": "https://ahmedhabib.netlify.app/"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/courses.css">
+</head>
+
+<body>
+    <div class="reading-progress" id="reading-progress"></div>
+
+    <!-- ===== Top nav ===== -->
+    <header class="cnav">
+        <div class="container cnav__inner">
+            <a href="../index.html#academy" class="cnav__back">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span data-en="All courses" data-ar="كل الكورسات">All courses</span>
+            </a>
+
+            <span class="cnav__title" data-en="Presentation Patterns &amp; Clean Architecture"
+                data-ar="Presentation Patterns & Clean Architecture">Presentation Patterns &amp; Clean
+                Architecture</span>
+
+            <div class="cnav__actions">
+                <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch language"
+                    title="Switch language">
+                    <span class="icon-btn__label" id="lang-label">AR</span>
+                </button>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+                    <svg class="icon icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg class="icon icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <section class="chero">
+        <div class="chero__bg" aria-hidden="true"></div>
+        <div class="container chero__inner">
+            <span class="chero__tag" data-en="Android Development | App Architecture"
+                data-ar="تطوير أندرويد | معمارية التطبيقات">Android Development | App Architecture</span>
+            <h1 class="chero__title" data-en="Presentation Patterns &amp; Clean Architecture"
+                data-ar="Presentation Patterns & Clean Architecture">Presentation Patterns &amp; Clean Architecture
+            </h1>
+            <p class="chero__sub"
+                data-en="A journey from organizing the Presentation Layer all the way to building a complete Clean Architecture — in a simple, practical style."
+                data-ar="رحلة من تنظيم الـ Presentation Layer لحد بناء Clean Architecture كاملة — بأسلوب بسيط وعملي.">
+                A journey from organizing the Presentation Layer all the way to building a complete Clean Architecture
+                — in a simple, practical style.
+            </p>
+            <div class="chero__meta">
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span data-en="Ahmed Habib" data-ar="أحمد حبيب">Ahmed Habib</span>
+                </span>
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    <span data-en="June 2026" data-ar="يونيو 2026">June 2026</span>
+                </span>
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                    <span data-en="8 lessons" data-ar="8 دروس">8 lessons</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Layout ===== -->
+    <div class="container">
+        <div class="clayout">
+            <!-- TOC -->
+            <aside class="toc">
+                <p class="toc__label" data-en="Contents" data-ar="المحتويات">Contents</p>
+                <nav class="toc__list">
+                    <a class="toc__link" href="#s1"><span>01</span><b data-en="Why Presentation Patterns?"
+                            data-ar="ليه الـ Presentation Patterns؟">Why Presentation Patterns?</b></a>
+                    <a class="toc__link" href="#s2"><span>02</span><b data-en="Separation of Concern (SoC)"
+                            data-ar="فصل المهام (SoC)">Separation of Concern (SoC)</b></a>
+                    <a class="toc__link" href="#s3"><span>03</span><b data-en="MVC &amp; MVP"
+                            data-ar="الـ MVC والـ MVP">MVC &amp; MVP</b></a>
+                    <a class="toc__link" href="#s4"><span>04</span><b data-en="MVVM &amp; the Jetpack ViewModel"
+                            data-ar="الـ MVVM والـ Jetpack ViewModel">MVVM &amp; the Jetpack ViewModel</b></a>
+                    <a class="toc__link" href="#s5"><span>05</span><b data-en="Clean Architecture — the 3 layers"
+                            data-ar="الـ Clean Architecture — الطبقات التلاتة">Clean Architecture — the 3 layers</b></a>
+                    <a class="toc__link" href="#s6"><span>06</span><b data-en="Domain Layer &amp; the UseCase"
+                            data-ar="الـ Domain Layer والـ UseCase">Domain Layer &amp; the UseCase</b></a>
+                    <a class="toc__link" href="#s7"><span>07</span><b data-en="Models &amp; Mapping"
+                            data-ar="الـ Models والـ Mapping">Models &amp; Mapping</b></a>
+                    <a class="toc__link" href="#s8"><span>08</span><b data-en="Project Structure &amp; Testing"
+                            data-ar="تنظيم المشروع والـ Testing">Project Structure &amp; Testing</b></a>
+                </nav>
+            </aside>
+
+            <!-- Content -->
+            <main class="cmain">
+
+                <!-- 1 -->
+                <section class="csection reveal" id="s1">
+                    <div class="csection__head">
+                        <span class="csection__num">01</span>
+                        <h2 class="csection__title" data-en="Why Presentation Patterns?"
+                            data-ar="ليه الـ Presentation Patterns؟">Why Presentation Patterns?
+                            <span class="csection__kicker" data-en="Why use them in the first place"
+                                data-ar="ليه بنستخدمها أصلًا">Why use them in the first place</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="Before we dive into the patterns themselves, we need to understand what a Presentation Pattern actually solves for us. It is not a luxury — it saves us a lot of pain in large projects."
+                        data-ar="قبل ما ندخل في الأنماط نفسها، لازم نفهم الـ Presentation Pattern بيحل لنا إيه. هو مش رفاهية — ده بيوفّر علينا وجع كتير في المشاريع الكبيرة.">
+                        Before we dive into the patterns themselves, we need to understand what a Presentation Pattern
+                        actually <strong>solves</strong> for us. It is not a luxury — it saves us a lot of pain in
+                        large projects.</p>
+
+                    <h3 class="block-title" data-en="A Presentation Pattern helps us with"
+                        data-ar="الـ Presentation Pattern هيساعدنا في">A Presentation Pattern helps us with</h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Benefit" data-ar="الفايدة">Benefit</th>
+                                    <th data-en="What it means" data-ar="معناها">What it means</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Scalability</span></td>
+                                    <td data-en="Easily adding new features without breaking what already exists."
+                                        data-ar="سهولة إضافة features جديدة من غير ما نكسر الموجود.">
+                                        Easily adding new features without breaking what already exists.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Debugging</span></td>
+                                    <td data-en="Easily tracing errors and finding their source quickly."
+                                        data-ar="سهولة تتبّع الأخطاء ومعرفة مصدرها بسرعة.">
+                                        Easily tracing errors and finding their source quickly.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Testing</span></td>
+                                    <td data-en="Easily writing tests for each part in isolation."
+                                        data-ar="سهولة كتابة الاختبارات لكل جزء على حدة.">
+                                        Easily writing tests for each part in isolation.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Responsibilities</span></td>
+                                    <td data-en="Splitting responsibilities — each part knows its own job only."
+                                        data-ar="تقسيم المسؤوليات؛ كل جزء يعرف شغلته بس.">
+                                        Splitting responsibilities — each part knows its own job only.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Reduce Errors</span></td>
+                                    <td data-en="Reduce the probability of errors — fewer chances for bugs to happen."
+                                        data-ar="تقليل احتمالية حدوث الأخطاء — فرص أقل للـ bugs.">
+                                        Reduce the probability of errors — fewer chances for bugs to happen.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 2 -->
+                <section class="csection reveal" id="s2">
+                    <div class="csection__head">
+                        <span class="csection__num">02</span>
+                        <h2 class="csection__title" data-en="Separation of Concern (SoC)" data-ar="فصل المهام (SoC)">
+                            Separation of Concern (SoC)
+                            <span class="csection__kicker" data-en="Splitting responsibilities into layers"
+                                data-ar="تقسيم المهام لطبقات">Splitting responsibilities into layers</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="The principle"
+                                data-ar="المبدأ">The principle</span></p>
+                        <p data-en="SoC means we split the code into layers — each layer is responsible for one thing only and never interferes with another layer's work."
+                            data-ar="الـ SoC معناها إننا بنقسّم الكود لـ layers — كل layer مسؤولة عن حاجة واحدة بس ومش بتتدخّل في شغل التانية.">
+                            <strong>SoC</strong> means we split the code into <strong>layers</strong> — each layer is
+                            responsible for <strong>one thing only</strong> and never interferes with another layer's
+                            work.</p>
+                    </aside>
+
+                    <p data-en="The code gets split as follows:" data-ar="تقسيم الكود بيبقى كالتالي:">The code gets
+                        split as follows:</p>
+
+                    <div class="flow">
+                        <span class="flow__box flow__box--accent">Presentation Logic</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Model Logic</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">DB (Offline / Remote)</span>
+                    </div>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Layer" data-ar="الطبقة">Layer</th>
+                                    <th data-en="Responsible for" data-ar="مسؤولة عن">Responsible for</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Presentation Logic</span></td>
+                                    <td data-en="Everything related to displaying data and interacting with the user."
+                                        data-ar="كل اللي ليه علاقة بعرض البيانات والتفاعل مع المستخدم.">
+                                        Everything related to displaying data and interacting with the user.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Model Logic</span></td>
+                                    <td data-en="The logic of the data itself."
+                                        data-ar="منطق البيانات نفسها.">The logic of the data itself.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Database</span></td>
+                                    <td data-en="The data source: Offline or Remote DB."
+                                        data-ar="مصدر البيانات: Offline أو Remote DB.">
+                                        The data source: <strong>Offline</strong> or <strong>Remote DB</strong>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="Bottom line"
+                                data-ar="الخلاصة">Bottom line</span></p>
+                        <p data-en="SoC is the first step in organizing any project — before you pick any pattern, you have to separate the responsibilities first."
+                            data-ar="الـ SoC هي أول خطوة في تنظيم أي مشروع — قبل ما تختار أي pattern، لازم تكون فاصل المهام الأول.">
+                            SoC is the <strong>first step</strong> in organizing any project — before you pick any
+                            pattern, you have to separate the responsibilities first.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Terms we need to agree on" data-ar="مصطلحات لازم نتفق عليها">
+                        Terms we need to agree on</h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Term" data-ar="المصطلح">Term</th>
+                                    <th data-en="What it means here" data-ar="معناه هنا">What it means here</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="Architectural ≈ Design Pattern" data-ar="Architectural ≈ Design Pattern">
+                                        Architectural ≈ Design Pattern</td>
+                                    <td data-en="In this context we treat them as the same thing: Presentation Architectural Pattern == Presentation Design Pattern."
+                                        data-ar="في السياق ده بنعاملهم زي بعض: ‏Presentation Architectural Pattern == Presentation Design Pattern.">
+                                        In this context we treat them as the same thing: Presentation Architectural
+                                        Pattern == Presentation Design Pattern.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">The View</span></td>
+                                    <td data-en="The XML (the interface)." data-ar="الـ XML (الواجهة).">The XML (the
+                                        interface).</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">The UI Controller</span></td>
+                                    <td data-en="An Activity, Fragment, or Composable."
+                                        data-ar="‏Activity أو Fragment أو Composable.">
+                                        An Activity, Fragment, or Composable.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 3 -->
+                <section class="csection reveal" id="s3">
+                    <div class="csection__head">
+                        <span class="csection__num">03</span>
+                        <h2 class="csection__title" data-en="MVC &amp; MVP" data-ar="الـ MVC والـ MVP">MVC &amp; MVP
+                            <span class="csection__kicker" data-en="Presentation design patterns"
+                                data-ar="أنماط طبقة العرض">Presentation design patterns</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="The Presentation Design Pattern defines the structure of the View inside the Presentation Layer — in other words, how we organize the code that gets shown to the user."
+                            data-ar="الـ Presentation Design Pattern بيحدّد لنا structure الـ View داخل الـ Presentation Layer — يعني إزاي بنرتّب الكود اللي بيظهر للمستخدم.">
+                            The <strong>Presentation Design Pattern</strong> defines the structure of the View inside
+                            the Presentation Layer — in other words, how we organize the code that gets shown to the
+                            user.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Most common presentation patterns"
+                        data-ar="أشهر الـ Presentation Patterns">Most common presentation patterns</h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th>Pattern</th>
+                                    <th data-en="Components" data-ar="المكوّنات">Components</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>MVC</strong></td>
+                                    <td>Controller · View · Model</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MVP</strong></td>
+                                    <td>Presenter · View · Model</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MVVM</strong></td>
+                                    <td>ViewModel · View · Model</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="Keep in mind"
+                                data-ar="خلّي في بالك">Keep in mind</span></p>
+                        <p data-en="Any Presentation Layer consists of two things: Presentation Logic (display logic) + UI Logic (the logic of the interface itself)."
+                            data-ar="أي Presentation Layer بتتكوّن من حاجتين: الـ Presentation Logic (منطق العرض) + الـ UI Logic (منطق الواجهة نفسها).">
+                            Any Presentation Layer consists of two things: <strong>Presentation Logic</strong> (display
+                            logic) + <strong>UI Logic</strong> (the logic of the interface itself).</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Model View Controller — MVC"
+                        data-ar="الـ Model View Controller — MVC">Model View Controller — MVC</h3>
+                    <div class="flow">
+                        <span class="flow__box flow__box--accent">Controller</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">UI</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Model</span>
+                    </div>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="The problem"
+                                data-ar="المشكلة">The problem</span></p>
+                        <p data-en="In MVC, the Controller takes both the Presentation Logic + the UI Logic together in one place. That makes Testing hard and breaks the SoC principle."
+                            data-ar="في الـ MVC، الـ Controller بياخد الـ Presentation Logic + الـ UI Logic مع بعض في مكان واحد. وده بيخلّي الـ Testing صعب وبيكسر مبدأ الـ SoC.">
+                            In MVC, the Controller takes both the Presentation Logic + the UI Logic
+                            <strong>together in one place</strong>. That makes Testing hard and breaks the SoC
+                            principle.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Model View Presenter — MVP"
+                        data-ar="الـ Model View Presenter — MVP">Model View Presenter — MVP</h3>
+                    <div class="flow">
+                        <span class="flow__box flow__box--accent">Presenter</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box" data-en="get Data from Model" data-ar="get Data from Model">get Data
+                            from Model</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box" data-en="update UI by Interface Callback"
+                            data-ar="update UI by Interface Callback">update UI by Interface Callback</span>
+                    </div>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="MVP — how it works" data-ar="الـ MVP — بيشتغل إزاي">MVP — how it works
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="Here the Presenter is the replacement for the Controller — it actually separates the Presentation Logic from the UI Logic."
+                                        data-ar="هنا الـ Presenter هو بديل الـ Controller — وبيفصل الـ Presentation Logic عن الـ UI Logic فعلًا.">
+                                        Here the <strong>Presenter</strong> is the replacement for the Controller — it
+                                        actually separates the Presentation Logic from the UI Logic.</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="The link between the Controller and the Presenter happens through a layer interface. MVP = Presentation Logic + UI Logic, but kept separate."
+                                        data-ar="الربط بين الـ Controller والـ Presenter بيتم عن طريق layer interface. الـ MVP = Presentation Logic + UI Logic بس بشكل منفصل.">
+                                        The link between the Controller and the Presenter happens through a
+                                        <strong>layer interface</strong>. MVP = Presentation Logic + UI Logic, but kept
+                                        separate.</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="It relies on the Imperative Paradigm — you are the one telling the UI what to do, step by step."
+                                        data-ar="بيعتمد على الـ Imperative Paradigm — إنت اللي بتقول للـ UI اعمل كذا، خطوة بخطوة.">
+                                        It relies on the <strong>Imperative Paradigm</strong> — you are the one telling
+                                        the UI what to do, step by step.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The advantage"
+                                data-ar="الميزة">The advantage</span></p>
+                        <p data-en="Reusability + Testing are much easier than MVC."
+                            data-ar="الـ Reusability + الـ Testing أسهل بكتير من الـ MVC.">
+                            <strong>Reusability + Testing</strong> are much easier than MVC.</p>
+                    </aside>
+                </section>
+
+                <!-- 4 -->
+                <section class="csection reveal" id="s4">
+                    <div class="csection__head">
+                        <span class="csection__num">04</span>
+                        <h2 class="csection__title" data-en="MVVM &amp; the Jetpack ViewModel"
+                            data-ar="الـ MVVM والـ Jetpack ViewModel">MVVM &amp; the Jetpack ViewModel
+                            <span class="csection__kicker" data-en="The most used pattern today"
+                                data-ar="الأكثر استخدامًا دلوقتي">The most used pattern today</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="MVVM (Model View ViewModel) is the most recent and the most widely used pattern today."
+                        data-ar="الـ MVVM (Model View ViewModel) هو الـ Pattern الأحدث والأكثر استخدامًا دلوقتي.">
+                        <strong>MVVM</strong> (Model View ViewModel) is the most recent and the most widely used
+                        pattern today.</p>
+
+                    <div class="flow">
+                        <span class="flow__box">Controller</span>
+                        <span class="flow__arrow">⇄</span>
+                        <span class="flow__box flow__box--accent">ViewModel</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Model</span>
+                    </div>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="MVVM — how it works" data-ar="الـ MVVM — بيشتغل إزاي">MVVM — how it
+                                        works</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="Instead of the Callback Interface used in MVP, the ViewModel exposes an Observable UI State."
+                                        data-ar="بدل الـ Callback Interface اللي في الـ MVP، الـ ViewModel بيعرّض Observable UI State.">
+                                        Instead of the Callback Interface used in MVP, the ViewModel exposes an
+                                        <strong>Observable UI State</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="The Controller observes the UI State changes and updates itself on its own."
+                                        data-ar="الـ Controller بيعمل observe للـ UI State Changes وبيتحدّث لوحده.">
+                                        The Controller <strong>observes</strong> the UI State changes and updates
+                                        itself on its own.</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="Important: the ViewModel knows nothing about the Controller directly — it stays fully decoupled."
+                                        data-ar="مهم: الـ ViewModel ميعرفش حاجة عن الـ Controller بشكل مباشر — بيبقى decoupled تمامًا.">
+                                        Important: the ViewModel knows <strong>nothing</strong> about the Controller
+                                        directly — it stays fully decoupled.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The advantages"
+                                data-ar="المميزات">The advantages</span></p>
+                        <p data-en="Reusability + Testing — because the ViewModel is completely separate from the View."
+                            data-ar="الـ Reusability + الـ Testing — لأن الـ ViewModel منفصل خالص عن الـ View.">
+                            <strong>Reusability + Testing</strong> — because the ViewModel is completely separate from
+                            the View.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="The Jetpack ViewModel" data-ar="الـ Jetpack ViewModel">The Jetpack
+                        ViewModel</h3>
+                    <p data-en="In Android we use the Jetpack ViewModel by extending it inside our own custom ViewModel. That gives us:"
+                        data-ar="في الأندرويد بنستخدم الـ Jetpack ViewModel عن طريق إننا نعمل extend منه جوّه الـ custom ViewModel بتاعنا. ده بيدّينا:">
+                        In Android we use the <strong>Jetpack ViewModel</strong> by extending it inside our own custom
+                        ViewModel. That gives us:</p>
+
+                    <pre class="code" dir="ltr"><code><span class="c-kw">class</span> <span class="c-ty">HomeViewModel</span> : <span class="c-ty">ViewModel</span>() {   <span class="c-cmt">// extend the Jetpack ViewModel</span>
+    <span class="c-cmt">// expose an Observable UI State — the Controller observes it</span>
+}</code></pre>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Feature" data-ar="الميزة">Feature</th>
+                                    <th data-en="What it means" data-ar="معناها">What it means</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Life-cycle aware</span></td>
+                                    <td data-en="It is aware of the screen's life cycle."
+                                        data-ar="واعي بدورة حياة الشاشة.">It is aware of the screen's life cycle.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">No Memory Leak</span></td>
+                                    <td data-en="No memory leaks." data-ar="مفيش تسريب للذاكرة.">No memory leaks.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Config Change</span></td>
+                                    <td data-en="It keeps the data when the screen rotates, for example."
+                                        data-ar="بيحافظ على البيانات لما الشاشة تلف مثلًا.">
+                                        It keeps the data when the screen rotates, for example.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="Going further"
+                                data-ar="خطوة زيادة">Going further</span></p>
+                        <p data-en="If you want to keep the state even after the app is killed: ViewModel + Saved State Handler."
+                            data-ar="لو عايز تحافظ على الـ state حتى بعد قفل التطبيق: ‏ViewModel + Saved State Handler.">
+                            If you want to keep the state even after the app is killed: <span class="ic">ViewModel +
+                                Saved State Handler</span>.</p>
+                    </aside>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">💡</span><span
+                                data-en="Which pattern do I pick?" data-ar="أختار Pattern إزاي؟">Which pattern do I
+                                pick?</span></p>
+                        <p data-en="A question that asks itself: when do I pick one pattern over another? The answer depends on the size of the project and its requirements — there is no right or wrong pattern, there is a pattern that fits the case."
+                            data-ar="سؤال يفرض نفسه: أمتى أختار Pattern عن التاني؟ الإجابة بتعتمد على حجم المشروع ومتطلباته — مفيش Pattern صح وغلط، في Pattern مناسب للحالة.">
+                            A question that asks itself: when do I pick one pattern over another? The answer depends on
+                            the <strong>size of the project and its requirements</strong> — there is no right or wrong
+                            pattern, there is a pattern that fits the case.</p>
+                    </aside>
+                </section>
+
+                <!-- 5 -->
+                <section class="csection reveal" id="s5">
+                    <div class="csection__head">
+                        <span class="csection__num">05</span>
+                        <h2 class="csection__title" data-en="Clean Architecture — the 3 layers"
+                            data-ar="الـ Clean Architecture — الطبقات التلاتة">Clean Architecture — the 3 layers
+                            <span class="csection__kicker" data-en="The clean architecture"
+                                data-ar="المعمارية النظيفة">The clean architecture</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="Clean Architecture separates the View Logic from the Business Logic from the Source of the Data — each one lives in a world of its own."
+                            data-ar="الـ Clean Architecture بتفصل الـ View Logic عن الـ Business Logic عن الـ Source of the Data — كل واحدة في عالم لوحدها.">
+                            <strong>Clean Architecture</strong> separates the View Logic from the Business Logic from
+                            the Source of the Data — each one lives in a world of its own.</p>
+                    </aside>
+
+                    <div class="flow">
+                        <span class="flow__box flow__box--accent">Presentation</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Domain</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Data</span>
+                    </div>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Layer" data-ar="الطبقة">Layer</th>
+                                    <th data-en="Responsible for" data-ar="مسؤولة عن">Responsible for</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Presentation Layer</span></td>
+                                    <td data-en="The View — everything that gets shown to the user. It contains the UI Logic + the Presentation Logic, and it stays reusable."
+                                        data-ar="الـ View — كل اللي بيتعرض للمستخدم. بتحتوي على الـ UI Logic + الـ Presentation Logic، وبتبقى reusable.">
+                                        The View — everything that gets shown to the user. It contains the UI Logic +
+                                        the Presentation Logic, and it stays <strong>reusable</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Domain Layer</span></td>
+                                    <td data-en="The Business — the work logic and the rules that matter to the Stockholder (the project owner), like the Filtration logic for example."
+                                        data-ar="الـ Business — منطق الشغل والقواعد اللي بتهم الـ Stockholder (صاحب المشروع)، زي منطق الـ Filtration مثلًا.">
+                                        The Business — the work logic and the rules that matter to the
+                                        <strong>Stockholder</strong> (the project owner), like the Filtration logic for
+                                        example.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Data Layer</span></td>
+                                    <td data-en="The data source, and it comes from two places: an Offline Database (local), or a Server / Remote Data Source (API)."
+                                        data-ar="مصدر البيانات، وبيكون من مصدرين: ‏Offline Database (قاعدة بيانات محلية)، أو Server / Remote Data Source (API).">
+                                        The data source, and it comes from two places: an <strong>Offline
+                                            Database</strong> (local), or a <strong>Server / Remote Data Source
+                                            (API)</strong>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The big win"
+                                data-ar="الفايدة الكبيرة">The big win</span></p>
+                        <p data-en="The software becomes easy to: Maintainability · Readability · Removability · Testability · Extensibility."
+                            data-ar="الـ Software بيبقى easy to: ‏Maintainability · Readability · Removability · Testability · Extensibility.">
+                            The software becomes easy to: <strong>Maintainability · Readability · Removability ·
+                                Testability · Extensibility</strong>.</p>
+                    </aside>
+                </section>
+
+                <!-- 6 -->
+                <section class="csection reveal" id="s6">
+                    <div class="csection__head">
+                        <span class="csection__num">06</span>
+                        <h2 class="csection__title" data-en="Domain Layer &amp; the UseCase"
+                            data-ar="الـ Domain Layer والـ UseCase">Domain Layer &amp; the UseCase
+                            <span class="csection__kicker" data-en="operator fun invoke"
+                                data-ar="operator fun invoke">operator fun invoke</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="We represent the Domain (Business) Layer with the UseCase:"
+                        data-ar="بنمثّل الـ Domain (Business) Layer بالـ UseCase:">We represent the Domain (Business)
+                        Layer with the <strong>UseCase</strong>:</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="The UseCase" data-ar="الـ UseCase">The UseCase</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="It keeps the UseCase down to one responsibility (Single Responsibility)."
+                                        data-ar="بيخلّي الـ UseCase له مسؤولية واحدة (Single Responsibility).">
+                                        It keeps the UseCase down to <strong>one responsibility</strong> (Single
+                                        Responsibility).</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="It takes its data from the Repository."
+                                        data-ar="بياخد بياناته من الـ Repository.">
+                                        It takes its data from the <strong>Repository</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="It is Optional — in small projects it can turn into unnecessary Over-Engineering."
+                                        data-ar="هو Optional — في المشاريع الصغيرة ممكن يبقى Over-Engineering من غير داعي.">
+                                        It is <strong>Optional</strong> — in small projects it can turn into
+                                        unnecessary Over-Engineering.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="Practical example"
+                                data-ar="مثال عملي">Practical example</span></p>
+                        <p data-en="In an E-commerce app, the Filtration feature that the user uses — its logic lives inside the UseCase, in the Business Logic, not inside the ViewModel."
+                            data-ar="في تطبيق E-commerce، خاصية الـ Filtration اللي بيستخدمها الـ User — منطقها بيبقى جوّه الـ UseCase، في الـ Business Logic، مش جوّه الـ ViewModel.">
+                            In an E-commerce app, the <strong>Filtration</strong> feature that the user uses — its
+                            logic lives inside the UseCase, in the Business Logic, <strong>not</strong> inside the
+                            ViewModel.</p>
+                    </aside>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span
+                                data-en="The important distinction" data-ar="الفرق المهم">The important
+                                distinction</span></p>
+                        <p data-en="Why do we put the Filtration in the Business Logic and not in the Presentation Logic? Because it is a work rule that belongs to the Stockholder — so it should be reusable and open to Testing away from the UI."
+                            data-ar="ليه نحط الـ Filtration في الـ Business Logic مش في الـ Presentation Logic؟ لأنها قاعدة شغل تخص الـ Stockholder — فالمفروض تكون قابلة لإعادة الاستخدام والـ Testing بعيدًا عن الـ UI.">
+                            Why do we put the Filtration in the Business Logic and not in the Presentation Logic?
+                            Because it is a <strong>work rule that belongs to the Stockholder</strong> — so it should
+                            be reusable and open to Testing away from the UI.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="operator fun invoke" data-ar="الـ operator fun invoke">operator
+                        fun invoke</h3>
+                    <p data-en="With the UseCase we use operator fun invoke so we can call it as if it were a function:"
+                        data-ar="مع الـ UseCase بنستخدم operator fun invoke عشان نقدر نناديه كأنه function:">
+                        With the UseCase we use <span class="ic">operator fun invoke</span> so we can call it as if it
+                        were a function:</p>
+
+                    <pre class="code" dir="ltr"><code><span class="c-kw">class</span> <span class="c-ty">FiltrationUseCase</span>(<span class="c-kw">private val</span> repository: <span class="c-ty">Repository</span>) {
+    <span class="c-kw">operator fun</span> <span class="c-fn">invoke</span>(): <span class="c-ty">List&lt;Product&gt;</span> {
+        <span class="c-kw">return</span> repository.<span class="c-fn">getProducts</span>()   <span class="c-cmt">// takes its data from the Repository</span>
+    }
+}
+
+<span class="c-cmt">// operator fun invoke ⟶ call the instance as a function</span>
+<span class="c-kw">val</span> products = <span class="c-fn">filtrationUseCase</span>()</code></pre>
+                </section>
+
+                <!-- 7 -->
+                <section class="csection reveal" id="s7">
+                    <div class="csection__head">
+                        <span class="csection__num">07</span>
+                        <h2 class="csection__title" data-en="Models &amp; Mapping" data-ar="الـ Models والـ Mapping">
+                            Models &amp; Mapping
+                            <span class="csection__kicker" data-en="A Model for every layer"
+                                data-ar="لكل طبقة الـ Model بتاعها">A Model for every layer</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="Each layer has its own Model, and we do Mapping between them:"
+                        data-ar="كل طبقة ليها الـ Model الخاص بيها، وبنعمل Mapping بينهم:">Each layer has its
+                        <strong>own Model</strong>, and we do <strong>Mapping</strong> between them:</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Layer" data-ar="الطبقة">Layer</th>
+                                    <th>Model</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Data Layer</span></td>
+                                    <td data-en="DTO Models (Data Models)" data-ar="DTO Models (Data Models)">DTO
+                                        Models (Data Models)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Domain Layer</span></td>
+                                    <td data-en="Business Entity (Domain Models)"
+                                        data-ar="Business Entity (Domain Models)">Business Entity (Domain Models)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Presentation Layer</span></td>
+                                    <td data-en="Presentation Models (BO Type → ViewModel)"
+                                        data-ar="Presentation Models (BO Type → ViewModel)">Presentation Models (BO
+                                        Type → ViewModel)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="flow">
+                        <span class="flow__box">DTO</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box">Business Entity</span>
+                        <span class="flow__arrow">⟶</span>
+                        <span class="flow__box flow__box--accent">Presentation Model</span>
+                    </div>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="Why do we do Mapping?"
+                                data-ar="ليه بنعمل Mapping؟">Why do we do Mapping?</span></p>
+                        <p data-en="So that every layer stays independent. If the API changes the shape of its data, the change stops at the Data Layer and never reaches the Presentation."
+                            data-ar="عشان كل layer تفضل مستقلة. لو الـ API غيّر شكل بياناته، التغيير بيقف عند الـ Data Layer بس ومبيوصلش للـ Presentation.">
+                            So that every layer stays <strong>independent</strong>. If the API changes the shape of its
+                            data, the change stops at the Data Layer and <strong>never reaches</strong> the
+                            Presentation.</p>
+                    </aside>
+                </section>
+
+                <!-- 8 -->
+                <section class="csection reveal" id="s8">
+                    <div class="csection__head">
+                        <span class="csection__num">08</span>
+                        <h2 class="csection__title" data-en="Project Structure &amp; Testing"
+                            data-ar="تنظيم المشروع والـ Testing">Project Structure &amp; Testing
+                            <span class="csection__kicker" data-en="Organizing the project"
+                                data-ar="تنظيم ملفات المشروع">Organizing the project</span>
+                        </h2>
+                    </div>
+
+                    <p data-en="There are 3 ways to split the project files:"
+                        data-ar="في 3 طرق لتقسيم ملفات المشروع:">There are <strong>3 ways</strong> to split the project
+                        files:</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Method" data-ar="الطريقة">Method</th>
+                                    <th data-en="The idea" data-ar="الفكرة">The idea</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">1 · By Category</span></td>
+                                    <td data-en="Split by type: data / presentation / domain."
+                                        data-ar="تقسيم حسب النوع: ‏data / presentation / domain.">
+                                        Split by type: data / presentation / domain.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">2 · By Feature</span></td>
+                                    <td data-en="Each feature contains its own (data · domain · presentation)."
+                                        data-ar="كل feature جواها الـ (data · domain · presentation) بتاعتها.">
+                                        Each feature contains its own (data · domain · presentation).</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">3 · Mix of Both</span></td>
+                                    <td data-en="A mix of the two approaches." data-ar="مزيج بين الطريقتين.">A mix of
+                                        the two approaches.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The best pick"
+                                data-ar="الأفضل">The best pick</span></p>
+                        <p data-en="By Feature suits large projects best, because every feature stays grouped in one place — easier to understand and to maintain."
+                            data-ar="الـ By Feature أنسب للمشاريع الكبيرة، لأن كل خاصية بتبقى متجمّعة في مكان واحد — فأسهل في الفهم والصيانة.">
+                            <strong>By Feature</strong> suits large projects best, because every feature stays grouped
+                            in one place — easier to understand and to maintain.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Testing" data-ar="الـ Testing">Testing</h3>
+                    <p data-en="We test the Screen (UI) + the ViewModel, each on its own:"
+                        data-ar="بنختبر الـ Screen (UI) + الـ ViewModel، كلٌّ على حدة:">We test the Screen (UI) + the
+                        ViewModel, <strong>each on its own</strong>:</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Test" data-ar="الاختبار">Test</th>
+                                    <th data-en="What it covers" data-ar="بيغطي إيه">What it covers</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Screen UI Test</span></td>
+                                    <td data-en="Testing the interface." data-ar="اختبار الواجهة.">Testing the
+                                        interface.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">ViewModel Test</span></td>
+                                    <td data-en="Testing the logic." data-ar="اختبار المنطق.">Testing the logic.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p data-en="We pass the Screen as a Parameter and use a Mock to isolate the part we are testing."
+                        data-ar="بنمرّر الـ Screen as a Parameter وبنستخدم Mock عشان نعزل الجزء اللي بنختبره.">
+                        We pass the Screen as a <strong>Parameter</strong> and use a <strong>Mock</strong> to isolate
+                        the part we are testing.</p>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The whole point"
+                                data-ar="بيت الفايدة">The whole point</span></p>
+                        <p data-en="As long as the ViewModel is separate from the UI, you can test all the logic without ever launching a screen — and that is the whole point of everything above."
+                            data-ar="طول ما الـ ViewModel منفصل عن الـ UI، تقدر تختبر كل المنطق من غير ما تشغّل شاشة أصلًا — وده بيت الفايدة من كل الكلام اللي فات.">
+                            As long as the ViewModel is separate from the UI, you can test all the logic
+                            <strong>without ever launching a screen</strong> — and that is the whole point of
+                            everything above.</p>
+                    </aside>
+
+                    <div class="cend">
+                        <p class="cend__marks">◆ ◆ ◆</p>
+                        <p class="cend__title"
+                            data-en="That's the full journey — from why we use presentation patterns at all, through MVC, MVP & MVVM, to a complete Clean Architecture with its structure and testing."
+                            data-ar="دي الرحلة الكاملة — من ليه بنستخدم الـ Presentation Patterns أصلًا، مرورًا بالـ MVC والـ MVP والـ MVVM، لحد Clean Architecture كاملة بتنظيمها واختبارها.">
+                            That's the full journey — from why we use presentation patterns at all, through MVC, MVP
+                            &amp; MVVM, to a complete Clean Architecture with its structure and testing.</p>
+                        <p class="cend__by" data-en="The end — Ahmed Habib" data-ar="تمت بحمد الله — أحمد حبيب">The end
+                            — Ahmed Habib</p>
+
+                        <div class="cnext">
+                            <a href="jetpack-compose.html" class="btn btn--primary"
+                                data-en="Next course: Jetpack Compose"
+                                data-ar="الكورس التالي: Jetpack Compose">Next course: Jetpack Compose</a>
+                            <a href="solid.html" class="btn btn--ghost" data-en="Previous course: SOLID Principles"
+                                data-ar="الكورس السابق: مبادئ SOLID">Previous course: SOLID Principles</a>
+                            <a href="../index.html#academy" class="btn btn--ghost" data-en="Back to all courses"
+                                data-ar="الرجوع لكل الكورسات">Back to all courses</a>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <a href="../index.html#home" class="logo logo--sm">
+                <span class="logo__bracket">&lt;</span><span class="logo__text">Ahmed Habib</span><span
+                    class="logo__bracket">/&gt;</span>
+            </a>
+            <p class="footer__copy" data-en="© 2026 Ahmed Habib. All rights reserved."
+                data-ar="© 2026 أحمد حبيب. جميع الحقوق محفوظة.">© 2026 Ahmed Habib. All rights reserved.</p>
+            <p class="footer__loc mono" data-en="6th of October, Egypt" data-ar="السادس من أكتوبر، مصر">6th of October,
+                Egypt</p>
+        </div>
+    </footer>
+
+    <button id="to-top" class="to-top" type="button" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 15-6-6-6 6" />
+        </svg>
+    </button>
+
+    <script src="../assets/js/course.js"></script>
+</body>
+
+</html>

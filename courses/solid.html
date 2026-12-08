@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-title-en="SOLID Principles · Ahmed Habib"
+    data-title-ar="مبادئ SOLID — أحمد حبيب">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLID Principles · Ahmed Habib</title>
+    <meta name="description"
+        content="SOLID Principles — a simplified summary of the five OOP design principles, with practical examples, by Ahmed Habib, Senior Android Developer.">
+    <meta name="keywords"
+        content="SOLID, Single Responsibility, Open Closed, Liskov Substitution, Interface Segregation, Dependency Inversion, Design Principles, Clean Code, Ahmed Habib, أحمد حبيب, Android, Kotlin, OOP">
+    <meta name="author" content="Ahmed Habib">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0b0f17">
+    <link rel="canonical" href="https://ahmedhabib.netlify.app/courses/solid.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Ahmed Habib">
+    <meta property="og:title" content="SOLID Principles · Ahmed Habib">
+    <meta property="og:description"
+        content="A simplified summary of the five SOLID design principles, with practical examples, by Ahmed Habib.">
+    <meta property="og:url" content="https://ahmedhabib.netlify.app/courses/solid.html">
+    <meta property="og:image" content="https://ahmedhabib.netlify.app/assets/img/profile.jpg">
+    <meta property="article:author" content="Ahmed Habib">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SOLID Principles · Ahmed Habib">
+    <meta name="twitter:image" content="https://ahmedhabib.netlify.app/assets/img/profile.jpg">
+
+    <link rel="icon" type="image/x-icon" href="../assets/img/profile.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "SOLID Principles",
+      "inLanguage": ["en", "ar"],
+      "url": "https://ahmedhabib.netlify.app/courses/solid.html",
+      "mainEntityOfPage": "https://ahmedhabib.netlify.app/courses/solid.html",
+      "author": {
+        "@type": "Person",
+        "name": "Ahmed Habib",
+        "url": "https://ahmedhabib.netlify.app/"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/courses.css">
+</head>
+
+<body>
+    <div class="reading-progress" id="reading-progress"></div>
+
+    <!-- ===== Top nav ===== -->
+    <header class="cnav">
+        <div class="container cnav__inner">
+            <a href="../index.html#academy" class="cnav__back">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span data-en="All courses" data-ar="كل الكورسات">All courses</span>
+            </a>
+
+            <span class="cnav__title" data-en="SOLID Principles" data-ar="مبادئ SOLID">SOLID Principles</span>
+
+            <div class="cnav__actions">
+                <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch language"
+                    title="Switch language">
+                    <span class="icon-btn__label" id="lang-label">AR</span>
+                </button>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+                    <svg class="icon icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg class="icon icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <section class="chero">
+        <div class="chero__bg" aria-hidden="true"></div>
+        <div class="container chero__inner">
+            <span class="chero__tag" data-en="Clean Code | Design Principles"
+                data-ar="كود نظيف | مبادئ التصميم">Clean Code | Design Principles</span>
+            <h1 class="chero__title" data-en="SOLID Principles" data-ar="مبادئ SOLID">SOLID Principles</h1>
+            <p class="chero__sub"
+                data-en="A simplified summary of the five SOLID design principles, with practical examples, written in my own style."
+                data-ar="ملخص مبسط لمبادئ التصميم الخمسة (SOLID) مع أمثلة عملية، بأسلوبي الخاص.">
+                A simplified summary of the five SOLID design principles, with practical examples, written in my own
+                style.
+            </p>
+            <div class="chero__meta">
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span data-en="Ahmed Habib" data-ar="أحمد حبيب">Ahmed Habib</span>
+                </span>
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    <span data-en="June 2026" data-ar="يونيو 2026">June 2026</span>
+                </span>
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                    <span data-en="6 lessons" data-ar="6 دروس">6 lessons</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Layout ===== -->
+    <div class="container">
+        <div class="clayout">
+            <!-- TOC -->
+            <aside class="toc">
+                <p class="toc__label" data-en="Contents" data-ar="المحتويات">Contents</p>
+                <nav class="toc__list">
+                    <a class="toc__link" href="#s1"><span>01</span><b data-en="What is SOLID?"
+                            data-ar="يعني إيه SOLID؟">What is SOLID?</b></a>
+                    <a class="toc__link" href="#s2"><span>02</span><b data-en="Single Responsibility"
+                            data-ar="المسؤولية الواحدة">Single Responsibility</b></a>
+                    <a class="toc__link" href="#s3"><span>03</span><b data-en="Open / Closed"
+                            data-ar="المفتوح / المغلق">Open / Closed</b></a>
+                    <a class="toc__link" href="#s4"><span>04</span><b data-en="Liskov Substitution"
+                            data-ar="استبدال ليسكوف">Liskov Substitution</b></a>
+                    <a class="toc__link" href="#s5"><span>05</span><b data-en="Interface Segregation"
+                            data-ar="فصل الواجهات">Interface Segregation</b></a>
+                    <a class="toc__link" href="#s6"><span>06</span><b data-en="Dependency Inversion"
+                            data-ar="عكس الاعتمادية">Dependency Inversion</b></a>
+                </nav>
+            </aside>
+
+            <!-- Content -->
+            <main class="cmain">
+
+                <!-- 1 -->
+                <section class="csection reveal" id="s1">
+                    <div class="csection__head">
+                        <span class="csection__num">01</span>
+                        <h2 class="csection__title" data-en="What is SOLID?" data-ar="يعني إيه SOLID؟">What is SOLID?
+                            <span class="csection__kicker" data-en="The why behind the principles"
+                                data-ar="ليه المبادئ دي أصلاً">The why behind the principles</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="SOLID is a set of five design principles that help us write software with high quality — code that is easy to grow and safe to change."
+                            data-ar="الـ SOLID هي مجموعة من خمس مبادئ تصميم بتساعدنا نكتب سوفت وير بجودة عالية — كود سهل إنه يكبر وآمن إننا نعدّل فيه.">
+                            <strong>SOLID</strong> is a set of <strong>five design principles</strong> that help us write
+                            software with high <span class="ic">quality</span> — code that is easy to grow and safe to
+                            change.</p>
+                    </aside>
+
+                    <p data-en="In short, we want software that is:" data-ar="باختصار إحنا عايزين سوفت وير يكون:">In short,
+                        we want software that is:</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Quality" data-ar="الصفة">Quality</th>
+                                    <th data-en="What it means" data-ar="معناها">What it means</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Robust</span></td>
+                                    <td data-en="It holds up and behaves correctly under change."
+                                        data-ar="يفضل شغّال صح وإحنا بنغيّر فيه.">It holds up and behaves correctly under
+                                        change.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Maintainable</span></td>
+                                    <td data-en="Easy to read, fix, and extend." data-ar="سهل نقراه ونصلّحه ونوسّعه.">Easy
+                                        to read, fix, and extend.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Reusable</span></td>
+                                    <td data-en="Parts can be reused without dragging the whole system along."
+                                        data-ar="نقدر نعيد استخدام أجزاء منه من غير ما نجرّ معانا النظام كله.">Parts can be
+                                        reused without dragging the whole system along.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="The idea"
+                                data-ar="الفكرة">The idea</span></p>
+                        <p data-en="The bigger and more complex a project gets, the more these principles save you from a fragile, tangled codebase where one small change breaks things everywhere."
+                            data-ar="كل ما الـ Project يكبر ويتعقّد، كل ما المبادئ دي بتنقذك من كود هشّ ومتشابك بحيث أي تعديل صغير يكسر حاجات في أماكن تانية.">
+                            The <strong>bigger and more complex</strong> a project gets, the more these principles save
+                            you from a fragile, tangled codebase where one small change breaks things everywhere.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="The five letters" data-ar="الحروف الخمسة">The five letters</h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Letter" data-ar="الحرف">Letter</th>
+                                    <th data-en="Principle" data-ar="المبدأ">Principle</th>
+                                    <th data-en="In one line" data-ar="في سطر">In one line</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>S</strong></td>
+                                    <td>Single Responsibility</td>
+                                    <td data-en="One reason to change." data-ar="سبب واحد للتغيير.">One reason to change.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>O</strong></td>
+                                    <td>Open / Closed</td>
+                                    <td data-en="Extend, don't modify." data-ar="وسّع من غير تعديل.">Extend, don't modify.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>L</strong></td>
+                                    <td>Liskov Substitution</td>
+                                    <td data-en="Subtypes fit in." data-ar="الأنواع الفرعية تنفع بدل بعض.">Subtypes fit
+                                        in.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>I</strong></td>
+                                    <td>Interface Segregation</td>
+                                    <td data-en="Small interfaces." data-ar="واجهات صغيرة.">Small interfaces.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>D</strong></td>
+                                    <td>Dependency Inversion</td>
+                                    <td data-en="Depend on abstractions." data-ar="اعتمد على الـ abstraction.">Depend on
+                                        abstractions.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 2 -->
+                <section class="csection reveal" id="s2">
+                    <div class="csection__head">
+                        <span class="csection__num">02</span>
+                        <h2 class="csection__title" data-en="Single Responsibility"
+                            data-ar="المسؤولية الواحدة (Single Responsibility)">Single Responsibility
+                            <span class="csection__kicker" data-en="Single Responsibility Principle (SRP)"
+                                data-ar="مبدأ المسؤولية الواحدة (SRP)">Single Responsibility Principle (SRP)</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="A class (or module) should have only one responsibility — and therefore only one reason to change. Each class should do exactly one job."
+                            data-ar="الـ class (أو الـ module) لازم يكون عنده مسؤولية واحدة بس — وبالتالي سبب واحد بس عشان يتغيّر. كل كلاس يعمل شغلانة واحدة بالظبط.">
+                            A class (or module) should have only <strong>one responsibility</strong> — and therefore only
+                            <strong>one reason to change</strong>. Each class should do exactly <strong>one job</strong>.
+                        </p>
+                    </aside>
+
+                    <p data-en="When a single class does many unrelated things, a change made for one reason can accidentally break the others. Splitting responsibilities keeps each piece small, focused, and safe to evolve."
+                        data-ar="لما الكلاس الواحد يعمل حاجات كتير مالهاش علاقة ببعض، أي تعديل بنعمله لسبب واحد ممكن يكسر الباقي من غير ما ناخد بالنا. لما نفصل المسؤوليات بيفضل كل جزء صغير، مركّز، وآمن إننا نطوّره.">
+                        When a single class does many unrelated things, a change made for <em>one</em> reason can
+                        accidentally break the others. Splitting responsibilities keeps each piece small, focused, and
+                        safe to evolve.</p>
+
+                    <h3 class="block-title" data-en="Example — a Report (violation)" data-ar="مثال — تقرير (مخالفة)">
+                        Example — a Report (violation)</h3>
+                    <p data-en="Imagine one class that builds a report, saves it to a file, and emails it:"
+                        data-ar="تخيّل كلاس واحد بيبني التقرير، ويحفظه في ملف، وكمان يبعته بالإيميل:">Imagine one class
+                        that builds a report, saves it to a file, and emails it:</p>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">class</span> <span class="c-ty">ReportGenerator</span> {
+    <span class="c-kw">fun</span> <span class="c-fn">generateReport</span>()    { <span class="c-cmt">/* build the report */</span> }
+    <span class="c-kw">fun</span> <span class="c-fn">saveReportToFile</span>()  { <span class="c-cmt">/* save it to a file */</span> }
+    <span class="c-kw">fun</span> <span class="c-fn">sendReportByEmail</span>() { <span class="c-cmt">/* email it to someone */</span> }
+}</code></pre>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="SRP Violation"
+                                data-ar="مخالفة لـ SRP">SRP Violation</span></p>
+                        <p data-en="This one class has three reasons to change — the report format, the file storage, and the email logic — all tangled together."
+                            data-ar="الكلاس ده عنده ثلاثة أسباب للتغيير — شكل التقرير، طريقة الحفظ في الملف، ومنطق الإيميل — كلهم متشابكين مع بعض.">
+                            This one class has <strong>three reasons to change</strong> — the report format, the file
+                            storage, and the email logic — all tangled together.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="The fix — split the responsibilities"
+                        data-ar="الحل — نفصل المسؤوليات">The fix — split the responsibilities</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">class</span> <span class="c-ty">ReportGenerator</span> { <span class="c-kw">fun</span> <span class="c-fn">generate</span>()    { <span class="c-cmt">/* only builds the report */</span> } }
+<span class="c-kw">class</span> <span class="c-ty">FileManager</span>     { <span class="c-kw">fun</span> <span class="c-fn">saveToFile</span>()  { <span class="c-cmt">/* only handles saving */</span> } }
+<span class="c-kw">class</span> <span class="c-ty">EmailSender</span>     { <span class="c-kw">fun</span> <span class="c-fn">sendByEmail</span>() { <span class="c-cmt">/* only handles email */</span> } }</code></pre>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Class" data-ar="الكلاس">Class</th>
+                                    <th data-en="Single responsibility" data-ar="المسؤولية الوحيدة">Single responsibility
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">ReportGenerator</span></td>
+                                    <td data-en="Build the report — nothing else." data-ar="يبني التقرير — لا أكتر ولا أقل.">
+                                        Build the report — nothing else.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">FileManager</span></td>
+                                    <td data-en="Save the report to a file." data-ar="يحفظ التقرير في ملف.">Save the report
+                                        to a file.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">EmailSender</span></td>
+                                    <td data-en="Send the report by email." data-ar="يبعت التقرير بالإيميل.">Send the report
+                                        by email.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The end goal"
+                                data-ar="الهدف النهائي">The end goal</span></p>
+                        <p data-en="Now each class has exactly one reason to change. If the way we save files changes, we only touch FileManager — everything else stays untouched."
+                            data-ar="دلوقتي كل كلاس عنده سبب واحد بس عشان يتغيّر. لو طريقة حفظ الملفات اتغيّرت، إحنا بنلمس FileManager بس — وأي حاجة تانية تفضل زي ما هي.">
+                            Now each class has exactly <strong>one reason to change</strong>. If the way we save files
+                            changes, we only touch <span class="ic">FileManager</span> — everything else stays
+                            untouched.</p>
+                    </aside>
+                </section>
+
+                <!-- 3 -->
+                <section class="csection reveal" id="s3">
+                    <div class="csection__head">
+                        <span class="csection__num">03</span>
+                        <h2 class="csection__title" data-en="Open / Closed" data-ar="المفتوح / المغلق (Open / Closed)">Open
+                            / Closed
+                            <span class="csection__kicker" data-en="Open–Closed Principle (OCP)"
+                                data-ar="المبدأ المفتوح–المغلق (OCP)">Open–Closed Principle (OCP)</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="Software entities (classes, modules, functions) should be open for extension but closed for modification."
+                            data-ar="الكيانات في السوفت وير (الكلاسات، الموديولز، الدوال) لازم تكون مفتوحة للإضافة (extension) ومقفولة للتعديل (modification).">
+                            Software entities (classes, modules, functions) should be <strong>open for
+                                extension</strong> but <strong>closed for modification</strong>.</p>
+                    </aside>
+
+                    <p data-en="You should be able to add new behaviour by adding new code — not by editing existing code that is already tested and running in production. This protects backward compatibility."
+                        data-ar="المفروض تقدر تضيف سلوك جديد عن طريق إضافة كود جديد — مش بتعديل كود موجود متجرّب وشغّال في الـ Production. ده بيحافظ على الـ Backward Compatibility.">
+                        You should be able to add new behaviour by <strong>adding new code</strong> — not by editing
+                        existing code that is already <strong>tested and running in production</strong>. This protects
+                        <strong>backward compatibility</strong>.</p>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="Smell"
+                                data-ar="علامة تحذير">Smell</span></p>
+                        <p data-en="A long if / else chain that you keep editing for every new case is a classic Open/Closed violation. The usual cure is the Strategy design pattern."
+                            data-ar="سلسلة if / else طويلة بتفضل تعدّل فيها مع كل حالة جديدة دي مخالفة كلاسيكية للـ Open/Closed. والعلاج غالبًا هو الـ Strategy design pattern.">
+                            A long <span class="ic">if / else</span> chain that you keep editing for every new case is a
+                            classic Open/Closed violation. The usual cure is the <strong>Strategy</strong> design
+                            pattern.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Example — calculating tax (violation)"
+                        data-ar="مثال — حساب الضريبة (مخالفة)">Example — calculating tax (violation)</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">class</span> <span class="c-ty">Invoice</span> {
+    <span class="c-kw">fun</span> <span class="c-fn">calculateTax</span>(invoiceType: <span class="c-ty">Int</span>): <span class="c-ty">Double</span> {
+        <span class="c-kw">if</span> (invoiceType == 0) <span class="c-kw">return</span> 0.20        <span class="c-cmt">// 20%</span>
+        <span class="c-kw">else if</span> (invoiceType == 1) <span class="c-kw">return</span> 0.14   <span class="c-cmt">// 14%</span>
+        <span class="c-kw">else return</span> 0.0
+    }
+}</code></pre>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="Open/Closed Violation"
+                                data-ar="مخالفة لـ Open/Closed">Open/Closed Violation</span></p>
+                        <p data-en="Every new tax type forces us to open this class and modify it, risking the cases that already work."
+                            data-ar="أي نوع ضريبة جديد بيجبرنا إننا نفتح الكلاس ونعدّل فيه، وده بيخاطر بالحالات اللي شغّالة صح أصلًا.">
+                            Every new tax type forces us to <strong>open this class and modify it</strong>, risking the
+                            cases that already work.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="The fix — extend with new classes"
+                        data-ar="الحل — نوسّع بكلاسات جديدة">The fix — extend with new classes</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">interface</span> <span class="c-ty">TaxCalculator</span> {
+    <span class="c-kw">fun</span> <span class="c-fn">calculateTax</span>(): <span class="c-ty">Double</span>
+}
+
+<span class="c-kw">class</span> <span class="c-ty">StandardTax</span> : <span class="c-ty">TaxCalculator</span> {        <span class="c-cmt">// 20%</span>
+    <span class="c-kw">override fun</span> <span class="c-fn">calculateTax</span>() = 0.20
+}
+
+<span class="c-kw">class</span> <span class="c-ty">ReducedTax</span> : <span class="c-ty">TaxCalculator</span> {         <span class="c-cmt">// 14%</span>
+    <span class="c-kw">override fun</span> <span class="c-fn">calculateTax</span>() = 0.14
+}
+
+<span class="c-kw">class</span> <span class="c-ty">Invoice</span> {
+    <span class="c-kw">fun</span> <span class="c-fn">calculateTax</span>(type: <span class="c-ty">TaxCalculator</span>): <span class="c-ty">Double</span> {
+        <span class="c-kw">return</span> type.<span class="c-fn">calculateTax</span>()
+    }
+}</code></pre>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The end goal"
+                                data-ar="الهدف النهائي">The end goal</span></p>
+                        <p data-en="To support a new tax type we just create a new class that implements TaxCalculator. No existing, tested code is ever modified."
+                            data-ar="عشان ندعم نوع ضريبة جديد إحنا بس بنعمل كلاس جديد بيـ implement الـ TaxCalculator. ولا بنعدّل أي كود قديم متجرّب.">
+                            To support a new tax type we just <strong>create a new class</strong> that implements <span
+                                class="ic">TaxCalculator</span>. No existing, tested code is ever modified.</p>
+                    </aside>
+                </section>
+
+                <!-- 4 -->
+                <section class="csection reveal" id="s4">
+                    <div class="csection__head">
+                        <span class="csection__num">04</span>
+                        <h2 class="csection__title" data-en="Liskov Substitution"
+                            data-ar="استبدال ليسكوف (Liskov Substitution)">Liskov Substitution
+                            <span class="csection__kicker" data-en="Liskov Substitution Principle (LSP)"
+                                data-ar="مبدأ استبدال ليسكوف (LSP)">Liskov Substitution Principle (LSP)</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="An object of a superclass should be replaceable by an object of any of its subclasses without breaking the program. A subclass must not change the expected behaviour of the base class."
+                            data-ar="أي object من الـ superclass المفروض نقدر نستبدله بـ object من أي subclass من غير ما البرنامج يبوظ. يعني الـ subclass ما يغيّرش السلوك المتوقّع بتاع الـ base class.">
+                            An object of a <strong>superclass</strong> should be replaceable by an object of any of its
+                            <strong>subclasses</strong> without breaking the program. A subclass must <strong>not change
+                                the expected behaviour</strong> of the base class.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Example — Employee salary (violation)"
+                        data-ar="مثال — مرتّب الموظف (مخالفة)">Example — Employee salary (violation)</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">class</span> <span class="c-ty">Employee</span> {
+    <span class="c-kw">private</span> <span class="c-ty">String</span> name
+    <span class="c-kw">private int</span>    hoursWorked
+    <span class="c-kw">private double</span> hourPrice
+
+    <span class="c-kw">double</span> <span class="c-fn">calculateSalary</span>() {
+        <span class="c-kw">return</span> hoursWorked * hourPrice
+    }
+}
+
+<span class="c-kw">class</span> <span class="c-ty">PartTimeEmployee</span> <span class="c-kw">extends</span> <span class="c-ty">Employee</span> {
+    <span class="c-kw">override double</span> <span class="c-fn">calculateSalary</span>() {
+        <span class="c-kw">return</span> hoursWorked + 1000   <span class="c-cmt">// contradicts the base logic!</span>
+    }
+}</code></pre>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="Liskov Violation"
+                                data-ar="مخالفة لـ Liskov">Liskov Violation</span></p>
+                        <p data-en="PartTimeEmployee overrides calculateSalary() with logic that contradicts what an Employee means. Anywhere we treat it as an Employee, the result is wrong."
+                            data-ar="الـ PartTimeEmployee عمل override للـ calculateSalary() بمنطق بيناقض معنى الـ Employee. أي مكان بنتعامل معاه على إنه Employee النتيجة بتطلع غلط.">
+                            <span class="ic">PartTimeEmployee</span> overrides <span class="ic">calculateSalary()</span>
+                            with logic that contradicts what an <span class="ic">Employee</span> means. Anywhere we treat
+                            it <em>as</em> an Employee, the result is wrong.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="The fix — abstract the base behaviour"
+                        data-ar="الحل — نخلي الـ base abstract">The fix — abstract the base behaviour</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">abstract class</span> <span class="c-ty">Employee</span> {
+    <span class="c-kw">private</span> <span class="c-ty">String</span> name
+    <span class="c-kw">private int</span>    hoursWorked
+    <span class="c-kw">private double</span> hourPrice
+
+    <span class="c-kw">abstract double</span> <span class="c-fn">calculateSalary</span>()   <span class="c-cmt">// each subclass defines its own</span>
+}
+
+<span class="c-kw">class</span> <span class="c-ty">PrimeEmployee</span> <span class="c-kw">extends</span> <span class="c-ty">Employee</span> {
+    <span class="c-kw">override double</span> <span class="c-fn">calculateSalary</span>() {
+        <span class="c-kw">return</span> hoursWorked * hourPrice
+    }
+}
+
+<span class="c-kw">class</span> <span class="c-ty">PartTimeEmployee</span> <span class="c-kw">extends</span> <span class="c-ty">Employee</span> {
+    <span class="c-kw">override double</span> <span class="c-fn">calculateSalary</span>() {
+        <span class="c-kw">return</span> 1000.0                <span class="c-cmt">// its own valid rule</span>
+    }
+}</code></pre>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The end goal"
+                                data-ar="الهدف النهائي">The end goal</span></p>
+                        <p data-en="Each subclass provides a valid implementation, so any Employee can be substituted safely."
+                            data-ar="كل subclass بيقدّم تنفيذ صحيح خاص بيه، فبالتالي أي Employee ينفع نستبدله بأمان.">
+                            Each subclass provides a <strong>valid</strong> implementation, so any <span
+                                class="ic">Employee</span> can be substituted safely.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Another classic — Rectangle vs Square"
+                        data-ar="مثال كلاسيكي تاني — Rectangle و Square">Another classic — Rectangle vs Square</h3>
+                    <p data-en="In maths a square is-a rectangle, but forcing Square to extend Rectangle breaks Liskov: a square's setter ties width to height, contradicting how a rectangle behaves."
+                        data-ar="في الرياضة المربّع هو نوع من المستطيل، بس لو خلّينا Square يعمل extends لـ Rectangle هنكسر Liskov: لأن الـ setter بتاع المربّع بيربط العرض بالطول، وده بيناقض سلوك المستطيل.">
+                        In maths a square <em>is-a</em> rectangle, but forcing <span class="ic">Square</span> to
+                        <strong>extend</strong> <span class="ic">Rectangle</span> breaks Liskov: a square's setter ties
+                        width to height, contradicting how a rectangle behaves.</p>
+
+                    <div class="flow">
+                        <span class="flow__box">Square extends Rectangle</span>
+                        <span class="flow__arrow">┈┈&gt;</span>
+                        <span class="flow__box">breaks getArea()</span>
+                    </div>
+
+                    <p data-en="Instead, let both implement a shared abstraction:"
+                        data-ar="الأفضل إن الاتنين يعملوا implement لـ abstraction مشتركة:">Instead, let both implement a
+                        shared abstraction:</p>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">interface</span> <span class="c-ty">Shape</span> {
+    <span class="c-kw">fun</span> <span class="c-fn">getArea</span>(): <span class="c-ty">Int</span>
+}
+
+<span class="c-kw">class</span> <span class="c-ty">Rectangle</span> : <span class="c-ty">Shape</span> {
+    <span class="c-kw">override fun</span> <span class="c-fn">getArea</span>() = width * height
+}
+
+<span class="c-kw">class</span> <span class="c-ty">Square</span> : <span class="c-ty">Shape</span> {
+    <span class="c-kw">override fun</span> <span class="c-fn">getArea</span>() = side * side
+}</code></pre>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The end goal"
+                                data-ar="الهدف النهائي">The end goal</span></p>
+                        <p data-en="Both implement Shape instead of inheriting conflicting behaviour — no surprises when one is used in place of the other."
+                            data-ar="الاتنين بيـ implement الـ Shape بدل ما يورّثوا سلوك متعارض — فمافيش مفاجآت لما نستخدم واحد بدل التاني.">
+                            Both implement <span class="ic">Shape</span> instead of inheriting <strong>conflicting</strong>
+                            behaviour — no surprises when one is used in place of the other.</p>
+                    </aside>
+                </section>
+
+                <!-- 5 -->
+                <section class="csection reveal" id="s5">
+                    <div class="csection__head">
+                        <span class="csection__num">05</span>
+                        <h2 class="csection__title" data-en="Interface Segregation"
+                            data-ar="فصل الواجهات (Interface Segregation)">Interface Segregation
+                            <span class="csection__kicker" data-en="Interface Segregation Principle (ISP)"
+                                data-ar="مبدأ فصل الواجهات (ISP)">Interface Segregation Principle (ISP)</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="A client should not be forced to implement methods it does not use. Prefer many small, focused interfaces over one large “fat” interface."
+                            data-ar="الـ client ما يتجبرش إنه يـ implement ميثودز هو مش بيستخدمها. الأفضل نعمل واجهات (interfaces) صغيرة ومتخصّصة بدل واجهة واحدة كبيرة «مترهّلة».">
+                            A client should <strong>not be forced to implement methods it does not use</strong>. Prefer
+                            many <strong>small, focused interfaces</strong> over one large “fat” interface.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Example — a fat interface (violation)"
+                        data-ar="مثال — واجهة كبيرة (مخالفة)">Example — a fat interface (violation)</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">interface</span> <span class="c-ty">MultiFunctionDevice</span> {
+    <span class="c-kw">fun</span> <span class="c-fn">print</span>()
+    <span class="c-kw">fun</span> <span class="c-fn">scan</span>()
+    <span class="c-kw">fun</span> <span class="c-fn">sendFax</span>()
+}</code></pre>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="ISP Violation"
+                                data-ar="مخالفة لـ ISP">ISP Violation</span></p>
+                        <p data-en="A simple Printer that can only print is still forced to implement scan() and sendFax() with empty bodies."
+                            data-ar="الـ Printer البسيط اللي بيطبع بس بيتجبر إنه يـ implement الـ scan() و الـ sendFax() بأجسام فاضية (empty).">
+                            A simple <span class="ic">Printer</span> that can <em>only</em> print is still forced to
+                            implement <span class="ic">scan()</span> and <span class="ic">sendFax()</span> with empty
+                            bodies.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="The fix — split into focused interfaces"
+                        data-ar="الحل — نقسّمها لواجهات متخصّصة">The fix — split into focused interfaces</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">interface</span> <span class="c-ty">IPrinter</span> { <span class="c-kw">fun</span> <span class="c-fn">print</span>() }
+<span class="c-kw">interface</span> <span class="c-ty">IScanner</span> { <span class="c-kw">fun</span> <span class="c-fn">scan</span>() }
+<span class="c-kw">interface</span> <span class="c-ty">IFaxer</span>   { <span class="c-kw">fun</span> <span class="c-fn">sendFax</span>() }
+
+<span class="c-kw">class</span> <span class="c-ty">Printer</span> : <span class="c-ty">IPrinter</span> {                       <span class="c-cmt">// only what it needs</span>
+    <span class="c-kw">override fun</span> <span class="c-fn">print</span>() { <span class="c-cmt">/* ... */</span> }
+}
+
+<span class="c-kw">class</span> <span class="c-ty">MultiFunctionDevice</span> : <span class="c-ty">IPrinter</span>, <span class="c-ty">IScanner</span>, <span class="c-ty">IFaxer</span> {
+    <span class="c-kw">override fun</span> <span class="c-fn">print</span>()   { <span class="c-cmt">/* ... */</span> }
+    <span class="c-kw">override fun</span> <span class="c-fn">scan</span>()    { <span class="c-cmt">/* ... */</span> }
+    <span class="c-kw">override fun</span> <span class="c-fn">sendFax</span>() { <span class="c-cmt">/* ... */</span> }
+}</code></pre>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The end goal"
+                                data-ar="الهدف النهائي">The end goal</span></p>
+                        <p data-en="Each class implements only the capabilities it actually has."
+                            data-ar="كل كلاس بيـ implement بس القدرات اللي عنده فعلًا.">Each class implements <strong>only</strong>
+                            the capabilities it actually has.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Real-world — composing small interfaces"
+                        data-ar="من الواقع — تركيب الواجهات الصغيرة (Composition)">Real-world — composing small interfaces
+                    </h3>
+                    <p data-en="ISP pairs naturally with composition. Instead of one giant device interface, we define tiny capability interfaces and compose them in an immutable data class:"
+                        data-ar="الـ ISP بيتماشى طبيعيًا مع الـ Composition. بدل واجهة جهاز عملاقة، بنعرّف واجهات قدرات صغيرة ونركّبها في data class ثابت (immutable):">
+                        ISP pairs naturally with <strong>composition</strong>. Instead of one giant device interface, we
+                        define tiny capability interfaces and compose them in an immutable <span class="ic">data
+                            class</span>:</p>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">interface</span> <span class="c-ty">IApduExecutor</span> { <span class="c-kw">fun</span> <span class="c-fn">executeCommand</span>(command: <span class="c-ty">ByteArray</span>): <span class="c-ty">ByteArray</span> }
+<span class="c-kw">interface</span> <span class="c-ty">IMemoryReader</span> { <span class="c-kw">fun</span> <span class="c-fn">readMemoryBlocks</span>(): <span class="c-ty">ByteArray</span> }
+<span class="c-kw">interface</span> <span class="c-ty">IMemoryWriter</span> { <span class="c-kw">fun</span> <span class="c-fn">writeMemoryBlocks</span>(buffer: <span class="c-ty">ByteArray</span>): <span class="c-ty">Boolean</span> }
+<span class="c-kw">interface</span> <span class="c-ty">ISectorReader</span> { <span class="c-kw">fun</span> <span class="c-fn">readSector</span>(index: <span class="c-ty">Int</span>): <span class="c-ty">ByteArray</span> }
+
+<span class="c-kw">data class</span> <span class="c-ty">Executors</span>(                <span class="c-cmt">// small interfaces + composition</span>
+    <span class="c-kw">val</span> apduExecutor: <span class="c-ty">IApduExecutor</span>,
+    <span class="c-kw">val</span> memoryReader: <span class="c-ty">IMemoryReader</span>,
+    <span class="c-kw">val</span> memoryWriter: <span class="c-ty">IMemoryWriter</span>,
+    <span class="c-kw">val</span> sectorReader: <span class="c-ty">ISectorReader</span>
+)</code></pre>
+
+                    <p data-en="A concrete device implements only the interfaces it supports, and exposes them through a builder (immutability):"
+                        data-ar="الجهاز الحقيقي بيـ implement بس الواجهات اللي بيدعمها، وبيوفّرها عن طريق Builder (immutability):">
+                        A concrete device implements only the interfaces it supports, and exposes them through a builder
+                        (immutability):</p>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">class</span> <span class="c-ty">NfcDevice</span> : <span class="c-ty">IMemoryReader</span>, <span class="c-ty">ISectorReader</span> {
+    <span class="c-kw">fun</span> <span class="c-fn">getExecutors</span>(): <span class="c-ty">Executors</span> =
+        <span class="c-ty">Executors</span>.<span class="c-fn">Builder</span>()
+            .<span class="c-fn">setMemoryReader</span>(<span class="c-kw">this</span>)
+            .<span class="c-fn">setSectorReader</span>(<span class="c-kw">this</span>)
+            .<span class="c-fn">build</span>()
+}</code></pre>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">💡</span><span data-en="The payoff"
+                                data-ar="الفايدة">The payoff</span></p>
+                        <p data-en="A ReaderEngine then depends only on the small interfaces it actually needs — clean, decoupled, and easy to extend:"
+                            data-ar="وبكده الـ ReaderEngine بيعتمد بس على الواجهات الصغيرة اللي محتاجها فعلًا — كود نضيف، مفكوك الارتباط، وسهل التوسعة:">
+                            A <span class="ic">ReaderEngine</span> then depends only on the small interfaces it actually
+                            needs — clean, decoupled, and easy to extend:</p>
+                    </aside>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">class</span> <span class="c-ty">ReaderEngine</span>(executors: <span class="c-ty">Executors</span>) {
+    <span class="c-kw">private val</span> sectorReader = executors.sectorReader
+    <span class="c-kw">private val</span> apduExecutor = executors.apduExecutor
+
+    <span class="c-kw">init</span> {
+        <span class="c-kw">if</span> (sectorReader == <span class="c-kw">null</span>) <span class="c-kw">throw</span> <span class="c-ty">Exception</span>(<span class="c-str">"Can't read"</span>)
+    }
+}</code></pre>
+                </section>
+
+                <!-- 6 -->
+                <section class="csection reveal" id="s6">
+                    <div class="csection__head">
+                        <span class="csection__num">06</span>
+                        <h2 class="csection__title" data-en="Dependency Inversion"
+                            data-ar="عكس الاعتمادية (Dependency Inversion)">Dependency Inversion
+                            <span class="csection__kicker" data-en="Dependency Inversion Principle (DIP)"
+                                data-ar="مبدأ عكس الاعتمادية (DIP)">Dependency Inversion Principle (DIP)</span>
+                        </h2>
+                    </div>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📘</span><span data-en="Definition"
+                                data-ar="التعريف">Definition</span></p>
+                        <p data-en="High-level modules should not depend on low-level modules; both should depend on abstractions. And abstractions should not depend on details — details should depend on abstractions."
+                            data-ar="الـ High-level modules ما تعتمدش على الـ Low-level modules؛ الاتنين لازم يعتمدوا على abstraction. وكمان الـ abstraction ما يعتمدش على التفاصيل — التفاصيل هي اللي تعتمد على الـ abstraction.">
+                            <strong>High-level modules</strong> should not depend on <strong>low-level modules</strong>;
+                            both should depend on <strong>abstractions</strong>. And abstractions should not depend on
+                            details — details should depend on abstractions.</p>
+                    </aside>
+
+                    <p data-en="In practice: instead of a class creating (new-ing) its own dependency, we inject it through an interface."
+                        data-ar="عمليًا: بدل ما الكلاس يعمل create (يـ new) الاعتمادية بتاعته بنفسه، إحنا بنـ inject ليه إياها من خلال interface.">
+                        In practice: instead of a class <strong>creating</strong> (<span class="ic">new</span>-ing) its
+                        own dependency, we <strong>inject</strong> it through an interface.</p>
+
+                    <h3 class="block-title" data-en="Example — sending email (violation)"
+                        data-ar="مثال — إرسال إيميل (مخالفة)">Example — sending email (violation)</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">class</span> <span class="c-ty">EmailSender</span> {                      <span class="c-cmt">// high-level module</span>
+    <span class="c-kw">private val</span> gmail   = <span class="c-ty">Gmail</span>()       <span class="c-cmt">// depends on a concrete low-level module</span>
+    <span class="c-kw">private val</span> hotmail = <span class="c-ty">Hotmail</span>()     <span class="c-cmt">// ...and another</span>
+
+    <span class="c-kw">fun</span> <span class="c-fn">sendViaGmail</span>()   { gmail.<span class="c-fn">send</span>() }
+    <span class="c-kw">fun</span> <span class="c-fn">sendViaHotmail</span>() { hotmail.<span class="c-fn">send</span>() }
+}</code></pre>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="DIP Violation"
+                                data-ar="مخالفة لـ DIP">DIP Violation</span></p>
+                        <p data-en="EmailSender (high level) depends directly on Gmail and Hotmail (low level). Adding a new provider means editing EmailSender — tight coupling."
+                            data-ar="الـ EmailSender (high level) بيعتمد بشكل مباشر على Gmail و Hotmail (low level). أي provider جديد معناه إننا نعدّل في الـ EmailSender — ارتباط قوي (tight coupling).">
+                            <span class="ic">EmailSender</span> (high level) depends <strong>directly</strong> on <span
+                                class="ic">Gmail</span> and <span class="ic">Hotmail</span> (low level). Adding a new
+                            provider means editing <span class="ic">EmailSender</span> — tight coupling.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="The fix — depend on an abstraction"
+                        data-ar="الحل — نعتمد على abstraction">The fix — depend on an abstraction</h3>
+                    <pre class="code" dir="ltr"><code><span class="c-kw">interface</span> <span class="c-ty">IMail</span> {
+    <span class="c-kw">fun</span> <span class="c-fn">sendEmail</span>(email: <span class="c-ty">String</span>)
+}
+
+<span class="c-kw">class</span> <span class="c-ty">Gmail</span> : <span class="c-ty">IMail</span> {
+    <span class="c-kw">override fun</span> <span class="c-fn">sendEmail</span>(email: <span class="c-ty">String</span>) { <span class="c-cmt">/* ... */</span> }
+}
+
+<span class="c-kw">class</span> <span class="c-ty">Hotmail</span> : <span class="c-ty">IMail</span> {
+    <span class="c-kw">override fun</span> <span class="c-fn">sendEmail</span>(email: <span class="c-ty">String</span>) { <span class="c-cmt">/* ... */</span> }
+}
+
+<span class="c-kw">class</span> <span class="c-ty">EmailSender</span>(<span class="c-kw">private val</span> mail: <span class="c-ty">IMail</span>) {   <span class="c-cmt">// abstraction injected in</span>
+    <span class="c-kw">fun</span> <span class="c-fn">send</span>(email: <span class="c-ty">String</span>) = mail.<span class="c-fn">sendEmail</span>(email)
+}</code></pre>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🎯</span><span data-en="The end goal"
+                                data-ar="الهدف النهائي">The end goal</span></p>
+                        <p data-en="Both the high-level EmailSender and the low-level Gmail / Hotmail now depend on the IMail abstraction. Adding a new provider is just a new class."
+                            data-ar="دلوقتي الـ high-level EmailSender والـ low-level Gmail / Hotmail الاتنين بيعتمدوا على الـ IMail abstraction. وإضافة provider جديد بقت مجرد كلاس جديد.">
+                            Both the high-level <span class="ic">EmailSender</span> and the low-level <span
+                                class="ic">Gmail</span> / <span class="ic">Hotmail</span> now depend on the <span
+                                class="ic">IMail</span> abstraction. Adding a new provider is just a <strong>new
+                                class</strong>.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Dependency Inversion vs Dependency Injection"
+                        data-ar="الفرق بين Dependency Inversion و Dependency Injection">Dependency Inversion vs Dependency
+                        Injection</h3>
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Term" data-ar="المصطلح">Term</th>
+                                    <th data-en="What it is" data-ar="هو إيه">What it is</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Dependency Inversion</span></td>
+                                    <td data-en="A principle: reduce coupling so modules interact through abstractions, not concrete details."
+                                        data-ar="مبدأ: بنقلّل الـ coupling عشان الموديولز تتعامل من خلال abstractions، مش تفاصيل ملموسة.">
+                                        A <strong>principle</strong>: reduce coupling so modules interact through
+                                        abstractions, not concrete details.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Dependency Injection</span></td>
+                                    <td data-en="A design pattern / technique: the practical way we supply those dependencies — e.g. through the constructor."
+                                        data-ar="design pattern / أسلوب تنفيذ: الطريقة العملية اللي بنـ inject بيها الاعتماديات — مثلًا من خلال الـ constructor.">
+                                        A <strong>design pattern / technique</strong>: the practical way we supply those
+                                        dependencies — e.g. through the constructor.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="cend">
+                        <p class="cend__marks">◆ ◆ ◆</p>
+                        <p class="cend__title"
+                            data-en="That's the full journey — from what SOLID means, to all five principles with their violations and fixes."
+                            data-ar="دي الرحلة الكاملة — من معنى الـ SOLID لحد المبادئ الخمسة كلها بمخالفاتها وحلولها.">
+                            That's the full journey — from what SOLID means, to all five principles with their violations
+                            and fixes.</p>
+                        <p class="cend__by" data-en="The end — Ahmed Habib" data-ar="تمت بحمد الله — أحمد حبيب">The end —
+                            Ahmed Habib</p>
+
+                        <div class="cnext">
+                            <a href="presentation-patterns.html" class="btn btn--primary"
+                                data-en="Next course: Presentation Patterns &amp; Clean Architecture"
+                                data-ar="الكورس التالي: Presentation Patterns & Clean Architecture">Next course:
+                                Presentation Patterns &amp; Clean Architecture</a>
+                            <a href="uml.html" class="btn btn--ghost" data-en="Previous course: UML Class Diagrams"
+                                data-ar="الكورس السابق: مخطط الكلاسات بالـ UML">Previous course: UML Class Diagrams</a>
+                            <a href="../index.html#academy" class="btn btn--ghost" data-en="Back to all courses"
+                                data-ar="الرجوع لكل الكورسات">Back to all courses</a>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <a href="../index.html#home" class="logo logo--sm">
+                <span class="logo__bracket">&lt;</span><span class="logo__text">Ahmed Habib</span><span
+                    class="logo__bracket">/&gt;</span>
+            </a>
+            <p class="footer__copy" data-en="© 2026 Ahmed Habib. All rights reserved."
+                data-ar="© 2026 أحمد حبيب. جميع الحقوق محفوظة.">© 2026 Ahmed Habib. All rights reserved.</p>
+            <p class="footer__loc mono" data-en="6th of October, Egypt" data-ar="السادس من أكتوبر، مصر">6th of October,
+                Egypt</p>
+        </div>
+    </footer>
+
+    <button id="to-top" class="to-top" type="button" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 15-6-6-6 6" />
+        </svg>
+    </button>
+
+    <script src="../assets/js/course.js"></script>
+</body>
+
+</html>

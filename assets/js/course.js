@@ -1,0 +1,121 @@
+/* =========================================================
+   Ahmed Habib — Portfolio
+   course.js  ·  theme, language, reveal, progress & TOC
+   Shared by the course reading pages (courses/*.html).
+   Uses the same localStorage keys as main.js so the
+   theme & language stay in sync across the whole site.
+   ========================================================= */
+(function () {
+    'use strict';
+
+    const root = document.documentElement;
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+    /* ---------- Theme (dark / light) — persisted ---------- */
+    const THEME_KEY = 'ah-theme';
+    const themeToggle = $('#theme-toggle');
+
+    const applyTheme = (theme) => root.setAttribute('data-theme', theme);
+
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme) {
+        applyTheme(savedTheme);
+    } else {
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        applyTheme(prefersLight ? 'light' : 'dark');
+    }
+
+    themeToggle?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem(THEME_KEY, next);
+    });
+
+    /* ---------- Language (EN / AR) — persisted, RTL aware ---------- */
+    const LANG_KEY = 'ah-lang';
+    const langToggle = $('#lang-toggle');
+    const langLabel = $('#lang-label');
+
+    const setLanguage = (lang) => {
+        const isAr = lang === 'ar';
+        root.setAttribute('lang', lang);
+        root.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+
+        $$('[data-en][data-ar]').forEach((el) => {
+            const val = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+            if (val !== null) el.textContent = val;
+        });
+
+        if (langLabel) langLabel.textContent = isAr ? 'EN' : 'AR';
+        document.title = (isAr && root.dataset.titleAr) ? root.dataset.titleAr
+            : (root.dataset.titleEn || document.title);
+        localStorage.setItem(LANG_KEY, lang);
+    };
+
+    langToggle?.addEventListener('click', () => {
+        const next = root.getAttribute('lang') === 'ar' ? 'en' : 'ar';
+        setLanguage(next);
+    });
+
+    setLanguage(localStorage.getItem(LANG_KEY) || 'en');
+
+    /* ---------- Reading progress bar ---------- */
+    const bar = $('#reading-progress');
+    const updateProgress = () => {
+        const h = document.documentElement;
+        const scrolled = h.scrollTop;
+        const height = h.scrollHeight - h.clientHeight;
+        const pct = height > 0 ? (scrolled / height) * 100 : 0;
+        if (bar) bar.style.width = pct + '%';
+        $('#to-top')?.classList.toggle('is-visible', scrolled > 500);
+    };
+
+    /* ---------- TOC active highlighting ---------- */
+    const tocLinks = $$('.toc__link');
+    const sections = tocLinks
+        .map((l) => $(l.getAttribute('href')))
+        .filter(Boolean);
+
+    const updateToc = () => {
+        let current = '';
+        const pos = window.scrollY + 140;
+        sections.forEach((sec) => {
+            if (pos >= sec.offsetTop) current = sec.id;
+        });
+        tocLinks.forEach((l) =>
+            l.classList.toggle('is-active', l.getAttribute('href') === '#' + current)
+        );
+    };
+
+    window.addEventListener('scroll', () => {
+        updateProgress();
+        updateToc();
+    }, { passive: true });
+    updateProgress();
+    updateToc();
+
+    /* ---------- Scroll to top ---------- */
+    $('#to-top')?.addEventListener('click', () =>
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+    );
+
+    /* ---------- Reveal on scroll ---------- */
+    const revealEls = $$('.reveal');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((e) => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('is-visible');
+                        obs.unobserve(e.target);
+                    }
+                });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
+        );
+        revealEls.forEach((el) => io.observe(el));
+    } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+})();

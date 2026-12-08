@@ -1,0 +1,165 @@
+/* =========================================================
+   Ahmed Habib — Portfolio
+   responsive.css  ·  breakpoints & mobile navigation
+   ========================================================= */
+
+/* ---------- Tablet / small laptop ---------- */
+@media (max-width: 992px) {
+    .hero__inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.5rem;
+    }
+
+    .hero__content {
+        order: 2;
+    }
+
+    .hero__visual {
+        order: 1;
+    }
+
+    .hero__cta,
+    .hero__socials {
+        justify-content: center;
+    }
+
+    .hero__desc {
+        margin-inline: auto;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .about__photo {
+        max-width: 360px;
+        margin-inline: auto;
+    }
+
+    .about__stats,
+    .about__actions {
+        justify-content: center;
+    }
+}
+
+/* ---------- Mobile: nav drawer ---------- */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav {
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(80vw, 320px);
+        background: var(--bg-elev);
+        border-inline-start: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        transform: translateX(100%);
+        transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1001;
+    }
+
+    html[dir="rtl"] .nav {
+        inset: 0 auto 0 0;
+        border-inline-start: none;
+        border-inline-end: 1px solid var(--border);
+        transform: translateX(-100%);
+    }
+
+    .nav.is-open {
+        transform: translateX(0);
+    }
+
+    .nav__list {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 2rem;
+    }
+
+    .nav__link {
+        display: block;
+        text-align: center;
+        font-size: 1.1rem;
+        padding: 0.85rem;
+        width: 100%;
+    }
+
+    .nav__link::after {
+        display: none;
+    }
+
+    /* dim backdrop when menu open */
+    body.nav-open::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        backdrop-filter: blur(2px);
+    }
+
+    body.nav-open {
+        overflow: hidden;
+    }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 560px) {
+    .container {
+        padding-inline: 18px;
+    }
+
+    .hero__badge--exp {
+        inset-inline-start: -6px;
+    }
+
+    .hero__badge--lang {
+        inset-inline-end: -8px;
+    }
+
+    .btn {
+        padding: 0.75rem 1.3rem;
+        font-size: 0.92rem;
+    }
+
+    .hero__cta {
+        width: 100%;
+    }
+
+    .hero__cta .btn {
+        flex: 1 1 auto;
+    }
+
+    .about__stats {
+        gap: 1.4rem;
+    }
+
+    .timeline {
+        padding-inline-start: 28px;
+    }
+
+    .timeline__dot {
+        inset-inline-start: -28px;
+    }
+
+    .timeline__card {
+        padding: 1.3rem 1.3rem;
+    }
+
+    .footer__inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .to-top {
+        inset-block-end: 18px;
+        inset-inline-end: 18px;
+    }
+}

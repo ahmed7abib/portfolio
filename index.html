@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===== Primary SEO ===== -->
+    <title>Ahmed Habib — Senior Android Developer &amp; Android Engineer (Kotlin/Java)</title>
+    <meta name="description"
+        content="Ahmed Habib (Ahmed Adel Habib) — Senior Android Developer & Android Engineer with 4+ years of experience in Kotlin & Java, Clean Architecture, Jetpack & Jetpack Compose. Building robust, scalable Android apps.">
+    <meta name="keywords"
+        content="Ahmed Habib, Ahmed Adel Habib, أحمد حبيب, أحمد عادل حبيب, Android Developer, Android Engineer, Senior Android Developer, Kotlin Developer, Java Android, Jetpack Compose, Clean Architecture, Mobile Developer, مطور اندرويد, مهندس اندرويد">
+    <meta name="author" content="Ahmed Habib">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#0b0f17">
+    <link rel="canonical" href="https://ahmedhabib.netlify.app/">
+
+    <!-- ===== Open Graph (Facebook / LinkedIn / WhatsApp) ===== -->
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Ahmed Habib">
+    <meta property="og:title" content="Ahmed Habib — Senior Android Developer & Android Engineer">
+    <meta property="og:description"
+        content="Senior Android Developer & Android Engineer with 4+ years in Kotlin & Java, Clean Architecture, Jetpack & Jetpack Compose.">
+    <meta property="og:url" content="https://ahmedhabib.netlify.app/">
+    <meta property="og:image" content="https://ahmedhabib.netlify.app/assets/img/profile.jpg">
+    <meta property="og:image:alt" content="Ahmed Habib — Senior Android Developer">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ar_AR">
+    <meta property="profile:first_name" content="Ahmed">
+    <meta property="profile:last_name" content="Habib">
+
+    <!-- ===== Twitter / X Card ===== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ahmed Habib — Senior Android Developer & Android Engineer">
+    <meta name="twitter:description"
+        content="Senior Android Developer & Android Engineer with 4+ years in Kotlin & Java, Clean Architecture, Jetpack & Jetpack Compose.">
+    <meta name="twitter:image" content="https://ahmedhabib.netlify.app/assets/img/profile.jpg">
+
+    <link rel="icon" type="image/x-icon" href="assets/img/profile.jpg">
+    <link rel="manifest" href="seo/site.webmanifest">
+
+    <!-- ===== Structured data: Person (helps Google's Knowledge Graph) ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ahmed Habib",
+      "alternateName": ["Ahmed Adel Habib", "أحمد عادل حبيب", "أحمد حبيب"],
+      "url": "https://ahmedhabib.netlify.app/",
+      "image": "https://ahmedhabib.netlify.app/assets/img/profile.jpg",
+      "jobTitle": "Senior Android Developer",
+      "description": "Senior Android Developer & Android Engineer with 4+ years of experience in Kotlin & Java, Clean Architecture, Jetpack & Jetpack Compose.",
+      "email": "mailto:ahmed.a.habib2020@gmail.com",
+      "knowsAbout": ["Android", "Kotlin", "Java", "Jetpack Compose", "Clean Architecture", "Mobile Development", "Object-Oriented Programming", "UML"],
+      "sameAs": [
+        "https://github.com/ahmed7abib",
+        "https://linkedin.com/in/ahmed-habib-3a0a45164"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Ahmed Habib — Senior Android Developer",
+      "url": "https://ahmedhabib.netlify.app/",
+      "inLanguage": ["en", "ar"]
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/courses.css">
+</head>
+
+<body>
+    <!-- ===== Preloader ===== -->
+    <div class="preloader" id="preloader">
+        <div class="preloader__ring"></div>
+        <span class="preloader__mono">AH</span>
+    </div>
+
+    <!-- ===== Header / Navbar ===== -->
+    <header class="navbar" id="navbar">
+        <div class="container navbar__inner">
+            <a href="#home" class="logo">
+                <span class="logo__bracket">&lt;</span>
+                <span class="logo__text">Ahmed Habib</span>
+                <span class="logo__bracket">/&gt;</span>
+            </a>
+
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="#home" class="nav__link" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                    <li><a href="#about" class="nav__link" data-en="About" data-ar="نبذة">About</a></li>
+                    <li><a href="#experience" class="nav__link" data-en="Experience" data-ar="الخبرات">Experience</a></li>
+                    <li><a href="#projects" class="nav__link" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+                    <li><a href="#skills" class="nav__link" data-en="Skills" data-ar="المهارات">Skills</a></li>
+                    <li><a href="#certificates" class="nav__link" data-en="Certificates" data-ar="شهاداتي">Certificates</a></li>
+                    <li><a href="#academy" class="nav__link" data-en="Courses" data-ar="كورساتي">Courses</a></li>
+                    <li><a href="#contact" class="nav__link" data-en="Contact" data-ar="تواصل">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="navbar__actions">
+                <!-- Language toggle -->
+                <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch language"
+                    title="Switch language">
+                    <span class="icon-btn__label" id="lang-label">AR</span>
+                </button>
+
+                <!-- Theme toggle -->
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+                    <svg class="icon icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg class="icon icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+
+                <!-- Hamburger -->
+                <button class="hamburger" id="hamburger" type="button" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <section id="home" class="hero">
+        <div class="hero__bg" aria-hidden="true">
+            <span class="hero__orb hero__orb--1"></span>
+            <span class="hero__orb hero__orb--2"></span>
+            <span class="hero__grid"></span>
+        </div>
+
+        <div class="container hero__inner">
+            <div class="hero__content reveal">
+                <p class="hero__greeting" data-en="Hello, I'm" data-ar="مرحباً، أنا">Hello, I'm</p>
+                <h1 class="hero__title" data-en="Ahmed Adel Habib" data-ar="أحمد عادل حبيب">Ahmed Adel Habib</h1>
+                <h2 class="hero__role">
+                    <span class="hero__role-static" data-en="I'm a " data-ar="أنا ">I'm a </span>
+                    <span class="hero__role-typed" id="typed"></span>
+                </h2>
+                <p class="hero__desc"
+                    data-en="Building robust, scalable Android apps with Kotlin & Java — from clean architecture to pixel-perfect UI."
+                    data-ar="أبني تطبيقات أندرويد قوية وقابلة للتوسع باستخدام Kotlin وJava — من البنية النظيفة إلى واجهات دقيقة.">
+                    Building robust, scalable Android apps with Kotlin &amp; Java — from clean architecture to
+                    pixel-perfect UI.
+                </p>
+
+                <div class="hero__cta">
+                    <a href="#projects" class="btn btn--primary" data-en="View My Work" data-ar="شاهد أعمالي">View My Work</a>
+                    <a href="https://drive.google.com/file/d/1hpocevqOWbAz4CUtfCnW_s2r9HfmlHTd/view?usp=drivesdk"
+                        target="_blank" rel="noopener" class="btn btn--ghost" data-en="Download CV" data-ar="تحميل CV"
+                        download>
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                        </svg>
+                        <span data-en="Download CV" data-ar="تحميل CV">Download CV</span>
+                    </a>
+                </div>
+
+                <div class="hero__socials">
+                    <a href="https://github.com/ahmed7abib" target="_blank" rel="noopener" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.42.36.8 1.08.8 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z" />
+                        </svg>
+                    </a>
+                    <a href="https://linkedin.com/in/ahmed-habib-3a0a45164" target="_blank" rel="noopener"
+                        aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.74v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.74C24 .78 23.2 0 22.22 0z" />
+                        </svg>
+                    </a>
+                    <a href="mailto:ahmed.a.habib2020@gmail.com" aria-label="Email">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m22 7-10 6L2 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero__visual reveal">
+                <div class="hero__photo">
+                    <img src="assets/img/profile.jpg" alt="Ahmed Habib" loading="eager">
+                    <span class="hero__photo-glow" aria-hidden="true"></span>
+                </div>
+                <div class="hero__badge hero__badge--exp">
+                    <strong>4+</strong>
+                    <span data-en="Years" data-ar="سنوات">Years</span>
+                </div>
+                <div class="hero__badge hero__badge--lang">
+                    <span class="mono">Kotlin</span>
+                    <span class="mono">Java</span>
+                </div>
+            </div>
+        </div>
+
+        <a href="#about" class="hero__scroll" aria-label="Scroll down">
+            <span class="hero__mouse"><span></span></span>
+        </a>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section__head reveal">
+                <span class="section__tag" data-en="01 — About" data-ar="01 — نبذة">01 — About</span>
+                <h2 class="section__title" data-en="About Me" data-ar="نبذة عني">About Me</h2>
+            </div>
+
+            <div class="about reveal">
+                <div class="about__photo">
+                    <img src="assets/img/profile.jpg" alt="Ahmed Habib" loading="lazy">
+                </div>
+                <div class="about__body">
+                    <h3 data-en="Senior Android Developer" data-ar="مطور أندرويد أول">Senior Android Developer</h3>
+                    <p data-en="I'm a Senior Android Developer with 4+ years of experience in Kotlin and Java, holding a bachelor's degree in computer science. I build robust Android applications from scratch, maintain and optimize existing codebases, and efficiently troubleshoot complex issues."
+                        data-ar="أنا مطوّر أندرويد أول بخبرة تزيد عن 4 سنوات في Kotlin وJava، حاصل على بكالوريوس علوم الحاسب. أبني تطبيقات أندرويد من الصفر، وأصون الأكواد وأحسّن أداءها، وأحل المشكلات المعقدة بكفاءة.">
+                        I'm a Senior Android Developer with <strong>4+ years</strong> of experience in Kotlin and Java,
+                        holding a bachelor's degree in computer science. I build robust Android applications from
+                        scratch, maintain and optimize existing codebases, and efficiently troubleshoot complex issues.
+                    </p>
+                    <p data-en="Expertise in modern Android practices — Clean Architecture, Android Jetpack, design patterns, SOLID principles, and MVVM/MVI. Experienced with POS devices and fintech apps. Currently at Elsewedy Electrometer Group."
+                        data-ar="خبرة في أحدث ممارسات أندرويد — Clean Architecture وAndroid Jetpack وأنماط التصميم ومبادئ SOLID ومعماريات MVVM/MVI. خبرة في أجهزة نقاط البيع وتطبيقات الفينتك. أعمل حالياً في Elsewedy Electrometer Group.">
+                        Expertise in modern Android practices — Clean Architecture, Android Jetpack, design patterns,
+                        SOLID principles, and MVVM/MVI. Experienced with POS devices and fintech apps. Currently at
+                        Elsewedy Electrometer Group.
+                    </p>
+
+                    <div class="about__stats">
+                        <div class="stat">
+                            <strong class="stat__num" data-count="4">0</strong><span class="stat__plus">+</span>
+                            <span class="stat__label" data-en="Years Experience" data-ar="سنوات خبرة">Years Experience</span>
+                        </div>
+                        <div class="stat">
+                            <strong class="stat__num" data-count="9">0</strong><span class="stat__plus">+</span>
+                            <span class="stat__label" data-en="Projects Shipped" data-ar="مشروع منجز">Projects Shipped</span>
+                        </div>
+                        <div class="stat">
+                            <strong class="stat__num" data-count="3">0</strong>
+                            <span class="stat__label" data-en="Companies" data-ar="شركات">Companies</span>
+                        </div>
+                    </div>
+
+                    <div class="about__actions">
+                        <a href="#contact" class="btn btn--primary" data-en="Get in touch" data-ar="تواصل معي">Get in touch</a>
+                        <a href="#experience" class="btn btn--ghost" data-en="My journey" data-ar="مسيرتي">My journey</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section id="experience" class="section section--alt">
+        <div class="container">
+            <div class="section__head reveal">
+                <span class="section__tag" data-en="02 — Career" data-ar="02 — المسيرة">02 — Career</span>
+                <h2 class="section__title" data-en="Work Experience" data-ar="الخبرات العملية">Work Experience</h2>
+            </div>
+
+            <div class="timeline">
+                <article class="timeline__item reveal">
+                    <div class="timeline__dot"></div>
+                    <div class="timeline__card">
+                        <span class="timeline__period" data-en="Jan 2024 — Present" data-ar="يناير 2024 — حتى الآن">Jan 2024 — Present</span>
+                        <h3 class="timeline__role" data-en="Senior Android Developer" data-ar="مطور أندرويد أول">Senior Android Developer</h3>
+                        <p class="timeline__company" data-en="El Sewedy Electrometer Group" data-ar="مجموعة السويدي إلكتروميتر">El Sewedy Electrometer Group</p>
+                        <ul>
+                            <li data-en="Led development of MeterOps & Azka Pay apps from concept to release, following Clean Architecture and engineering best practices."
+                                data-ar="قيادة تطوير تطبيقات MeterOps وAzka Pay من الفكرة إلى الإصدار باتباع البنية النظيفة وأفضل الممارسات.">
+                                Led development of MeterOps &amp; Azka Pay apps from concept to release, following Clean
+                                Architecture and engineering best practices.</li>
+                            <li data-en="Collaborated with the full team on the Sewedy Card Utility (SCU) system."
+                                data-ar="التعاون مع الفريق الكامل على نظام Sewedy Card Utility (SCU).">
+                                Collaborated with the full team on the Sewedy Card Utility (SCU) system.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="timeline__item reveal">
+                    <div class="timeline__dot"></div>
+                    <div class="timeline__card">
+                        <span class="timeline__period" data-en="Jan 2022 — Jan 2024" data-ar="يناير 2022 — يناير 2024">Jan 2022 — Jan 2024</span>
+                        <h3 class="timeline__role" data-en="Junior Android Developer" data-ar="مطور أندرويد">Junior Android Developer</h3>
+                        <p class="timeline__company" data-en="El Sewedy Electrometer Group" data-ar="مجموعة السويدي إلكتروميتر">El Sewedy Electrometer Group</p>
+                        <ul>
+                            <li data-en="Contributed to the complete revamp of E-Cash and the Ethiopia Charging Tool."
+                                data-ar="المساهمة في التجديد الكامل لتطبيقي E-Cash وأداة الشحن الإثيوبية.">
+                                Contributed to the complete revamp of E-Cash and the Ethiopia Charging Tool.</li>
+                            <li data-en="Refactored legacy codebases for reliability, scalability, and maintainability."
+                                data-ar="إعادة هيكلة الأكواد القديمة لتحسين الموثوقية والقابلية للتوسع والصيانة.">
+                                Refactored legacy codebases for reliability, scalability, and maintainability.</li>
+                            <li data-en="Improved UI/UX performance and stability while reducing maintenance complexity."
+                                data-ar="تحسين أداء واستقرار واجهة المستخدم مع تقليل تعقيد الصيانة.">
+                                Improved UI/UX performance and stability while reducing maintenance complexity.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="timeline__item reveal">
+                    <div class="timeline__dot"></div>
+                    <div class="timeline__card">
+                        <span class="timeline__period" data-en="Jan 2021 — Jan 2022" data-ar="يناير 2021 — يناير 2022">Jan 2021 — Jan 2022</span>
+                        <h3 class="timeline__role" data-en="Android Developer" data-ar="مطور أندرويد">Android Developer</h3>
+                        <p class="timeline__company" data-en="Skep Solutions" data-ar="شركة Skep Solutions">Skep Solutions</p>
+                        <ul>
+                            <li data-en="Played a key role in developing the Skep Home and Skep Pro apps."
+                                data-ar="لعب دور رئيسي في تطوير تطبيقي Skep Home وSkep Pro.">
+                                Played a key role in developing the Skep Home and Skep Pro apps.</li>
+                            <li data-en="Worked closely with backend and iOS teams to deliver the product from MVP to production."
+                                data-ar="التعاون الوثيق مع فرق الباك إند وiOS لتسليم المنتج من MVP إلى الإنتاج.">
+                                Worked closely with backend and iOS teams to deliver the product from MVP to production.</li>
+                            <li data-en="Focused on Clean Architecture, MVVM, and SOLID principles."
+                                data-ar="التركيز على البنية النظيفة وMVVM ومبادئ SOLID.">
+                                Focused on Clean Architecture, MVVM, and SOLID principles.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="section__head reveal">
+                <span class="section__tag" data-en="03 — Portfolio" data-ar="03 — الأعمال">03 — Portfolio</span>
+                <h2 class="section__title" data-en="Featured Projects" data-ar="المشاريع المميزة">Featured Projects</h2>
+            </div>
+
+            <div class="projects">
+                <article class="project reveal">
+                    <div class="project__media"><img src="assets/img/ops.png" alt="MeterOps" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>MeterOps</h3>
+                            <span class="tag tag--kotlin">Kotlin</span>
+                        </div>
+                        <p data-en="A complete workforce management system for smart-meter field operations — assign technicians, track installations and replacements, with Google Maps integration."
+                            data-ar="نظام إدارة قوى عاملة متكامل لعمليات العدادات الذكية الميدانية — تعيين الفنيين وتتبع التركيبات والاستبدال مع تكامل خرائط جوجل.">
+                            A complete workforce management system for smart-meter field operations — assign technicians,
+                            track installations and replacements, with Google Maps integration.</p>
+                    </div>
+                </article>
+
+                <article class="project reveal">
+                    <div class="project__media"><img src="assets/img/azka.png" alt="Azka Pay" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>Azka Pay</h3>
+                            <span class="tag tag--kotlin">Kotlin</span>
+                        </div>
+                        <p data-en="A mobile payment platform for electricity, water, gas, telecom, and internet — featuring NFC cardless charging for smart meters and secure payment workflows."
+                            data-ar="منصة دفع محمولة للكهرباء والمياه والغاز والاتصالات والإنترنت — مع الشحن بدون بطاقة عبر NFC للعدادات الذكية وسير عمل دفع آمن.">
+                            A mobile payment platform for electricity, water, gas, telecom, and internet — featuring NFC
+                            cardless charging for smart meters and secure payment workflows.</p>
+                    </div>
+                </article>
+
+                <article class="project reveal">
+                    <div class="project__media"><img src="assets/img/default.png" alt="Sewedy Card Utility" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>Sewedy Card Utility</h3>
+                            <span class="tag tag--java">Java</span>
+                        </div>
+                        <p data-en="A modular Android system for reading and writing all types of Elsewedy smart cards used in meter charging and firmware updates."
+                            data-ar="نظام أندرويد معياري للقراءة والكتابة على جميع أنواع بطاقات السويدي الذكية المستخدمة في شحن العدادات وتحديثات الفيرموير.">
+                            A modular Android system for reading and writing all types of Elsewedy smart cards used in
+                            meter charging and firmware updates.</p>
+                    </div>
+                </article>
+
+                <article class="project reveal">
+                    <div class="project__media"><img src="assets/img/nano.png" alt="Nano Jobs" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>Nano Jobs</h3>
+                            <span class="tag tag--flutter">Flutter</span>
+                        </div>
+                        <p data-en="A cross-platform app connecting users with professional nursing services for in-home, post-surgery, and elderly care — with booking, secure payments, notifications, and ratings."
+                            data-ar="تطبيق متعدد المنصات يربط المستخدمين بخدمات تمريض احترافية للرعاية المنزلية وما بعد الجراحة ورعاية المسنين — مع الحجز والمدفوعات الآمنة والإشعارات والتقييم.">
+                            A cross-platform app connecting users with professional nursing services for in-home,
+                            post-surgery, and elderly care — with booking, secure payments, notifications, and ratings.</p>
+                    </div>
+                </article>
+
+                <article class="project reveal">
+                    <div class="project__media"><img src="assets/img/default.png" alt="E-Cash" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>E-Cash</h3>
+                            <span class="tag tag--java">Java</span>
+                        </div>
+                        <p data-en="Used by companies like TAQA, Petrotrade, and NatGas for gas-card charging and bill payments via NFC and RFID handheld devices."
+                            data-ar="تستخدمه شركات مثل طاقة وPetrotrade وNatGas لشحن بطاقات الغاز ودفع الفواتير عبر أجهزة NFC وRFID المحمولة.">
+                            Used by companies like TAQA, Petrotrade, and NatGas for gas-card charging and bill payments
+                            via NFC and RFID handheld devices.</p>
+                    </div>
+                </article>
+
+                <article class="project reveal">
+                    <div class="project__media"><img src="assets/img/skep.png" alt="Skep Home & Pro" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>Skep Home &amp; Pro</h3>
+                            <span class="tag tag--kotlin">Kotlin</span>
+                        </div>
+                        <p data-en="On-demand home-cleaning services across Canada with online Stripe payments, built on a scalable and secure architecture."
+                            data-ar="خدمات تنظيف منازل عند الطلب في كندا مع مدفوعات Stripe عبر الإنترنت، مبنية على بنية قابلة للتوسع وآمنة.">
+                            On-demand home-cleaning services across Canada with online Stripe payments, built on a
+                            scalable and secure architecture.</p>
+                    </div>
+                </article>
+
+                <article class="project reveal">
+                    <div class="project__media"><img src="assets/img/default.png" alt="Ethiopia Charging Tool" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>Ethiopia Charging Tool</h3>
+                            <span class="tag tag--java">Java</span>
+                        </div>
+                        <p data-en="An Android app enabling Ethiopian electricity companies to manage meter recharges via chip or RFID, supporting both local and remote charging."
+                            data-ar="تطبيق أندرويد يمكّن شركات الكهرباء الإثيوبية من إدارة شحن العدادات عبر الشريحة أو RFID، ويدعم الشحن المحلي والبعيد.">
+                            An Android app enabling Ethiopian electricity companies to manage meter recharges via chip or
+                            RFID, supporting both local and remote charging.</p>
+                    </div>
+                </article>
+
+                <article class="project reveal">
+                    <div class="project__media"><img src="assets/img/team.png" alt="TeamKnot" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>TeamKnot</h3>
+                            <span class="tag tag--kotlin">Kotlin</span>
+                        </div>
+                        <p data-en="An app that organizes clubs and teams, letting members (players, parents, coaches) view training schedules and events, pay invoices, and chat in-app."
+                            data-ar="تطبيق يُنظّم الأندية والفرق، ويتيح للأعضاء (لاعبين وآباء ومدربين) عرض جداول التدريب والفعاليات ودفع الفواتير والمحادثة داخل التطبيق.">
+                            An app that organizes clubs and teams, letting members (players, parents, coaches) view
+                            training schedules and events, pay invoices, and chat in-app.</p>
+                    </div>
+                </article>
+
+                <article class="project reveal">
+                    <div class="project__media"><img src="assets/img/buit.png" alt="BIUT" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>BIUT</h3>
+                            <span class="tag tag--kotlin">Kotlin</span>
+                        </div>
+                        <p data-en="A property-booking app in Saudi Arabia for chalets, apartments, and farms — with online payments via Moyasar and automated payouts through Stripe."
+                            data-ar="تطبيق حجز عقارات في السعودية للشاليهات والشقق والمزارع — مع مدفوعات عبر Moyasar ومدفوعات آلية عبر Stripe.">
+                            A property-booking app in Saudi Arabia for chalets, apartments, and farms — with online
+                            payments via Moyasar and automated payouts through Stripe.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="section section--alt">
+        <div class="container">
+            <div class="section__head reveal">
+                <span class="section__tag" data-en="04 — Stack" data-ar="04 — الأدوات">04 — Stack</span>
+                <h2 class="section__title" data-en="Technical Skills" data-ar="المهارات التقنية">Technical Skills</h2>
+            </div>
+
+            <div class="skills">
+                <div class="skill-card reveal">
+                    <h3 data-en="Languages" data-ar="اللغات">Languages</h3>
+                    <div class="chips">
+                        <span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">Flutter</span>
+                    </div>
+                </div>
+                <div class="skill-card reveal">
+                    <h3 data-en="Architecture & Design" data-ar="البنية والتصميم">Architecture &amp; Design</h3>
+                    <div class="chips">
+                        <span class="chip">MVVM</span><span class="chip">MVI</span><span class="chip">MVP</span><span class="chip">Clean Architecture</span><span class="chip">Modularization</span>
+                    </div>
+                </div>
+                <div class="skill-card reveal">
+                    <h3 data-en="Android Core" data-ar="أساسيات أندرويد">Android Core</h3>
+                    <div class="chips">
+                        <span class="chip">Android SDK</span><span class="chip">Jetpack Compose</span><span class="chip">XML</span>
+                    </div>
+                </div>
+                <div class="skill-card reveal">
+                    <h3 data-en="Jetpack" data-ar="مكتبات Jetpack">Jetpack</h3>
+                    <div class="chips">
+                        <span class="chip">ViewModel</span><span class="chip">Data Binding</span><span class="chip">Lifecycle</span><span class="chip">Navigation</span><span class="chip">Room</span>
+                    </div>
+                </div>
+                <div class="skill-card reveal">
+                    <h3 data-en="Networking" data-ar="الشبكات">Networking</h3>
+                    <div class="chips">
+                        <span class="chip">Retrofit</span><span class="chip">Ktor</span><span class="chip">GraphQL</span><span class="chip">REST APIs</span>
+                    </div>
+                </div>
+                <div class="skill-card reveal">
+                    <h3 data-en="Dependency Injection" data-ar="حقن التبعيات">Dependency Injection</h3>
+                    <div class="chips">
+                        <span class="chip">Hilt</span><span class="chip">Koin</span>
+                    </div>
+                </div>
+                <div class="skill-card reveal">
+                    <h3 data-en="Reactive" data-ar="البرمجة التفاعلية">Reactive</h3>
+                    <div class="chips">
+                        <span class="chip">Coroutines</span><span class="chip">Flow</span><span class="chip">RxJava</span><span class="chip">LiveData</span>
+                    </div>
+                </div>
+                <div class="skill-card reveal">
+                    <h3 data-en="Other" data-ar="أخرى">Other</h3>
+                    <div class="chips">
+                        <span class="chip">Firebase</span><span class="chip">Google Maps</span><span class="chip">NFC</span><span class="chip">Git</span><span class="chip">Unit Testing</span><span class="chip">RSA/AES</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Certificates ===== -->
+    <section id="certificates" class="section">
+        <div class="container">
+            <div class="section__head reveal">
+                <span class="section__tag" data-en="05 — Certificates" data-ar="05 — شهاداتي">05 — Certificates</span>
+                <h2 class="section__title" data-en="Certifications" data-ar="شهاداتي">Certifications</h2>
+            </div>
+
+            <div class="courses">
+                <article class="course reveal">
+                    <div class="course__media"><img src="assets/img/udemy1.jpg" alt="Master Spring Boot 3" loading="lazy"></div>
+                    <div class="course__body">
+                        <div class="course__meta"><span class="tag">Udemy</span><span class="course__year mono">2024</span></div>
+                        <h3>Master Spring Boot 3</h3>
+                    </div>
+                </article>
+                <article class="course reveal">
+                    <div class="course__media"><img src="assets/img/udactiy.jpg" alt="Android Basics Nanodegree" loading="lazy"></div>
+                    <div class="course__body">
+                        <div class="course__meta"><span class="tag">Udacity</span><span class="course__year mono">2018</span></div>
+                        <h3>Android Basics Nanodegree</h3>
+                    </div>
+                </article>
+                <article class="course reveal">
+                    <div class="course__media"><img src="assets/img/kotlin.jpg" alt="Kotlin Design Patterns" loading="lazy"></div>
+                    <div class="course__body">
+                        <div class="course__meta"><span class="tag">Udemy</span><span class="course__year mono">2024</span></div>
+                        <h3>Complete Kotlin Design Patterns Masterclass</h3>
+                    </div>
+                </article>
+                <article class="course reveal">
+                    <div class="course__media"><img src="assets/img/test.jpg" alt="Android Testing" loading="lazy"></div>
+                    <div class="course__body">
+                        <div class="course__meta"><span class="tag">Udemy</span><span class="course__year mono">2024</span></div>
+                        <h3>Android Testing: Unit Tests, Hilt, ViewModels</h3>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== My Educational Courses (Academy) ===== -->
+    <section id="academy" class="section section--alt">
+        <div class="container">
+            <div class="section__head reveal">
+                <span class="section__tag" data-en="06 — Academy" data-ar="06 — أكاديميتي">06 — Academy</span>
+                <h2 class="section__title" data-en="My Educational Courses" data-ar="كورساتي التعليمية">My Educational
+                    Courses</h2>
+            </div>
+
+            <!-- Category: Computer Science | Software Engineering -->
+            <div class="academy__category reveal">
+                <div class="category__head">
+                    <span class="category__icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16" />
+                        </svg>
+                    </span>
+                    <h3 class="category__title">
+                        <span data-en="Computer Science | Software Engineering"
+                            data-ar="علوم الحاسب | هندسة البرمجيات">Computer Science | Software Engineering</span>
+                        <span class="category__sub" data-en="3 courses · Arabic &amp; English"
+                            data-ar="3 كورسات · عربي وإنجليزي">3 courses · Arabic &amp; English</span>
+                    </h3>
+                </div>
+
+                <div class="academy__grid">
+                    <!-- OOP -->
+                    <a class="acourse" href="courses/oop.html">
+                        <div class="acourse__top">
+                            <span class="acourse__badge">OOP</span>
+                            <span class="acourse__lessons" data-en="11 lessons" data-ar="11 درس">11 lessons</span>
+                        </div>
+                        <h4 class="acourse__title" data-en="Object-Oriented Programming"
+                            data-ar="البرمجة الكائنية التوجه">Object-Oriented Programming</h4>
+                        <p class="acourse__desc"
+                            data-en="Principles & concepts of OOP — from the four pillars and encapsulation to inheritance, interfaces, abstraction, and polymorphism."
+                            data-ar="مبادئ ومفاهيم الـ OOP — من الأركان الأربعة والتغليف إلى الوراثة والواجهات والتجريد وتعدد الأشكال.">
+                            Principles &amp; concepts of OOP — from the four pillars and encapsulation to inheritance,
+                            interfaces, abstraction, and polymorphism.</p>
+                        <div class="acourse__foot">
+                            <span class="acourse__langs"><span>AR</span><span>EN</span></span>
+                            <span class="acourse__go" data-en="Read course" data-ar="افتح الكورس">Read course
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- UML -->
+                    <a class="acourse" href="courses/uml.html">
+                        <div class="acourse__top">
+                            <span class="acourse__badge">UML</span>
+                            <span class="acourse__lessons" data-en="11 lessons" data-ar="11 درس">11 lessons</span>
+                        </div>
+                        <h4 class="acourse__title" data-en="UML Class Diagrams" data-ar="مخطط الكلاسات بالـ UML">UML
+                            Class Diagrams</h4>
+                        <p class="acourse__desc"
+                            data-en="How to model and document your design — class boxes, visibility, and every relationship: inheritance, realization, composition, aggregation & dependency."
+                            data-ar="إزاي ترسم وتوثّق تصميمك — صناديق الكلاسات، رموز الوصول، وكل العلاقات: الوراثة والـ Realization والاحتواء والـ Aggregation والاعتمادية.">
+                            How to model and document your design — class boxes, visibility, and every relationship:
+                            inheritance, realization, composition, aggregation &amp; dependency.</p>
+                        <div class="acourse__foot">
+                            <span class="acourse__langs"><span>AR</span><span>EN</span></span>
+                            <span class="acourse__go" data-en="Read course" data-ar="افتح الكورس">Read course
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- SOLID -->
+                    <a class="acourse" href="courses/solid.html">
+                        <div class="acourse__top">
+                            <span class="acourse__badge">SOLID</span>
+                            <span class="acourse__lessons" data-en="6 lessons" data-ar="6 دروس">6 lessons</span>
+                        </div>
+                        <h4 class="acourse__title" data-en="SOLID Principles" data-ar="مبادئ SOLID">SOLID Principles</h4>
+                        <p class="acourse__desc"
+                            data-en="The five principles of OOP design — single responsibility, open/closed, Liskov substitution, interface segregation & dependency inversion, each with a violation and its fix."
+                            data-ar="مبادئ التصميم الخمسة في الـ OOP — المسؤولية الواحدة، المفتوح/المغلق، استبدال ليسكوف، فصل الواجهات، وعكس الاعتمادية، كل واحد بمخالفته وحلّه.">
+                            The five principles of OOP design — single responsibility, open/closed, Liskov substitution,
+                            interface segregation &amp; dependency inversion, each with a violation and its fix.</p>
+                        <div class="acourse__foot">
+                            <span class="acourse__langs"><span>AR</span><span>EN</span></span>
+                            <span class="acourse__go" data-en="Read course" data-ar="افتح الكورس">Read course
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Category: Android Development -->
+            <div class="academy__category reveal">
+                <div class="category__head">
+                    <span class="category__icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                            <path d="M12 18h.01" />
+                        </svg>
+                    </span>
+                    <h3 class="category__title">
+                        <span data-en="Android Development" data-ar="تطوير تطبيقات أندرويد">Android Development</span>
+                        <span class="category__sub" data-en="2 courses · Arabic &amp; English"
+                            data-ar="كورسين · عربي وإنجليزي">2 courses · Arabic &amp; English</span>
+                    </h3>
+                </div>
+
+                <div class="academy__grid">
+                    <!-- Presentation Patterns & Clean Architecture -->
+                    <a class="acourse" href="courses/presentation-patterns.html">
+                        <div class="acourse__top">
+                            <span class="acourse__badge">Arch</span>
+                            <span class="acourse__lessons" data-en="8 lessons" data-ar="8 دروس">8 lessons</span>
+                        </div>
+                        <h4 class="acourse__title" data-en="Presentation Patterns &amp; Clean Architecture"
+                            data-ar="Presentation Patterns & Clean Architecture">Presentation Patterns &amp; Clean
+                            Architecture</h4>
+                        <p class="acourse__desc"
+                            data-en="From organizing the Presentation Layer — MVC, MVP & MVVM — to a complete Clean Architecture: the 3 layers, UseCases, model mapping, project structure & testing."
+                            data-ar="من تنظيم الـ Presentation Layer — الـ MVC والـ MVP والـ MVVM — لحد Clean Architecture كاملة: الطبقات التلاتة والـ UseCases والـ Mapping وتنظيم المشروع والـ Testing.">
+                            From organizing the Presentation Layer — MVC, MVP &amp; MVVM — to a complete Clean
+                            Architecture: the 3 layers, UseCases, model mapping, project structure &amp; testing.</p>
+                        <div class="acourse__foot">
+                            <span class="acourse__langs"><span>AR</span><span>EN</span></span>
+                            <span class="acourse__go" data-en="Read course" data-ar="افتح الكورس">Read course
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Jetpack Compose -->
+                    <a class="acourse" href="courses/jetpack-compose.html">
+                        <div class="acourse__top">
+                            <span class="acourse__badge">Compose</span>
+                            <span class="acourse__lessons" data-en="14 lessons" data-ar="14 درس">14 lessons</span>
+                        </div>
+                        <h4 class="acourse__title" data-en="Jetpack Compose" data-ar="Jetpack Compose">Jetpack
+                            Compose</h4>
+                        <p class="acourse__desc"
+                            data-en="Modern Android UI with Compose — from the Composable function and the declarative paradigm to State, Recomposition, Stability & performance, and Side Effects."
+                            data-ar="واجهات أندرويد الحديثة بالـ Compose — من الـ Composable Function والأسلوب التصريحي لحد الـ State والـ Recomposition والـ Stability والأداء والـ Side Effects.">
+                            Modern Android UI with Compose — from the Composable function and the declarative paradigm
+                            to State, Recomposition, Stability &amp; performance, and Side Effects.</p>
+                        <div class="acourse__foot">
+                            <span class="acourse__langs"><span>AR</span><span>EN</span></span>
+                            <span class="acourse__go" data-en="Read course" data-ar="افتح الكورس">Read course
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section__head reveal">
+                <span class="section__tag" data-en="07 — Contact" data-ar="07 — تواصل">07 — Contact</span>
+                <h2 class="section__title" data-en="Let's Work Together" data-ar="لنعمل معاً">Let's Work Together</h2>
+            </div>
+
+            <div class="contact reveal">
+                <p class="contact__lead"
+                    data-en="Have a project in mind or just want to say hi? My inbox is always open."
+                    data-ar="عندك مشروع في بالك أو حابب تسلّم؟ بريدي مفتوح دائماً.">
+                    Have a project in mind or just want to say hi? My inbox is always open.
+                </p>
+
+                <div class="contact__grid">
+                    <a class="contact__item" href="mailto:ahmed.a.habib2020@gmail.com">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" />
+                        </svg>
+                        <span class="contact__label" data-en="Email" data-ar="البريد">Email</span>
+                        <span class="contact__value">ahmed.a.habib2020@gmail.com</span>
+                    </a>
+                    <a class="contact__item" href="tel:+201559955496">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                        <span class="contact__label" data-en="Phone" data-ar="الهاتف">Phone</span>
+                        <span class="contact__value">+20 155 995 5496</span>
+                    </a>
+                    <a class="contact__item" href="https://github.com/ahmed7abib" target="_blank" rel="noopener">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.23 2.75.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.42.36.8 1.08.8 2.18v3.23c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z" />
+                        </svg>
+                        <span class="contact__label">GitHub</span>
+                        <span class="contact__value">@ahmed7abib</span>
+                    </a>
+                    <a class="contact__item" href="https://linkedin.com/in/ahmed-habib-3a0a45164" target="_blank"
+                        rel="noopener">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.74v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.74C24 .78 23.2 0 22.22 0z" />
+                        </svg>
+                        <span class="contact__label">LinkedIn</span>
+                        <span class="contact__value">Ahmed Habib</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <a href="#home" class="logo logo--sm">
+                <span class="logo__bracket">&lt;</span><span class="logo__text">Ahmed Habib</span><span class="logo__bracket">/&gt;</span>
+            </a>
+            <p class="footer__copy" data-en="© 2025 Ahmed Habib. All rights reserved." data-ar="© 2025 أحمد حبيب. جميع الحقوق محفوظة.">
+                © 2025 Ahmed Habib. All rights reserved.</p>
+            <p class="footer__loc mono" data-en="6th of October, Egypt" data-ar="السادس من أكتوبر، مصر">6th of October, Egypt</p>
+        </div>
+    </footer>
+
+    <!-- ===== Scroll to top ===== -->
+    <button id="to-top" class="to-top" type="button" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 15-6-6-6 6" />
+        </svg>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,237 @@
+/* =========================================================
+   Ahmed Habib — Portfolio
+   main.js  ·  theme, language, nav, reveal & micro-interactions
+   ========================================================= */
+(function () {
+    'use strict';
+
+    const root = document.documentElement;
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+    /* ---------------------------------------------------------
+       Preloader
+       --------------------------------------------------------- */
+    window.addEventListener('load', () => {
+        const pre = $('#preloader');
+        if (pre) setTimeout(() => pre.classList.add('is-hidden'), 350);
+    });
+
+    /* ---------------------------------------------------------
+       Theme (dark / light) — persisted
+       --------------------------------------------------------- */
+    const THEME_KEY = 'ah-theme';
+    const themeToggle = $('#theme-toggle');
+
+    const applyTheme = (theme) => root.setAttribute('data-theme', theme);
+
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme) {
+        applyTheme(savedTheme);
+    } else {
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        applyTheme(prefersLight ? 'light' : 'dark');
+    }
+
+    themeToggle?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem(THEME_KEY, next);
+    });
+
+    /* ---------------------------------------------------------
+       Language (EN / AR) — persisted, RTL aware
+       --------------------------------------------------------- */
+    const LANG_KEY = 'ah-lang';
+    const langToggle = $('#lang-toggle');
+    const langLabel = $('#lang-label');
+    let typer = null; // forward ref to retrigger typing on lang change
+
+    const setLanguage = (lang) => {
+        const isAr = lang === 'ar';
+        root.setAttribute('lang', lang);
+        root.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+
+        $$('[data-en][data-ar]').forEach((el) => {
+            const val = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+            if (val !== null) el.textContent = val;
+        });
+
+        if (langLabel) langLabel.textContent = isAr ? 'EN' : 'AR';
+        localStorage.setItem(LANG_KEY, lang);
+
+        if (typer) typer.restart();
+    };
+
+    langToggle?.addEventListener('click', () => {
+        const next = root.getAttribute('lang') === 'ar' ? 'en' : 'ar';
+        setLanguage(next);
+    });
+
+    /* ---------------------------------------------------------
+       Navbar: scrolled state + active link
+       --------------------------------------------------------- */
+    const navbar = $('#navbar');
+    const navLinks = $$('.nav__link');
+    const sections = navLinks
+        .map((l) => $(l.getAttribute('href')))
+        .filter(Boolean);
+
+    const onScroll = () => {
+        navbar?.classList.toggle('is-scrolled', window.scrollY > 20);
+        $('#to-top')?.classList.toggle('is-visible', window.scrollY > 400);
+
+        let current = '';
+        const pos = window.scrollY + 120;
+        sections.forEach((sec) => {
+            if (pos >= sec.offsetTop) current = sec.id;
+        });
+        navLinks.forEach((l) =>
+            l.classList.toggle('is-active', l.getAttribute('href') === '#' + current)
+        );
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---------------------------------------------------------
+       Mobile navigation drawer
+       --------------------------------------------------------- */
+    const hamburger = $('#hamburger');
+    const nav = $('#nav');
+
+    const closeNav = () => {
+        nav?.classList.remove('is-open');
+        hamburger?.classList.remove('is-open');
+        document.body.classList.remove('nav-open');
+    };
+
+    hamburger?.addEventListener('click', () => {
+        const open = nav.classList.toggle('is-open');
+        hamburger.classList.toggle('is-open', open);
+        document.body.classList.toggle('nav-open', open);
+    });
+
+    $$('.nav__link').forEach((l) => l.addEventListener('click', closeNav));
+    document.addEventListener('click', (e) => {
+        if (
+            document.body.classList.contains('nav-open') &&
+            !nav.contains(e.target) &&
+            !hamburger.contains(e.target)
+        ) {
+            closeNav();
+        }
+    });
+
+    /* ---------------------------------------------------------
+       Scroll to top
+       --------------------------------------------------------- */
+    $('#to-top')?.addEventListener('click', () =>
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+    );
+
+    /* ---------------------------------------------------------
+       Reveal on scroll
+       --------------------------------------------------------- */
+    const revealEls = $$('.reveal');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((e) => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('is-visible');
+                        obs.unobserve(e.target);
+                    }
+                });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+        );
+        revealEls.forEach((el) => io.observe(el));
+    } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    /* ---------------------------------------------------------
+       Animated counters (about stats)
+       --------------------------------------------------------- */
+    const animateCount = (el) => {
+        const target = +el.dataset.count;
+        const dur = 1400;
+        const start = performance.now();
+        const step = (now) => {
+            const p = Math.min((now - start) / dur, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(eased * target);
+            if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    };
+
+    const counters = $$('.stat__num');
+    if (counters.length && 'IntersectionObserver' in window) {
+        const co = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((e) => {
+                    if (e.isIntersecting) {
+                        animateCount(e.target);
+                        obs.unobserve(e.target);
+                    }
+                });
+            },
+            { threshold: 0.6 }
+        );
+        counters.forEach((c) => co.observe(c));
+    }
+
+    /* ---------------------------------------------------------
+       Typewriter (hero roles)
+       --------------------------------------------------------- */
+    const Typer = (node) => {
+        const roles = {
+            en: ['Senior Android Developer', 'Kotlin Engineer', 'Clean Architecture Advocate', 'Problem Solver'],
+            ar: ['مطوّر أندرويد أول', 'مهندس Kotlin', 'مناصر للبنية النظيفة', 'حلّال مشكلات'],
+        };
+        let i = 0, j = 0, deleting = false, timer = null;
+
+        const lang = () => (root.getAttribute('lang') === 'ar' ? 'ar' : 'en');
+
+        const tick = () => {
+            const list = roles[lang()];
+            const word = list[i % list.length];
+            j += deleting ? -1 : 1;
+            node.textContent = word.slice(0, j);
+
+            let delay = deleting ? 45 : 95;
+            if (!deleting && j === word.length) {
+                delay = 1600;
+                deleting = true;
+            } else if (deleting && j === 0) {
+                deleting = false;
+                i++;
+                delay = 350;
+            }
+            timer = setTimeout(tick, delay);
+        };
+
+        return {
+            start() { tick(); },
+            restart() {
+                clearTimeout(timer);
+                j = 0;
+                deleting = false;
+                node.textContent = '';
+                tick();
+            },
+        };
+    };
+
+    /* ---------------------------------------------------------
+       Init persisted language + start typing
+       --------------------------------------------------------- */
+    const typedNode = $('#typed');
+    if (typedNode) {
+        typer = Typer(typedNode);
+    }
+
+    const savedLang = localStorage.getItem(LANG_KEY) || 'en';
+    setLanguage(savedLang); // applies translations and starts the typer (via restart)
+})();
