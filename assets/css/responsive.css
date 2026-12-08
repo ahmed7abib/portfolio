@@ -45,7 +45,7 @@
 }
 
 /* ---------- Mobile: nav drawer ---------- */
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
     .hamburger {
         display: flex;
     }
@@ -161,5 +161,17 @@
     .to-top {
         inset-block-end: 18px;
         inset-inline-end: 18px;
+    }
+}
+
+/* ---------- Desktop nav: fit 9 links before the drawer kicks in ---------- */
+@media (min-width: 1024px) and (max-width: 1200px) {
+    .nav__list {
+        gap: 0;
+    }
+
+    .nav__link {
+        padding: 0.45rem 0.55rem;
+        font-size: 0.88rem;
     }
 }
