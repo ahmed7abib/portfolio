@@ -48,6 +48,10 @@
         gap: 3rem;
     }
 
+    .hero__scroll {
+        display: none;
+    }
+
     .hero__location {
         justify-content: center;
     }
@@ -180,6 +184,12 @@
     .to-top {
         inset-block-end: 18px;
         inset-inline-end: 18px;
+    }
+}
+
+@media (max-height: 760px) {
+    .hero__scroll {
+        display: none;
     }
 }
 
