@@ -42,6 +42,15 @@
     .about__actions {
         justify-content: center;
     }
+
+    .career {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .hero__location {
+        justify-content: center;
+    }
 }
 
 /* ---------- Mobile: nav drawer ---------- */
@@ -151,6 +160,16 @@
 
     .timeline__card {
         padding: 1.3rem 1.3rem;
+    }
+
+    .project__head {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .education {
+        flex-wrap: wrap;
+        padding: 1.2rem 1.3rem;
     }
 
     .footer__inner {

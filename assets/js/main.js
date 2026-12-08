@@ -187,8 +187,8 @@
        --------------------------------------------------------- */
     const Typer = (node) => {
         const roles = {
-            en: ['Senior Android Developer', 'Kotlin Engineer', 'Clean Architecture Advocate', 'Problem Solver'],
-            ar: ['Senior Android Developer', 'Kotlin Engineer', 'من محبي الـ Clean Architecture', 'Problem Solver'],
+            en: ['Senior Android Engineer', 'Kotlin Engineer', 'Clean Architecture Advocate', 'Problem Solver'],
+            ar: ['Senior Android Engineer', 'Kotlin Engineer', 'من محبي الـ Clean Architecture', 'Problem Solver'],
         };
         let i = 0, j = 0, deleting = false, timer = null;
 
@@ -277,6 +277,25 @@
         $('#recs-prev')?.addEventListener('click', () => select(current - 1));
         $('#recs-next')?.addEventListener('click', () => select(current + 1));
     }
+
+    const projectFilterButtons = $$('.filter[data-filter]');
+    const projectCards = $$('.project[data-type]');
+
+    const showProjectsOfType = (selectedType) => {
+        projectCards.forEach((card) => {
+            const matchesFilter = selectedType === 'all' || card.dataset.type === selectedType;
+            card.hidden = !matchesFilter;
+        });
+        projectFilterButtons.forEach((button) => {
+            const isSelected = button.dataset.filter === selectedType;
+            button.classList.toggle('is-active', isSelected);
+            button.setAttribute('aria-pressed', isSelected);
+        });
+    };
+
+    projectFilterButtons.forEach((button) =>
+        button.addEventListener('click', () => showProjectsOfType(button.dataset.filter))
+    );
 
     /* ---------------------------------------------------------
        Init persisted language + start typing
