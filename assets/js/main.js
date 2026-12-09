@@ -1,6 +1,6 @@
 /* =========================================================
    Ahmed Habib — Portfolio
-   main.js  ·  theme, language, nav, reveal & micro-interactions
+   main.js  ·  theme, nav, reveal & micro-interactions
    ========================================================= */
 (function () {
     'use strict';
@@ -32,35 +32,6 @@
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         applyTheme(next);
         localStorage.setItem(THEME_KEY, next);
-    });
-
-    /* ---------------------------------------------------------
-       Language (EN / AR) — persisted, RTL aware
-       --------------------------------------------------------- */
-    const LANG_KEY = 'ah-lang';
-    const langToggle = $('#lang-toggle');
-    const langLabel = $('#lang-label');
-    let typer = null; // forward ref to retrigger typing on lang change
-
-    const setLanguage = (lang) => {
-        const isAr = lang === 'ar';
-        root.setAttribute('lang', lang);
-        root.setAttribute('dir', isAr ? 'rtl' : 'ltr');
-
-        $$('[data-en][data-ar]').forEach((el) => {
-            const val = el.getAttribute(isAr ? 'data-ar' : 'data-en');
-            if (val !== null) el.textContent = val;
-        });
-
-        if (langLabel) langLabel.textContent = isAr ? 'EN' : 'AR';
-        localStorage.setItem(LANG_KEY, lang);
-
-        if (typer) typer.restart();
-    };
-
-    langToggle?.addEventListener('click', () => {
-        const next = root.getAttribute('lang') === 'ar' ? 'en' : 'ar';
-        setLanguage(next);
     });
 
     /* ---------------------------------------------------------
@@ -181,17 +152,11 @@
        Typewriter (hero roles)
        --------------------------------------------------------- */
     const Typer = (node) => {
-        const roles = {
-            en: ['Senior Android Engineer', 'Kotlin Engineer', 'Clean Architecture Advocate', 'Problem Solver'],
-            ar: ['Senior Android Engineer', 'Kotlin Engineer', 'من محبي الـ Clean Architecture', 'Problem Solver'],
-        };
+        const roles = ['Senior Android Engineer', 'Kotlin Engineer', 'Clean Architecture Advocate', 'Problem Solver'];
         let i = 0, j = 0, deleting = false, timer = null;
 
-        const lang = () => (root.getAttribute('lang') === 'ar' ? 'ar' : 'en');
-
         const tick = () => {
-            const list = roles[lang()];
-            const word = list[i % list.length];
+            const word = roles[i % roles.length];
             j += deleting ? -1 : 1;
             node.textContent = word.slice(0, j);
 
@@ -209,13 +174,6 @@
 
         return {
             start() { tick(); },
-            restart() {
-                clearTimeout(timer);
-                j = 0;
-                deleting = false;
-                node.textContent = '';
-                tick();
-            },
         };
     };
 
@@ -353,13 +311,10 @@
     $$('[data-logo-slider]').forEach(startLogoSlider);
 
     /* ---------------------------------------------------------
-       Init persisted language + start typing
+       Start typing
        --------------------------------------------------------- */
     const typedNode = $('#typed');
     if (typedNode) {
-        typer = Typer(typedNode);
+        Typer(typedNode).start();
     }
-
-    const savedLang = localStorage.getItem(LANG_KEY) || 'en';
-    setLanguage(savedLang); // applies translations and starts the typer (via restart)
 })();

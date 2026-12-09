@@ -905,10 +905,6 @@ h4 {
     border-color: var(--brand);
 }
 
-html[dir="rtl"] .timeline__card:hover {
-    transform: translateX(-6px);
-}
-
 .timeline__period {
     display: inline-block;
     font-family: var(--font-mono);
@@ -1339,10 +1335,6 @@ html[dir="rtl"] .timeline__card:hover {
     content: ' →';
 }
 
-html[dir="rtl"] .project__link::after {
-    content: ' ←';
-}
-
 .project__links {
     display: flex;
     flex-direction: column;
@@ -1364,10 +1356,6 @@ html[dir="rtl"] .project__link::after {
 
 .project__links a::after {
     content: ' →';
-}
-
-html[dir="rtl"] .project__links a::after {
-    content: ' ←';
 }
 
 /* Tags */
@@ -1911,10 +1899,6 @@ html[dir="rtl"] .project__links a::after {
     align-self: flex-start;
 }
 
-html[dir="rtl"] .recs__mark {
-    align-self: flex-end;
-}
-
 .recs__panels {
     display: grid;
     flex: 1;
@@ -2039,10 +2023,6 @@ html[dir="rtl"] .recs__mark {
 .recs__nav svg {
     width: 18px;
     height: 18px;
-}
-
-html[dir="rtl"] .recs__nav svg {
-    transform: scaleX(-1);
 }
 
 .recs__nav:hover {
