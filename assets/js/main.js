@@ -25,13 +25,8 @@
 
     const applyTheme = (theme) => root.setAttribute('data-theme', theme);
 
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    if (savedTheme) {
-        applyTheme(savedTheme);
-    } else {
-        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-        applyTheme(prefersLight ? 'light' : 'dark');
-    }
+    const DEFAULT_THEME = 'light';
+    applyTheme(localStorage.getItem(THEME_KEY) || DEFAULT_THEME);
 
     themeToggle?.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
