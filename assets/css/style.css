@@ -8,7 +8,7 @@
     /* Brand — green */
     --brand: #047857;
     --brand-2: #0d9488;
-    --brand-grad: linear-gradient(135deg, #059669 0%, #0f766e 100%);
+    --brand-grad: linear-gradient(135deg, #047857 0%, #0f766e 100%);
     --on-brand: #ffffff;
     --orb-op: .22;
 
@@ -19,7 +19,7 @@
     --c-def: #0369a1;
     --c-tip: #b45309;
     --c-goal: #047857;
-    --c-warn: #c2410c;
+    --c-warn: #b13a0a;
     --c-info: #0f766e;
     --c-danger: #be123c;
 
