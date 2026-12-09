@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Skep">
+  <rect width="320" height="200" fill="#ffce4d"/>
+  <g transform="translate(160 100) scale(0.72) translate(-293 -148)" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="347,102 293,72 246,99 246,150 271,166"/>
+    <polyline points="295,119 340,145 340,197 293,224 238,194"/>
+  </g>
+</svg>

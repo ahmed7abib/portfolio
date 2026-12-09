@@ -1149,6 +1149,112 @@ html[dir="rtl"] .timeline__card:hover {
     transition: transform .5s ease;
 }
 
+.project__media--logo img {
+    object-fit: contain;
+}
+
+.project__media--oredo {
+    background: #268543;
+}
+
+.project__media--meterops {
+    background: #2196f3;
+}
+
+.project__media--biut {
+    background: #1c2f36;
+}
+
+.logo-slider {
+    position: relative;
+}
+
+.logo-slider__track {
+    display: flex;
+    height: 100%;
+    direction: ltr;
+    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+
+.logo-slider__slide {
+    flex: 0 0 100%;
+    display: grid;
+    place-items: center;
+}
+
+.project__media .logo-slider__slide img {
+    width: auto;
+    height: auto;
+    max-width: 68%;
+    max-height: 52%;
+    object-fit: contain;
+}
+
+.logo-slider__slide--amer {
+    background: #ef3230;
+}
+
+.logo-slider__slide--epower {
+    background: #12262a;
+}
+
+.logo-slider__slide--ora {
+    background: #141414;
+}
+
+.project__media.logo-slider--icons .logo-slider__slide img {
+    max-width: 66%;
+    max-height: 66%;
+}
+
+.logo-slider__slide--petrotrade {
+    background: #1f4d3f;
+}
+
+.logo-slider__slide--taqa {
+    background: #3a9142;
+}
+
+.logo-slider__slide--natgas {
+    background: #0a8fb5;
+}
+
+.logo-slider__slide--mayagas {
+    background: #1c2296;
+}
+
+.logo-slider__dots {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 6px;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+}
+
+.logo-slider__dot {
+    box-sizing: content-box;
+    width: 8px;
+    height: 8px;
+    padding: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    background-clip: content-box;
+    cursor: pointer;
+    transition: width .3s ease, background-color .3s ease;
+}
+
+.logo-slider__dot[aria-current="true"] {
+    width: 20px;
+    background-color: #ffffff;
+}
+
+.logo-slider__dot:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 0;
+}
+
 .project:hover .project__media img {
     transform: scale(1.07);
 }
@@ -1234,6 +1340,33 @@ html[dir="rtl"] .timeline__card:hover {
 }
 
 html[dir="rtl"] .project__link::after {
+    content: ' ←';
+}
+
+.project__links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--brand);
+}
+
+.project__links a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.project__links a:hover {
+    text-decoration: underline;
+}
+
+.project__links a::after {
+    content: ' →';
+}
+
+html[dir="rtl"] .project__links a::after {
     content: ' ←';
 }
 

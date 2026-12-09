@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 150" role="img" aria-label="Ethiopian Electric Utility">
+  <defs>
+    <linearGradient id="band-outer" x1="0" x2="1">
+      <stop offset="0" stop-color="#fea347"/>
+      <stop offset="1" stop-color="#ffb255"/>
+    </linearGradient>
+    <linearGradient id="band-middle" x1="0" x2="1">
+      <stop offset="0" stop-color="#fdd29a"/>
+      <stop offset="1" stop-color="#ffdba6"/>
+    </linearGradient>
+    <linearGradient id="band-inner" x1="0" x2="1">
+      <stop offset="0" stop-color="#fdeac4"/>
+      <stop offset="1" stop-color="#fff3d1"/>
+    </linearGradient>
+    <clipPath id="emblem">
+      <ellipse cx="169" cy="78" rx="36.5" ry="60.5"/>
+    </clipPath>
+  </defs>
+
+  <rect width="256" height="150" fill="url(#band-inner)"/>
+  <polygon points="0,0 133.9,0 74.1,150 0,150" fill="url(#band-middle)"/>
+  <polygon points="0,0 93.9,0 34.1,150 0,150" fill="url(#band-outer)"/>
+
+  <rect x="46" y="68" width="78" height="31.5" fill="#f7a451"/>
+  <text x="47.5" y="78.2" textLength="75" lengthAdjust="spacingAndGlyphs" font-family="'Noto Sans Ethiopic', Nyala, Ebrima, Kefa, 'Abyssinica SIL', sans-serif" font-size="7.6" font-weight="700" fill="#fff6e6">የኢትዮጵያ ኤሌክትሪክ አገልግሎት</text>
+  <text x="47.5" y="94.5" textLength="76" lengthAdjust="spacingAndGlyphs" font-family="'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif" font-size="13.4" font-weight="700" fill="#fff6e6">Ethiopian Electric Utility</text>
+
+  <g clip-path="url(#emblem)">
+    <rect x="130" y="16" width="80" height="125" fill="#62c26e"/>
+    <polygon points="130,16 210,16 210,43.6 130,68.4" fill="#fea347"/>
+    <g stroke="#ffffff" stroke-width="3" stroke-linecap="butt">
+      <line x1="128" y1="70.4" x2="212" y2="44.4"/>
+      <line x1="128" y1="94.2" x2="212" y2="69"/>
+      <line x1="128" y1="120.4" x2="212" y2="93.6"/>
+    </g>
+    <rect x="165" y="43" width="6" height="100" rx="3" fill="#ffffff"/>
+  </g>
+
+  <g fill="#ffffff">
+    <g id="insulator">
+      <rect x="175" y="57.5" width="5" height="10.5" rx="1"/>
+      <rect x="173.6" y="57.5" width="7.8" height="2" rx="1"/>
+      <rect x="173.6" y="60.4" width="7.8" height="2" rx="1"/>
+      <rect x="173.6" y="63.3" width="7.8" height="2" rx="1"/>
+      <rect x="173.6" y="66.2" width="7.8" height="2" rx="1"/>
+    </g>
+    <use href="#insulator" x="-18.6" y="27.2"/>
+    <use href="#insulator" x="0" y="48.6"/>
+  </g>
+
+  <g fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round">
+    <path d="M177.5 68.2 v2.6 q0 3.4 -3.4 3.4 h-3.2"/>
+    <path d="M158.9 95.4 v2.6 q0 3.4 3.4 3.4 h2.7"/>
+    <path d="M177.5 116.8 v2.6 q0 3.4 -3.4 3.4 h-3.2"/>
+  </g>
+</svg>

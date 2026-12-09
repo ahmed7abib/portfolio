@@ -292,6 +292,66 @@
         button.addEventListener('click', () => showProjectsOfType(button.dataset.filter))
     );
 
+    const LOGO_SLIDE_INTERVAL_MS = 3000;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const startLogoSlider = (slider) => {
+        const track = $('.logo-slider__track', slider);
+        const slides = $$('.logo-slider__slide', slider);
+        const dots = $$('.logo-slider__dot', slider);
+        let currentIndex = 0;
+        let timerId = null;
+        let isOnScreen = !('IntersectionObserver' in window);
+        let isMouseOver = false;
+
+        const showSlide = (index) => {
+            currentIndex = (index + slides.length) % slides.length;
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            slides.forEach((slide, i) => slide.setAttribute('aria-hidden', i !== currentIndex));
+            dots.forEach((dot, i) => dot.setAttribute('aria-current', i === currentIndex));
+        };
+
+        const canAutoPlay = () => !prefersReducedMotion && isOnScreen && !isMouseOver && !document.hidden;
+
+        const restartAutoPlay = () => {
+            clearInterval(timerId);
+            timerId = canAutoPlay() ? setInterval(() => showSlide(currentIndex + 1), LOGO_SLIDE_INTERVAL_MS) : null;
+        };
+
+        dots.forEach((dot, i) =>
+            dot.addEventListener('click', () => {
+                showSlide(i);
+                restartAutoPlay();
+            })
+        );
+
+        slider.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            isMouseOver = true;
+            restartAutoPlay();
+        });
+
+        slider.addEventListener('pointerleave', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            isMouseOver = false;
+            restartAutoPlay();
+        });
+
+        document.addEventListener('visibilitychange', restartAutoPlay);
+
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                isOnScreen = entry.isIntersecting;
+                restartAutoPlay();
+            }).observe(slider);
+        }
+
+        showSlide(0);
+        restartAutoPlay();
+    };
+
+    $$('[data-logo-slider]').forEach(startLogoSlider);
+
     /* ---------------------------------------------------------
        Init persisted language + start typing
        --------------------------------------------------------- */

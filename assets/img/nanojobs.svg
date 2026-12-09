@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-488 -179 1728 1080" role="img" aria-label="Nano Jobs">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ade7fe"/>
+      <stop offset="1" stop-color="#cff0ff"/>
+    </linearGradient>
+    <linearGradient id="letter" gradientUnits="userSpaceOnUse" x1="500" y1="92" x2="85" y2="650">
+      <stop offset="0" stop-color="#3f86c9"/>
+      <stop offset="0.5" stop-color="#3698cb"/>
+      <stop offset="1" stop-color="#22b4d0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="-488" y="-179" width="1728" height="1080" fill="url(#sky)"/>
+
+  <path d="M548 95 V42 H42 V680 H548 V578" fill="none" stroke="#c42b62" stroke-width="12"/>
+
+  <path fill="url(#letter)" d="
+    M85 150
+    C85 112 112 92 148 92
+    C178 92 198 104 212 124
+    L268 238
+    C292 280 322 318 350 352
+    L478 548
+    C490 566 500 582 500 602
+    C500 630 478 650 452 650
+    C432 650 416 640 404 622
+    L268 432
+    C258 416 246 398 222 398
+    C198 398 182 416 182 440
+    V603
+    C182 630 160 650 133.5 650
+    C107 650 85 630 85 603
+    Z"/>
+  <path d="M408 136 C408 110 428 92 454 92 C480 92 500 110 500 136 V206 L408 266 Z" fill="#4479c8"/>
+
+  <path d="M168 318 C150 300 105 272 105 233 C105 205 124 190 145 190 C157 190 165 197 168 205 C171 197 179 190 191 190 C212 190 231 205 231 233 C231 272 186 300 168 318 Z" fill="#d8195a" stroke="#bde9fc" stroke-width="9" stroke-linejoin="round"/>
+  <polyline points="112,247 136,247 143,231 152,266 161,218 172,268 181,236 188,247 224,247" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <path d="M498 275 A137 137 0 1 0 659 410" fill="none" stroke="url(#sky)" stroke-width="46" stroke-linecap="round"/>
+  <path d="M498 275 A137 137 0 1 0 659 410" fill="none" stroke="#d8195a" stroke-width="28" stroke-linecap="round"/>
+
+  <path fill="#d8195a" d="
+    M716 118
+    C700 168 650 212 604 238
+    C574 256 560 286 562 330
+    C602 334 640 352 664 384
+    C628 368 588 362 546 362
+    C532 362 524 352 524 336
+    C524 282 546 246 590 220
+    C640 190 690 160 716 118
+    Z"/>
+  <circle cx="585" cy="148" r="37" fill="#d8195a"/>
+</svg>

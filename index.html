@@ -182,8 +182,8 @@
 
                 <div class="hero__cta">
                     <a href="#projects" class="btn btn--primary" data-en="View My Work" data-ar="شوف شغلي">View My Work</a>
-                    <a href="TODO_NEW_CV_LINK"
-                        target="_blank" rel="noopener" class="btn btn--ghost">
+                    <a href="assets/cv/Ahmed-Habib-Senior-Android-Engineer-CV.pdf"
+                        download="Ahmed Habib - Senior Android Engineer CV.pdf" class="btn btn--ghost">
                         <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
@@ -337,7 +337,7 @@
                                     </li>
                                 </ol>
                                 <ul class="timeline__highlights">
-                                    <li>Sole Android developer for two on-demand home-cleaning apps in Canada; took both from MVP to a live Google Play release.</li>
+                                    <li>Sole Android developer for two on-demand home-cleaning apps in Canada, and took both from MVP to a live Google Play release.</li>
                                 </ul>
                             </div>
                         </article>
@@ -405,7 +405,7 @@
 
             <div class="projects">
                 <article class="project reveal" data-type="fulltime">
-                    <div class="project__media"><img src="assets/img/ops.png" alt="MeterOps" loading="lazy"></div>
+                    <div class="project__media project__media--logo project__media--meterops"><img src="assets/img/meterops.png" alt="MeterOps" loading="lazy"></div>
                     <div class="project__body">
                         <div class="project__head">
                             <h3>MeterOps</h3>
@@ -413,11 +413,11 @@
                         </div>
                         <p>Field-operations app for ~50,000 Elsewedy smart meters deployed in South Africa.</p>
                         <ul class="project__points">
-                            <li>Sole Android engineer and technical owner; designed the architecture (Clean Architecture, MVVM, modular).</li>
+                            <li>Sole Android engineer and technical owner who designed the architecture (Clean Architecture, MVVM, modular).</li>
                             <li>Offline-first audit flow: audits saved locally and synced when the connection returns.</li>
                             <li>NFC meter-card reading, multi-photo capture, and multipart upload of nested audit data.</li>
                             <li>Reused the same Request ID on timeout retries to prevent duplicate records.</li>
-                            <li>Pre-built read-only SQLite database for reference data; Google Maps for assigned meters and tasks.</li>
+                            <li>Pre-built read-only SQLite database for reference data, and Google Maps for assigned meters and tasks.</li>
                             <li>Stable release: post-launch requests were new features, not defect fixes.</li>
                         </ul>
                         <div class="project__tech">
@@ -427,13 +427,13 @@
                 </article>
 
                 <article class="project reveal" data-type="fulltime">
-                    <div class="project__media"><img src="assets/img/azka.png" alt="Azka Pay" loading="lazy"></div>
+                    <div class="project__media"><img src="assets/img/azkapay.png" alt="Azka Pay" loading="lazy"></div>
                     <div class="project__body">
                         <div class="project__head">
                             <h3>Azka Pay</h3>
                             <span class="tag tag--fulltime">Full-time · Elsewedy</span>
                         </div>
-                        <p>Consumer payments app (Fawry-like) for utilities and telecom; in internal testing ahead of a nationwide launch in Egypt.</p>
+                        <p>Consumer payments app (Fawry-like) for utilities and telecom, in internal testing ahead of a nationwide launch in Egypt.</p>
                         <ul class="project__points">
                             <li>Sole Android engineer and technical owner.</li>
                             <li>Secured with AES payload encryption, SSL pinning, root detection, and biometric login.</li>
@@ -446,7 +446,7 @@
                 </article>
 
                 <article class="project reveal" data-type="fulltime">
-                    <div class="project__media"><img src="assets/img/default.png" alt="Sewedy Card Utility" loading="lazy"></div>
+                    <div class="project__media"><img src="assets/img/default.svg" alt="Sewedy Card Utility" loading="lazy"></div>
                     <div class="project__body">
                         <div class="project__head">
                             <h3>Sewedy Card Utility</h3>
@@ -464,7 +464,18 @@
                 </article>
 
                 <article class="project reveal" data-type="fulltime">
-                    <div class="project__media"><img src="assets/img/default.png" alt="Private Sector Charging App" loading="lazy"></div>
+                    <div class="project__media logo-slider" data-logo-slider>
+                        <div class="logo-slider__track">
+                            <div class="logo-slider__slide logo-slider__slide--amer"><img src="assets/img/amer.png" alt="Amer Group" loading="lazy"></div>
+                            <div class="logo-slider__slide logo-slider__slide--epower"><img src="assets/img/epower.png" alt="E-Power" loading="lazy"></div>
+                            <div class="logo-slider__slide logo-slider__slide--ora"><img src="assets/img/ora.png" alt="ZED by Ora Developers" loading="lazy"></div>
+                        </div>
+                        <div class="logo-slider__dots">
+                            <button class="logo-slider__dot" type="button" aria-label="Amer Group"></button>
+                            <button class="logo-slider__dot" type="button" aria-label="E-Power"></button>
+                            <button class="logo-slider__dot" type="button" aria-label="ZED by Ora Developers"></button>
+                        </div>
+                    </div>
                     <div class="project__body">
                         <div class="project__head">
                             <h3>Private Sector Charging App</h3>
@@ -474,7 +485,7 @@
                         <ul class="project__points">
                             <li>Built the Clean Architecture foundation the Android team followed.</li>
                             <li>NFC smart-card charging and remote top-ups through HES (Head-End System) integration.</li>
-                            <li>One product flavor per client; a new client goes live in under a day.</li>
+                            <li>One product flavor per client, so a new client goes live in under a day.</li>
                         </ul>
                         <div class="project__tech">
                             <span>Kotlin</span><span>XML</span><span>Hilt</span><span>Retrofit</span><span>Product flavors</span><span>NFC</span>
@@ -482,26 +493,21 @@
                     </div>
                 </article>
 
-                <article class="project reveal" data-type="own">
-                    <div class="project__media"><img src="assets/img/default.png" alt="Oredo Services" loading="lazy"></div>
-                    <div class="project__body">
-                        <div class="project__head">
-                            <h3>Oredo Services</h3>
-                            <span class="tag tag--own">Own product</span>
+                <article class="project reveal" data-type="fulltime">
+                    <div class="project__media logo-slider logo-slider--icons" data-logo-slider>
+                        <div class="logo-slider__track">
+                            <div class="logo-slider__slide logo-slider__slide--petrotrade"><img src="assets/img/petrotrade.png" alt="Petrotrade" loading="lazy"></div>
+                            <div class="logo-slider__slide logo-slider__slide--taqa"><img src="assets/img/taqa.png" alt="TAQA Gas" loading="lazy"></div>
+                            <div class="logo-slider__slide logo-slider__slide--natgas"><img src="assets/img/natgas.png" alt="NatGas" loading="lazy"></div>
+                            <div class="logo-slider__slide logo-slider__slide--mayagas"><img src="assets/img/mayagas.png" alt="MayaGas" loading="lazy"></div>
                         </div>
-                        <p>Local services marketplace: Oredo Services (customer app) and Oredo Pro (service-provider app) for delivery, plumbing, carpentry, and more.</p>
-                        <ul class="project__points">
-                            <li>Built the whole system alone: two native Android apps, a Firebase backend with Cloud Functions, and a Next.js admin panel.</li>
-                            <li>In Google Play review; launching first in Shibin El Qanater, then Benha.</li>
-                        </ul>
-                        <div class="project__tech">
-                            <span>Kotlin</span><span>XML</span><span>Hilt</span><span>Firebase</span><span>Cloud Functions</span><span>Next.js</span>
+                        <div class="logo-slider__dots">
+                            <button class="logo-slider__dot" type="button" aria-label="Petrotrade"></button>
+                            <button class="logo-slider__dot" type="button" aria-label="TAQA Gas"></button>
+                            <button class="logo-slider__dot" type="button" aria-label="NatGas"></button>
+                            <button class="logo-slider__dot" type="button" aria-label="MayaGas"></button>
                         </div>
                     </div>
-                </article>
-
-                <article class="project reveal" data-type="fulltime">
-                    <div class="project__media"><img src="assets/img/default.png" alt="E-Cash" loading="lazy"></div>
                     <div class="project__body">
                         <div class="project__head">
                             <h3>E-Cash</h3>
@@ -517,8 +523,66 @@
                     </div>
                 </article>
 
+                <article class="project reveal" data-type="fulltime">
+                    <div class="project__media"><img src="assets/img/eeu.svg" alt="Ethiopian Electric Utility" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>Ethiopia Charging Tool</h3>
+                            <span class="tag tag--fulltime">Full-time · Elsewedy</span>
+                        </div>
+                        <p>Prepaid electricity charging app on PAX handheld POS devices for Elsewedy meters in Ethiopia.</p>
+                        <ul class="project__points">
+                            <li>Added STS token charging and telebirr mobile-wallet payments.</li>
+                        </ul>
+                        <div class="project__tech">
+                            <span>Java</span><span>PAX POS</span><span>STS</span><span>telebirr</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project reveal" data-type="fulltime">
+                    <div class="project__media"><img src="assets/img/skep.svg" alt="Skep Home & Skep Pro" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>Skep Home &amp; Skep Pro</h3>
+                            <span class="tag tag--fulltime">Full-time · Skep</span>
+                        </div>
+                        <p>On-demand home-cleaning apps for Canada (customer app and cleaner app).</p>
+                        <ul class="project__points">
+                            <li>Sole Android developer, from MVP to a live Google Play release.</li>
+                            <li>Live tracking (Google Maps), Google Places, FCM, Firebase phone OTP, Stripe checkout through backend APIs.</li>
+                        </ul>
+                        <div class="project__tech">
+                            <span>Kotlin</span><span>MVVM</span><span>Retrofit</span><span>Firebase</span><span>Google Maps</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project reveal" data-type="own">
+                    <div class="project__media project__media--logo project__media--oredo"><img src="assets/img/oredo.png" alt="Oredo Services &amp; Oredo Pro" loading="lazy"></div>
+                    <div class="project__body">
+                        <div class="project__head">
+                            <h3>Oredo Services &amp; Oredo Pro</h3>
+                            <span class="tag tag--own">Own product</span>
+                        </div>
+                        <p>Local services marketplace: Oredo Services (customer app) and Oredo Pro (service-provider app) for delivery, plumbing, carpentry, and more.</p>
+                        <ul class="project__points">
+                            <li>Built the whole system alone: two native Android apps, a Firebase backend with Cloud Functions, and a Next.js admin panel.</li>
+                            <li>In Google Play review, launching first in Shibin El Qanater, then Benha.</li>
+                        </ul>
+                        <div class="project__tech">
+                            <span>Kotlin</span><span>XML</span><span>Hilt</span><span>Firebase</span><span>Cloud Functions</span><span>Next.js</span>
+                        </div>
+                        <div class="project__links">
+                            <span>View on Google Play</span>
+                            <a href="https://play.google.com/store/apps/details?id=com.oredo.services.client" target="_blank" rel="noopener">Oredo Services</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.oredo.services.pro" target="_blank" rel="noopener">Oredo Pro</a>
+                        </div>
+                    </div>
+                </article>
+
                 <article class="project reveal" data-type="freelance">
-                    <div class="project__media"><img src="assets/img/buit.png" alt="BIUT" loading="lazy"></div>
+                    <div class="project__media project__media--logo project__media--biut"><img src="assets/img/biut.png" alt="BIUT" loading="lazy"></div>
                     <div class="project__body">
                         <div class="project__head">
                             <h3>BIUT</h3>
@@ -536,43 +600,8 @@
                     </div>
                 </article>
 
-                <article class="project reveal" data-type="fulltime">
-                    <div class="project__media"><img src="assets/img/default.png" alt="Ethiopia Charging Tool" loading="lazy"></div>
-                    <div class="project__body">
-                        <div class="project__head">
-                            <h3>Ethiopia Charging Tool</h3>
-                            <span class="tag tag--fulltime">Full-time · Elsewedy</span>
-                        </div>
-                        <p>Prepaid electricity charging app on PAX handheld POS devices for Elsewedy meters in Ethiopia.</p>
-                        <ul class="project__points">
-                            <li>Added STS token charging and telebirr mobile-wallet payments.</li>
-                        </ul>
-                        <div class="project__tech">
-                            <span>Java</span><span>PAX POS</span><span>STS</span><span>telebirr</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project reveal" data-type="fulltime">
-                    <div class="project__media"><img src="assets/img/skep.png" alt="Skep Home & Skep Pro" loading="lazy"></div>
-                    <div class="project__body">
-                        <div class="project__head">
-                            <h3>Skep Home &amp; Skep Pro</h3>
-                            <span class="tag tag--fulltime">Full-time · Skep</span>
-                        </div>
-                        <p>On-demand home-cleaning apps for Canada (customer app and cleaner app).</p>
-                        <ul class="project__points">
-                            <li>Sole Android developer, from MVP to a live Google Play release.</li>
-                            <li>Live tracking (Google Maps), Google Places, FCM, Firebase phone OTP, Stripe checkout through backend APIs.</li>
-                        </ul>
-                        <div class="project__tech">
-                            <span>Kotlin</span><span>MVVM</span><span>Retrofit</span><span>Firebase</span><span>Google Maps</span>
-                        </div>
-                    </div>
-                </article>
-
                 <article class="project reveal" data-type="freelance">
-                    <div class="project__media"><img src="assets/img/team.png" alt="TeamKnot" loading="lazy"></div>
+                    <div class="project__media"><img src="assets/img/teamknot.webp" alt="TeamKnot" loading="lazy"></div>
                     <div class="project__body">
                         <div class="project__head">
                             <h3>TeamKnot</h3>
@@ -589,7 +618,7 @@
                 </article>
 
                 <article class="project reveal" data-type="freelance">
-                    <div class="project__media"><img src="assets/img/nano.png" alt="Nano Jobs" loading="lazy"></div>
+                    <div class="project__media"><img src="assets/img/nanojobs.svg" alt="Nano Jobs" loading="lazy"></div>
                     <div class="project__body">
                         <div class="project__head">
                             <h3>Nano Jobs</h3>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Android app">
+  <defs>
+    <clipPath id="head">
+      <path d="M90 318 V290 C90 177 181 98 294 98 C407 98 498 177 498 290 V318 Q498 347 469 347 H119 Q90 347 90 318 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="320" height="200" fill="#ffffff"/>
+
+  <g transform="translate(160 100) scale(0.25) translate(-294 -237)">
+    <ellipse cx="294" cy="412" rx="168" ry="22" fill="#d9d9d9"/>
+
+    <g stroke="#99c900" stroke-width="38" stroke-linecap="round">
+      <line x1="138" y1="60" x2="198" y2="150"/>
+      <line x1="440" y1="60" x2="380" y2="150"/>
+    </g>
+
+    <path d="M90 318 V290 C90 177 181 98 294 98 C407 98 498 177 498 290 V318 Q498 347 469 347 H119 Q90 347 90 318 Z" fill="#99c900"/>
+
+    <g clip-path="url(#head)">
+      <path d="M438 150 C420 176 424 200 440 218 C458 242 462 270 462 295 Q462 312 444 312 H396 Q370 312 368 336 V360 H520 V140 Z" fill="#84ad00"/>
+      <path d="M80 262 C98 200 140 140 222 116 C232 134 222 150 206 160 C170 182 152 214 138 244 C126 266 104 268 80 262 Z" fill="#b6dc48"/>
+    </g>
+
+    <line x1="160" y1="186" x2="200" y2="153" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+
+    <circle cx="217" cy="226" r="33" fill="#eeff99"/>
+    <circle cx="370" cy="226" r="33" fill="#eeff99"/>
+  </g>
+</svg>
