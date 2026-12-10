@@ -5,6 +5,8 @@
 
 /* ---------- Design tokens ---------- */
 :root {
+    color-scheme: only light;
+
     /* Brand — green */
     --brand: #047857;
     --brand-2: #0d9488;
@@ -48,6 +50,7 @@
 }
 
 [data-theme="dark"] {
+    color-scheme: dark;
     --brand: #34d399;
     --brand-2: #14b8a6;
     --brand-grad: linear-gradient(135deg, #34d399 0%, #14b8a6 100%);
@@ -249,7 +252,8 @@ h4 {
     background: var(--brand-grad);
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
+    color: var(--brand);
+    -webkit-text-fill-color: transparent;
 }
 
 .nav__list {
@@ -511,7 +515,8 @@ h4 {
     background: var(--brand-grad);
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
+    color: var(--brand);
+    -webkit-text-fill-color: transparent;
     border-inline-end: 2px solid var(--brand);
     padding-inline-end: 2px;
     animation: caret 0.8s step-end infinite;
@@ -826,7 +831,8 @@ h4 {
     background: var(--brand-grad);
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
+    color: var(--brand);
+    -webkit-text-fill-color: transparent;
     line-height: 1;
 }
 

@@ -23,10 +23,20 @@
     const THEME_KEY = 'ah-theme';
     const themeToggle = $('#theme-toggle');
 
-    const applyTheme = (theme) => root.setAttribute('data-theme', theme);
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+    const systemTheme = () => (darkQuery.matches ? 'dark' : 'light');
 
-    const DEFAULT_THEME = 'light';
-    applyTheme(localStorage.getItem(THEME_KEY) || DEFAULT_THEME);
+    const applyTheme = (theme) => {
+        root.setAttribute('data-theme', theme);
+        themeColor?.setAttribute('content', theme === 'dark' ? '#0a0f0d' : '#f5f7f6');
+    };
+
+    applyTheme(localStorage.getItem(THEME_KEY) || systemTheme());
+
+    darkQuery.addEventListener('change', () => {
+        if (!localStorage.getItem(THEME_KEY)) applyTheme(systemTheme());
+    });
 
     themeToggle?.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

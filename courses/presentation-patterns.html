@@ -13,6 +13,14 @@
     <meta name="author" content="Ahmed Habib">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#f5f7f6">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            var t = localStorage.getItem('ah-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', t);
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0a0f0d' : '#f5f7f6');
+        })();
+    </script>
     <link rel="canonical" href="https://ahmed7abib.github.io/portfolio/courses/presentation-patterns.html">
 
     <!-- Open Graph -->
