@@ -271,6 +271,26 @@
                         </table>
                     </div>
 
+                    <p data-en="Inside .gitconfig, write one block for each folder. Keep the slash at the end of the folder path:"
+                        data-ar="جوه &lrm;.gitconfig اكتب Block لكل فولدر، وسيب الـ Slash اللي في آخر مسار الفولدر:">Inside .gitconfig, write one block for each folder. Keep the slash at the end of the folder path:</p>
+                    <pre class="code" dir="ltr"><code>[includeIf "gitdir/i:D:/Work-Projects/"]
+    path = ~/.gitconfig_azure
+
+[includeIf "gitdir/i:D:/Personal-Projects/"]
+    path = ~/.gitconfig_gitHub</code></pre>
+
+                    <p data-en="Inside .gitconfig_azure, write the Azure identity:"
+                        data-ar="جوه &lrm;.gitconfig_azure اكتب هوية Azure:">Inside .gitconfig_azure, write the Azure identity:</p>
+                    <pre class="code" dir="ltr"><code>[user]
+    name = &lt;your-azure-name&gt;
+    email = &lt;your-azure-email&gt;</code></pre>
+
+                    <p data-en="Inside .gitconfig_gitHub, write the GitHub identity:"
+                        data-ar="جوه &lrm;.gitconfig_gitHub اكتب هوية GitHub:">Inside .gitconfig_gitHub, write the GitHub identity:</p>
+                    <pre class="code" dir="ltr"><code>[user]
+    name = &lt;your-github-name&gt;
+    email = &lt;your-github-email&gt;</code></pre>
+
                     <aside class="callout callout--warn">
                         <p class="callout__title"><span class="emoji">⚠️</span><span data-en="Watch the file name"
                         data-ar="خد بالك من اسم الفايل">Watch the file name</span></p>
@@ -380,6 +400,13 @@
                             </tbody>
                         </table>
                     </div>
+
+                    <aside class="callout callout--info">
+                        <p class="callout__title"><span class="emoji">ℹ️</span><span data-en="Private repositories only"
+                                data-ar="للـ Private Repositories بس">Private repositories only</span></p>
+                        <p data-en="git ls-remote origin asks you to log in only when the repository is private. A public GitHub repository answers without a login, so nothing is saved."
+                            data-ar="الأمر git ls-remote origin بيطلب تسجيل دخول لو الـ Repository نوعه Private بس. الـ Public Repository على GitHub بيرد من غير تسجيل دخول، فمفيش حاجة هتتخزن.">git ls-remote origin asks you to log in only when the repository is private. A public GitHub repository answers without a login, so nothing is saved.</p>
+                    </aside>
                 </section>
 
                 <div class="cend">
