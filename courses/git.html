@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light" data-title-en="Git · Ahmed Habib"
+    data-title-ar="كورس Git — أحمد حبيب">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git · Ahmed Habib</title>
+    <meta name="description"
+        content="Git — a simplified, lesson by lesson summary of Git, starting with configuration and multiple accounts, by Ahmed Habib, Senior Android Developer.">
+    <meta name="keywords"
+        content="Git, GitHub, Azure, DevOps, Git Config, Git Credential Manager, Ahmed Habib, أحمد حبيب">
+    <meta name="author" content="Ahmed Habib">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#f5f7f6">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            var t = localStorage.getItem('ah-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', t);
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0a0f0d' : '#f5f7f6');
+        })();
+    </script>
+    <link rel="canonical" href="https://ahmed7abib.github.io/portfolio/courses/git.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Ahmed Habib">
+    <meta property="og:title" content="Git · Ahmed Habib">
+    <meta property="og:description"
+        content="A simplified, lesson by lesson summary of Git, by Ahmed Habib.">
+    <meta property="og:url" content="https://ahmed7abib.github.io/portfolio/courses/git.html">
+    <meta property="og:image" content="https://ahmed7abib.github.io/portfolio/assets/img/profile.jpg">
+    <meta property="article:author" content="Ahmed Habib">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Git · Ahmed Habib">
+    <meta name="twitter:image" content="https://ahmed7abib.github.io/portfolio/assets/img/profile.jpg">
+
+    <link rel="icon" type="image/x-icon" href="../assets/img/profile.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Git",
+      "inLanguage": ["en", "ar"],
+      "url": "https://ahmed7abib.github.io/portfolio/courses/git.html",
+      "mainEntityOfPage": "https://ahmed7abib.github.io/portfolio/courses/git.html",
+      "author": {
+        "@type": "Person",
+        "name": "Ahmed Habib",
+        "url": "https://ahmed7abib.github.io/portfolio/"
+      }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/courses.css">
+</head>
+
+<body>
+    <div class="reading-progress" id="reading-progress"></div>
+
+    <header class="cnav">
+        <div class="container cnav__inner">
+            <a href="../index.html#academy" class="cnav__back">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span data-en="All courses" data-ar="كل الكورسات">All courses</span>
+            </a>
+
+            <span class="cnav__title" data-en="Git" data-ar="Git">Git</span>
+
+            <div class="cnav__actions">
+                <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch language"
+                    title="Switch language">
+                    <span class="icon-btn__label" id="lang-label">AR</span>
+                </button>
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+                    <svg class="icon icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg class="icon icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="chero">
+        <div class="chero__bg" aria-hidden="true"></div>
+        <div class="container chero__inner">
+            <span class="chero__tag" data-en="DevOps" data-ar="DevOps">DevOps</span>
+            <h1 class="chero__title" data-en="Git" data-ar="Git">Git
+            </h1>
+            <p class="chero__sub" data-en="A simplified, lesson by lesson summary of Git, written in my own style."
+                data-ar="ملخص مبسط للـ Git درس بدرس، بأسلوبي الخاص.">A simplified, lesson by lesson summary of Git, written in my own style.</p>
+            <div class="chero__meta">
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span data-en="Ahmed Habib" data-ar="أحمد حبيب">Ahmed Habib</span>
+                </span>
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    <span data-en="December 2026" data-ar="ديسمبر 2026">December 2026</span>
+                </span>
+                <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                    <span data-en="1 lesson" data-ar="درس واحد">1 lesson</span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="clayout">
+            <aside class="toc">
+                <p class="toc__label" data-en="Contents" data-ar="المحتويات">Contents</p>
+                <nav class="toc__list">
+                    <a class="toc__link" href="#s1"><span>01</span><b data-en="Git Config and Multiple Accounts"
+                            data-ar="الـ Git Config وأكتر من Account">Git Config and Multiple Accounts</b></a>
+                </nav>
+            </aside>
+
+            <main class="cmain">
+                <section class="csection reveal" id="s1">
+                    <div class="csection__head">
+                        <span class="csection__num">01</span>
+                        <h2 class="csection__title" data-en="Git Config and Multiple Accounts"
+                            data-ar="الـ Git Config وأكتر من Account">Git Config and Multiple Accounts</h2>
+                    </div>
+
+                    <p data-en="Let's start with Git. The most tiring thing I face in Git is the Init Configuration, so that is where we begin."
+                        data-ar="تعالى نبدأ أول حاجة بالـ Git. وأكتر حاجة متعبة بتواجهني في الـ Git هي الـ Init Configuration، فهنبدأ بيها.">Let's start with Git. The most tiring thing I face in Git is the Init Configuration, so that is where we begin.</p>
+
+                    <aside class="callout callout--goal">
+                        <p class="callout__title"><span class="emoji">🗺️</span><span data-en="Popular topics in Git"
+                        data-ar="أشهر المواضيع في الـ Git">Popular topics in Git</span></p>
+                        <ul>
+                            <li dir="ltr">Commits, Branches, HEAD, Staging Area</li>
+                            <li dir="ltr">Merge, Rebase, Conflicts, Stash, Cherry-pick</li>
+                            <li dir="ltr">Reset, Revert, Reflog, Bisect</li>
+                            <li dir="ltr">Pull Request, Tags</li>
+                            <li dir="ltr">Git Flow, Trunk Based Development</li>
+                        </ul>
+                    </aside>
+
+                    <h3 class="block-title" data-en="More than one Git account on one device"
+                        data-ar="أكتر من Git Account على نفس الجهاز">More than one Git account on one device</h3>
+
+                    <p data-en="I have just installed Git and created two new repositories, one on GitHub and one on Azure. What should I do to add more than one Git key on my device?"
+                        data-ar="أنا لسه مسطب الـ Git حالاً ولسه عامل 2 Repository جداد، واحد على GitHub وواحد على Azure. أعمل إيه علشان أقدر أضيف أكتر من Git Key على جهازي؟">I have just installed Git and created two new repositories, one on GitHub and one on Azure. What should I do to add more than one Git key on my device?</p>
+
+                    <p data-en="You don't need more than one Git. You install it only once. So how do we separate the Git accounts?"
+                        data-ar="مش محتاج أكتر من Git، هو Git واحد بس اللي بيتسطب. طيب إزاي بنفرق بين الـ Git Accounts؟">You don't need more than one Git. You install it only once. So how do we separate the Git accounts?</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Action"
+                                        data-ar="العملية">Action</th>
+                                    <th data-en="What it needs"
+                                        data-ar="محتاج إيه">What it needs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">Commit</span></td>
+                                    <td data-en="You set up the identity: username and email."
+                                        data-ar="تظبط الهوية: الـ username والـ email.">You set up the identity: username and email.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">Push</span></td>
+                                    <td data-en="You log in through Git Credential Manager, which saves the account of each platform separately."
+                                        data-ar="تسجل دخول من خلال الـ Git Credential Manager، وده بيحفظ حساب كل منصة لوحده.">You log in through Git Credential Manager, which saves the account of each platform separately.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--info">
+                        <p class="callout__title"><span class="emoji">ℹ️</span><span data-en="Where does Git Credential Manager come from?"
+                        data-ar="الـ Git Credential Manager بييجي منين؟">Where does Git Credential Manager come from?</span></p>
+                        <p data-en="It is installed together with Git Bash."
+                            data-ar="بيتسطب مع الـ Git Bash.">It is installed together with Git Bash.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Step 1: A separate folder for each platform"
+                        data-ar="الخطوة 1: فولدر مستقل لكل منصة">Step 1: A separate folder for each platform</h3>
+
+                    <p data-en="The first thing we do is keep a separate folder for the GitHub projects and another one for the Azure projects. Let's say the Azure folder is called Work-Projects and the GitHub folder is called Personal-Projects."
+                        data-ar="أول حاجة هنعملها، لازم يكون فيه فولدر مستقل لمشاريع GitHub وفولدر مستقل لمشاريع Azure. ولنفرض إن فولدر الـ Azure اسمه Work-Projects وفولدر الـ GitHub اسمه Personal-Projects.">The first thing we do is keep a separate folder for the GitHub projects and another one for the Azure projects. Let's say the Azure folder is called Work-Projects and the GitHub folder is called Personal-Projects.</p>
+
+                    <div class="flow">
+                        <span class="flow__box">Work-Projects</span>
+                        <span class="flow__arrow">→</span>
+                        <span class="flow__box">.gitconfig_azure</span>
+                        <span class="flow__arrow">→</span>
+                        <span class="flow__box flow__box--accent">Azure</span>
+                    </div>
+
+                    <div class="flow">
+                        <span class="flow__box">Personal-Projects</span>
+                        <span class="flow__arrow">→</span>
+                        <span class="flow__box">.gitconfig_gitHub</span>
+                        <span class="flow__arrow">→</span>
+                        <span class="flow__box flow__box--accent">GitHub</span>
+                    </div>
+
+                    <h3 class="block-title" data-en="Step 2: Three config files"
+                        data-ar="الخطوة 2: 3 فايلات Config">Step 2: Three config files</h3>
+
+                    <p data-en="Go to your user folder and create 3 files in it:"
+                        data-ar="ادخل على فولدر المستخدم بتاعك واعمل فيه 3 فايلات:">Go to your user folder and create 3 files in it:</p>
+
+                    <pre class="code" dir="ltr"><code>C:\Users\&lt;your-user-name&gt;</code></pre>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="File"
+                                        data-ar="الفايل">File</th>
+                                    <th data-en="What it does"
+                                        data-ar="بيعمل إيه">What it does</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">.gitconfig</span></td>
+                                    <td data-en="Links each folder to its own config file. Here you say that the Work-Projects folder uses the file .gitconfig_azure."
+                                        data-ar="بتربط فيه كل فولدر بالـ Config File الخاص بيه. هنا بتقول إن فولدر الـ Work-Projects ده الفايل الخاص بيه &lrm;.gitconfig_azure">Links each folder to its own config file. Here you say that the Work-Projects folder uses the file .gitconfig_azure.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">.gitconfig_azure</span></td>
+                                    <td data-en="Defines the Azure identity: username and email."
+                                        data-ar="بتعرف فيه الهوية بتاعة Azure: الـ username والـ email.">Defines the Azure identity: username and email.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">.gitconfig_gitHub</span></td>
+                                    <td data-en="Defines the GitHub identity: username and email."
+                                        data-ar="بتعرف فيه الهوية بتاعة GitHub: الـ username والـ email.">Defines the GitHub identity: username and email.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="Watch the file name"
+                        data-ar="خد بالك من اسم الفايل">Watch the file name</span></p>
+                        <p data-en="The name in the path line must match the file name exactly."
+                            data-ar="الاسم في سطر الـ path لازم يكون نفس اسم الفايل بالظبط.">The name in the path line must match the file name exactly.</p>
+                    </aside>
+
+                    <p data-en="The last two files are the ones responsible for the Local Commits."
+                        data-ar="آخر فايلين هما المسئولين عن الـ Local Commits.">The last two files are the ones responsible for the Local Commits.</p>
+
+                    <h3 class="block-title" data-en="Step 3: A simple test"
+                        data-ar="الخطوة 3: Test بسيط">Step 3: A simple test</h3>
+
+                    <p data-en="Open any project, open Git Bash in it and type:"
+                        data-ar="ادخل على أي مشروع وافتح فيه الـ Git Bash واكتب:">Open any project, open Git Bash in it and type:</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Command"
+                                        data-ar="الأمر">Command</th>
+                                    <th data-en="What it shows"
+                                        data-ar="هيظهرلك إيه">What it shows</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">git config user.name</span></td>
+                                    <td data-en="The username of this project's identity."
+                                        data-ar="اليوزر بتاع هوية المشروع ده.">The username of this project's identity.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">git config --show-origin user.email</span></td>
+                                    <td data-en="The email, and the file it comes from."
+                                        data-ar="الإيميل، والفايل اللي جاي منه.">The email, and the file it comes from.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">git remote -v</span></td>
+                                    <td data-en="The project URL (GitHub or Azure)."
+                                        data-ar="رابط المشروع (GitHub أو Azure).">The project URL (GitHub or Azure).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="block-title" data-en="A problem you may face: dubious ownership"
+                        data-ar="مشكلة ممكن تقابلك: Dubious Ownership">A problem you may face: dubious ownership</h3>
+
+                    <pre class="code" dir="ltr"><code>detected dubious ownership</code></pre>
+
+                    <p data-en="It means Git found suspicious ownership of the folder. Why does it happen?"
+                        data-ar="يعني الـ Git رصد ملكية مشبوهة للفولدر. بتحصل ليه؟">It means Git found suspicious ownership of the folder. Why does it happen?</p>
+
+                    <aside class="callout callout--danger">
+                        <p class="callout__title"><span class="emoji">🔍</span><span data-en="The reason"
+                        data-ar="السبب">The reason</span></p>
+                        <ul>
+                            <li data-en="You installed a new Windows, and the projects were already on the D drive before it."
+                            data-ar="بتكون مسطب Windows جديد، والمشاريع موجودة على الـ D من قبله.">You installed a new Windows, and the projects were already on the D drive before it.</li>
+                            <li data-en="The new Windows creates a new user, but the files are still registered to the old user, so this problem happens."
+                            data-ar="الـ Windows الجديد بيعمل مستخدم جديد، والملفات لسه مسجلة باسم المستخدم القديم، فبتحصل المشكلة دي.">The new Windows creates a new user, but the files are still registered to the old user, so this problem happens.</li>
+                            <li data-en="It has nothing to do with the Git username and email."
+                            data-ar="المشكلة دي مالهاش علاقة بالـ username والـ email بتوع الـ Git.">It has nothing to do with the Git username and email.</li>
+                        </ul>
+                    </aside>
+
+                    <p data-en="The solution is easy. Add this folder as safe, and Git gives you the command along with the error:"
+                        data-ar="حلها سهل. بتضيف الفولدر ده كـ Safe، والـ Git بيكون موفرلك الأمر مع الخطأ:">The solution is easy. Add this folder as safe, and Git gives you the command along with the error:</p>
+
+                    <pre class="code" dir="ltr"><code>git config --global --add safe.directory &lt;project-path&gt;</code></pre>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">✅</span><span data-en="The Local setup is done"
+                        data-ar="كدا خلاص الـ Local اتظبط">The Local setup is done</span></p>
+                        <p data-en="Now you can Commit normally, but when you Push it will ask you to log in to the platform."
+                            data-ar="كدا تقدر تعمل Commit عادي جداً، لكن لو جيت تعمل Push هيطلب منك تسجل دخول للمنصة.">Now you can Commit normally, but when you Push it will ask you to log in to the platform.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="Step 4: Log in once for Push"
+                        data-ar="الخطوة 4: سجل دخول مرة واحدة للـ Push">Step 4: Log in once for Push</h3>
+
+                    <p data-en="When you sign in, the credentials are saved automatically in Git Credential Manager. The easiest way is to go to the project folder, open Git Bash and type:"
+                        data-ar="لما تعمل Sign In، الـ Credentials بتتخزن تلقائياً في الـ Git Credential Manager. أسهل طريقة إنك تدخل فولدر المشروع وتفتح الـ Git Bash وتكتب:">When you sign in, the credentials are saved automatically in Git Credential Manager. The easiest way is to go to the project folder, open Git Bash and type:</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Command"
+                                        data-ar="الأمر">Command</th>
+                                    <th data-en="What it does"
+                                        data-ar="بيعمل إيه">What it does</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">git ls-remote origin</span></td>
+                                    <td data-en="Asks you to log in only once and saves the login in Git Credential Manager. That's it."
+                                        data-ar="هيطلب منك تسجل دخول مرة واحدة بس، وهيتخزن في الـ Git Credential Manager. بس كدا.">Asks you to log in only once and saves the login in Git Credential Manager. That's it.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">git push --dry-run</span></td>
+                                    <td data-en="Tests the Push without uploading anything."
+                                        data-ar="بيجرب الـ Push من غير ما يرفع أي حاجة.">Tests the Push without uploading anything.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <div class="cend">
+                    <p class="cend__marks">🌿</p>
+                    <p class="cend__title" data-en="More lessons are on the way."
+                        data-ar="لسه فيه دروس جاية.">More lessons are on the way.</p>
+                    <p class="cend__by" data-en="Ahmed Habib"
+                        data-ar="أحمد حبيب">Ahmed Habib</p>
+
+                    <div class="cnext">
+                        <a href="../index.html#academy" class="btn btn--primary" data-en="Back to all courses"
+                            data-ar="ارجع لكل الكورسات">Back to all courses</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <a href="../index.html#home" class="logo logo--sm">
+                <span class="logo__bracket">&lt;</span><span class="logo__text">Ahmed Habib</span><span
+                    class="logo__bracket">/&gt;</span>
+            </a>
+            <p class="footer__copy" data-en="© 2026 Ahmed Habib. All rights reserved."
+                data-ar="© 2026 أحمد حبيب. كل الحقوق محفوظة.">© 2026 Ahmed Habib. All rights reserved.</p>
+            <p class="footer__loc mono">Shibin El Qanater, Qalyubia, Egypt</p>
+        </div>
+    </footer>
+
+    <button id="to-top" class="to-top" type="button" aria-label="Back to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 15-6-6-6 6" />
+        </svg>
+    </button>
+
+    <script src="../assets/js/course.js"></script>
+</body>
+
+</html>

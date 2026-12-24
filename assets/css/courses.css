@@ -201,6 +201,18 @@ html[dir="rtl"] .acourse:hover .acourse__go svg {
     transform: scaleX(-1) translateX(4px);
 }
 
+.acourse--soon,
+.acourse--soon:hover {
+    transform: none;
+    border-color: var(--border);
+    border-style: dashed;
+    box-shadow: none;
+}
+
+.acourse--soon:hover::before {
+    transform: scaleX(0);
+}
+
 /* =========================================================
    Course reading page — shell
    ========================================================= */
