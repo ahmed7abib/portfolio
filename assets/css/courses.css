@@ -766,10 +766,10 @@ html[dir="rtl"] .cnav__back svg {
 
 .answer__toggle::before {
     content: '▾';
-    transition: transform .2s ease;
+    transition: transform .3s ease;
 }
 
-.answer[open] .answer__toggle::before {
+.answer[open]:not(.is-closing) .answer__toggle::before {
     transform: rotate(180deg);
 }
 
@@ -783,18 +783,33 @@ html[dir="rtl"] .cnav__back svg {
 }
 
 .answer__hide,
-.answer[open] .answer__show {
+.answer[open]:not(.is-closing) .answer__show {
     display: none;
 }
 
-.answer[open] .answer__hide {
+.answer[open]:not(.is-closing) .answer__hide {
     display: inline;
 }
 
+.answer.is-animating {
+    overflow: hidden;
+}
+
 .answer__body {
+    transition: opacity .3s ease;
     margin-top: 0.9rem;
     padding-inline-start: 1rem;
     border-inline-start: 3px solid var(--brand);
+}
+
+.answer.is-closing .answer__body {
+    opacity: 0;
+}
+
+@starting-style {
+    .answer[open] .answer__body {
+        opacity: 0;
+    }
 }
 
 .answer__body > :last-child {

@@ -100,6 +100,39 @@
     updateProgress();
     updateToc();
 
+    /* ---------- Exercise answers (animated show / hide) ---------- */
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const toggleAnswer = (answer, toggle) => {
+        const willOpen = !answer.open || answer.classList.contains('is-closing');
+        const startHeight = answer.offsetHeight;
+
+        answer.getAnimations().forEach((animation) => animation.cancel());
+        answer.classList.toggle('is-closing', !willOpen);
+        answer.classList.add('is-animating');
+        answer.open = true;
+
+        const endHeight = willOpen ? answer.offsetHeight : toggle.offsetHeight;
+        const animation = answer.animate(
+            { height: [`${startHeight}px`, `${endHeight}px`] },
+            { duration: 300, easing: 'ease' }
+        );
+
+        animation.onfinish = () => {
+            answer.open = willOpen;
+            answer.classList.remove('is-closing', 'is-animating');
+        };
+    };
+
+    $$('.answer').forEach((answer) => {
+        const toggle = $('.answer__toggle', answer);
+        toggle.addEventListener('click', (event) => {
+            if (reducedMotion.matches) return;
+            event.preventDefault();
+            toggleAnswer(answer, toggle);
+        });
+    });
+
     /* ---------- Scroll to top ---------- */
     $('#to-top')?.addEventListener('click', () =>
         window.scrollTo({ top: 0, behavior: 'smooth' })
