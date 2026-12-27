@@ -691,6 +691,121 @@ html[dir="rtl"] .cnav__back svg {
     color: #fdba74;
 }
 
+.code--steps code {
+    counter-reset: step;
+}
+
+.code--steps span::before {
+    counter-increment: step;
+    content: counter(step) '.';
+    display: inline-block;
+    width: 2.2rem;
+    color: #6f8479;
+}
+
+/* =========================================================
+   Exercises with hidden answers
+   ========================================================= */
+.exercise {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1.3rem;
+    margin: 1rem 0;
+}
+
+.exercise__num {
+    flex-shrink: 0;
+    min-width: 2.6rem;
+    padding: 0.3rem 0.5rem;
+    text-align: center;
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--brand);
+    background: color-mix(in srgb, var(--brand) 12%, transparent);
+}
+
+.exercise__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.exercise__body > p {
+    color: var(--text);
+    margin-bottom: 0.8rem;
+}
+
+.exercise .code {
+    margin: 0.8rem 0;
+}
+
+.answer__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--brand);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: border-color .2s ease;
+}
+
+.answer__toggle::-webkit-details-marker {
+    display: none;
+}
+
+.answer__toggle::before {
+    content: '▾';
+    transition: transform .2s ease;
+}
+
+.answer[open] .answer__toggle::before {
+    transform: rotate(180deg);
+}
+
+.answer__toggle:hover {
+    border-color: var(--brand);
+}
+
+.answer__toggle:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+.answer__hide,
+.answer[open] .answer__show {
+    display: none;
+}
+
+.answer[open] .answer__hide {
+    display: inline;
+}
+
+.answer__body {
+    margin-top: 0.9rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 3px solid var(--brand);
+}
+
+.answer__body > :last-child {
+    margin-bottom: 0;
+}
+
+.answer__body li {
+    color: var(--text-soft);
+    line-height: 1.9;
+}
+
 /* =========================================================
    Tables
    ========================================================= */

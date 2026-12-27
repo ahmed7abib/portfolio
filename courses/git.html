@@ -146,6 +146,8 @@
                             data-ar="الـ Git Config وأكتر من Account">Git Config and Multiple Accounts</b></a>
                     <a class="toc__link" href="#s2"><span>02</span><b data-en="Basic Git Terms"
                             data-ar="مصطلحات الـ Git الأساسية">Basic Git Terms</b></a>
+                    <a class="toc__link" href="#s3"><span>03</span><b data-en="Exercises on Lessons 1 and 2"
+                            data-ar="تمارين على الدرس الأول والتاني">Exercises on Lessons 1 and 2</b></a>
                 </nav>
             </aside>
 
@@ -683,6 +685,495 @@ git add &lt;file-name&gt;</code></pre>
                                 </tr>
                             </tbody>
                         </table>
+                    </div>
+                </section>
+
+                <section class="csection reveal" id="s3">
+                    <div class="csection__head">
+                        <span class="csection__num">03</span>
+                        <h2 class="csection__title" data-en="Exercises on Lessons 1 and 2"
+                            data-ar="تمارين على الدرس الأول والتاني">Exercises on Lessons 1 and 2</h2>
+                    </div>
+
+                    <p data-en="Answer first, then press Show answer under each question to check yourself."
+                        data-ar="جاوب الأول، وبعدها دوس على اظهر الإجابة تحت كل سؤال علشان تراجع على نفسك.">Answer first, then press Show answer under each question to check yourself.</p>
+
+                    <h3 class="block-title" data-en="Lesson 1"
+                        data-ar="الدرس الأول">Lesson 1</h3>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q1" data-ar="س1">Q1</span>
+                        <div class="exercise__body">
+                            <p data-en="You have projects on GitHub and on Azure on the same device. How many times do you need to install Git? Why?"
+                                data-ar="عندك مشاريع على GitHub ومشاريع على Azure على نفس الجهاز. محتاج تسطب Git كام مرة؟ وليه؟">You have projects on GitHub and on Azure on the same device. How many times do you need to install Git? Why?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="Only once. One Git works with all platforms. We separate the accounts by identity and login."
+                                        data-ar="مرة واحدة بس. Git واحد بيشتغل مع كل المنصات، والتفرقة بتبقى بالهوية وبتسجيل الدخول.">Only once. One Git works with all platforms. We separate the accounts by identity and login.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q2" data-ar="س2">Q2</span>
+                        <div class="exercise__body">
+                            <p data-en="What does a Commit need? And what does a Push need?"
+                                data-ar="إيه اللي محتاجه الـ Commit؟ وإيه اللي محتاجه الـ Push؟">What does a Commit need? And what does a Push need?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="A Commit needs an identity (username and email). A Push needs a login to the platform."
+                                        data-ar="الـ Commit محتاج هوية (username و email). الـ Push محتاج تسجيل دخول للمنصة.">A Commit needs an identity (username and email). A Push needs a login to the platform.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q3" data-ar="س3">Q3</span>
+                        <div class="exercise__body">
+                            <p data-en="What are the 3 config files? What does each one do? Where are they?"
+                                data-ar="إيه هما الـ 3 فايلات بتوع الـ Config؟ وكل واحد بيعمل إيه؟ ومكانهم فين؟">What are the 3 config files? What does each one do? Where are they?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="They are in your Windows user folder:"
+                                        data-ar="مكانهم فولدر المستخدم بتاعك على الـ Windows:">They are in your Windows user folder:</p>
+                                    <ul>
+                                        <li data-en=".gitconfig links each folder to its own file."
+                                            data-ar="الفايل &lrm;.gitconfig بيربط كل فولدر بالفايل الخاص بيه.">.gitconfig links each folder to its own file.</li>
+                                        <li data-en=".gitconfig_azure has the Azure identity."
+                                            data-ar="الفايل &lrm;.gitconfig_azure فيه هوية Azure.">.gitconfig_azure has the Azure identity.</li>
+                                        <li data-en=".gitconfig_gitHub has the GitHub identity."
+                                            data-ar="الفايل &lrm;.gitconfig_gitHub فيه هوية GitHub.">.gitconfig_gitHub has the GitHub identity.</li>
+                                    </ul>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q4" data-ar="س4">Q4</span>
+                        <div class="exercise__body">
+                            <p data-en="True or false: Git Credential Manager writes the name and email on the Commit."
+                                data-ar="صح ولا غلط: الـ Git Credential Manager هو اللي بيكتب الاسم والإيميل على الـ Commit.">True or false: Git Credential Manager writes the name and email on the Commit.</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="False. The name and email come from the config files. Git Credential Manager only saves the login."
+                                        data-ar="غلط. الاسم والإيميل من فايلات الـ Config. الـ Git Credential Manager بيحفظ تسجيل الدخول بس.">False. The name and email come from the config files. Git Credential Manager only saves the login.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q5" data-ar="س5">Q5</span>
+                        <div class="exercise__body">
+                            <p data-en="Which command shows the project email and the file it comes from?"
+                                data-ar="إيه الأمر اللي يوريك الإيميل بتاع المشروع والفايل اللي جاي منه؟">Which command shows the project email and the file it comes from?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="The command is:"
+                                        data-ar="الأمر هو:">The command is:</p>
+                                    <pre class="code" dir="ltr"><code>git config --show-origin user.email</code></pre>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q6" data-ar="س6">Q6</span>
+                        <div class="exercise__body">
+                            <p data-en="You see detected dubious ownership after you install a new Windows. What is the reason? What is the solution?"
+                                data-ar="ظهرلك detected dubious ownership بعد ما سطبت Windows جديد. إيه السبب؟ وإيه الحل؟">You see detected dubious ownership after you install a new Windows. What is the reason? What is the solution?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="The files are still registered to the old Windows user. It has nothing to do with the Git username and email. The solution is to add the project folder as safe:"
+                                        data-ar="السبب إن الفايلات لسه مسجلة باسم مستخدم الـ Windows القديم، ومالهاش علاقة بالـ username والـ email بتوع الـ Git. الحل تضيف فولدر المشروع كـ Safe:">The files are still registered to the old Windows user. It has nothing to do with the Git username and email. The solution is to add the project folder as safe:</p>
+                                    <pre class="code" dir="ltr"><code>git config --global --add safe.directory &lt;project-path&gt;</code></pre>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q7" data-ar="س7">Q7</span>
+                        <div class="exercise__body">
+                            <p data-en="What is the difference between these two commands?"
+                                data-ar="إيه الفرق بين الأمرين دول؟">What is the difference between these two commands?</p>
+                            <pre class="code" dir="ltr"><code>git ls-remote origin
+git push --dry-run</code></pre>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="The first checks that you can reach the repo on the platform. The second tests the Push without uploading anything."
+                                        data-ar="الأول بيتأكد إنك قادر توصل للـ Repo على المنصة. التاني بيجرب الـ Push من غير ما يرفع أي حاجة.">The first checks that you can reach the repo on the platform. The second tests the Push without uploading anything.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <h3 class="block-title" data-en="Lesson 2"
+                        data-ar="الدرس التاني">Lesson 2</h3>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q8" data-ar="س8">Q8</span>
+                        <div class="exercise__body">
+                            <p data-en="What is the difference between local and remote?"
+                                data-ar="إيه الفرق بين الـ Local والـ Remote؟">What is the difference between local and remote?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="Local is the copy on your device. Remote is the copy on GitHub or Azure."
+                                        data-ar="الـ Local النسخة اللي على جهازك. الـ Remote النسخة اللي على GitHub أو Azure.">Local is the copy on your device. Remote is the copy on GitHub or Azure.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q9" data-ar="س9">Q9</span>
+                        <div class="exercise__body">
+                            <p data-en="When do you use git clone, and when do you use git init?"
+                                data-ar="إمتى تستخدم git clone وإمتى تستخدم git init؟">When do you use git clone, and when do you use git init?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="Use git clone when the repo is on the platform and you want it on your device. Use git init when you start the project on your device."
+                                        data-ar="استخدم git clone لما الـ Repo يكون موجود على المنصة وعاوزه على جهازك. واستخدم git init لما تبدأ المشروع من جهازك.">Use git clone when the repo is on the platform and you want it on your device. Use git init when you start the project on your device.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q10" data-ar="س10">Q10</span>
+                        <div class="exercise__body">
+                            <p data-en="Put these commands in order, so your changes reach the remote:"
+                                data-ar="رتب الأوامر دي علشان تعديلاتك توصل للـ Remote:">Put these commands in order, so your changes reach the remote:</p>
+                            <pre class="code" dir="ltr"><code>git push
+git add
+git commit</code></pre>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="The correct order:"
+                                        data-ar="الترتيب الصح:">The correct order:</p>
+                                    <pre class="code" dir="ltr"><code>git add
+git commit
+git push</code></pre>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q11" data-ar="س11">Q11</span>
+                        <div class="exercise__body">
+                            <p data-en="True or false: a Commit saves only the lines that changed."
+                                data-ar="صح ولا غلط: الـ Commit بيحفظ السطور اللي اتعدلت بس.">True or false: a Commit saves only the lines that changed.</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="False. It saves the whole project after the change. It only points to the files that did not change, without copying them."
+                                        data-ar="غلط. بيحفظ شكل المشروع كله بعد التعديل. والفايلات اللي متغيرتش بيشاور عليها بس من غير ما ينسخها.">False. It saves the whole project after the change. It only points to the files that did not change, without copying them.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q12" data-ar="س12">Q12</span>
+                        <div class="exercise__body">
+                            <p data-en="You changed Login.kt, which is an old file, and made a Commit without git add. What happens?"
+                                data-ar="عدلت Login.kt وهو فايل موجود من زمان، وعملت Commit على طول من غير git add. إيه اللي هيحصل؟">You changed Login.kt, which is an old file, and made a Commit without git add. What happens?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="No Commit is made, because the Staging Area is empty. Git tells you:"
+                                        data-ar="مش هيتعمل Commit، لأن الـ Staging Area فاضية. الـ Git هيقولك:">No Commit is made, because the Staging Area is empty. Git tells you:</p>
+                                    <pre class="code" dir="ltr"><code>no changes added to commit</code></pre>
+                                    <p data-en="You need git add first, even if the file is old."
+                                        data-ar="لازم git add الأول حتى لو الفايل قديم.">You need git add first, even if the file is old.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q13" data-ar="س13">Q13</span>
+                        <div class="exercise__body">
+                            <p data-en="You added Home.kt to the Staging Area by mistake. How do you remove it without losing your changes?"
+                                data-ar="ضفت Home.kt للـ Staging Area بالغلط. تشيله إزاي من غير ما تعديلاتك تضيع؟">You added Home.kt to the Staging Area by mistake. How do you remove it without losing your changes?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="This command removes it from the Staging Area, and the changes stay in the file:"
+                                        data-ar="الأمر ده بيشيله من الـ Staging Area والتعديلات بتفضل في الفايل:">This command removes it from the Staging Area, and the changes stay in the file:</p>
+                                    <pre class="code" dir="ltr"><code>git restore --staged Home.kt</code></pre>
+                                    <p data-en="Be careful: if you forget the staged part, you can lose the changes themselves."
+                                        data-ar="خد بالك: لو نسيت كلمة staged التعديلات نفسها ممكن تضيع.">Be careful: if you forget the staged part, you can lose the changes themselves.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q14" data-ar="س14">Q14</span>
+                        <div class="exercise__body">
+                            <p data-en="What does every Commit have? Which Commit has no parent?"
+                                data-ar="كل Commit بيبقى له إيه؟ وأنهي Commit مالوش Parent؟">What does every Commit have? Which Commit has no parent?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="A unique Hash number, a date, the user and email of the person who made it, the message, and a Parent Commit. Only the first Commit in the project has no parent."
+                                        data-ar="الـ Hash Number المميز، والتاريخ، والـ User والـ Email بتوع اللي عمله، والرسالة، والـ Parent Commit. أول Commit في المشروع بس هو اللي مالوش Parent.">A unique Hash number, a date, the user and email of the person who made it, the message, and a Parent Commit. Only the first Commit in the project has no parent.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q15" data-ar="س15">Q15</span>
+                        <div class="exercise__body">
+                            <p data-en="True or false: a Branch is a new full copy of the project."
+                                data-ar="صح ولا غلط: الـ Branch نسخة جديدة كاملة من المشروع.">True or false: a Branch is a new full copy of the project.</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="False. A Branch is a name that points to the last Commit in its path. That is why it is fast to create."
+                                        data-ar="غلط. الـ Branch اسم بيشاور على آخر Commit في مساره، علشان كدا عمله سريع.">False. A Branch is a name that points to the last Commit in its path. That is why it is fast to create.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q16" data-ar="س16">Q16</span>
+                        <div class="exercise__body">
+                            <p data-en="main is on Commit B. You made a Branch from it called login, and made 2 Commits on it: C and D. What does each Branch point to now?"
+                                data-ar="الـ main واقف على الـ Commit اللي اسمه B. عملت منه Branch اسمه login وعملت عليه 2 Commits هما C و D. كل Branch بيشاور على إيه دلوقتي؟">main is on Commit B. You made a Branch from it called login, and made 2 Commits on it: C and D. What does each Branch point to now?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="main still points to B, and login points to D."
+                                        data-ar="الـ main لسه بيشاور على B، والـ login بيشاور على D.">main still points to B, and login points to D.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q17" data-ar="س17">Q17</span>
+                        <div class="exercise__body">
+                            <p data-en="What is written inside HEAD? When does it change?"
+                                data-ar="الـ HEAD مكتوب جواه إيه؟ وبيتغير إمتى؟">What is written inside HEAD? When does it change?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="It has the name of the Branch you are working on now. It changes when you move to another Branch with git switch."
+                                        data-ar="مكتوب جواه اسم الـ Branch اللي أنت شغال عليه حالياً، وبيتغير لما تنتقل لـ Branch تاني بـ git switch.">It has the name of the Branch you are working on now. It changes when you move to another Branch with git switch.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <h3 class="block-title" data-en="Situations from work"
+                        data-ar="مواقف من الشغل">Situations from work</h3>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q18" data-ar="س18">Q18</span>
+                        <div class="exercise__body">
+                            <p data-en="You changed 3 files: Login.kt, Home.kt and colors.xml. You want Login.kt in its own Commit, and the other two in a second Commit. Write the commands."
+                                data-ar="عدلت 3 فايلات: Login.kt و Home.kt و colors.xml. عاوز Login.kt في Commit لوحده، والاتنين التانيين في Commit تاني. اكتب الأوامر.">You changed 3 files: Login.kt, Home.kt and colors.xml. You want Login.kt in its own Commit, and the other two in a second Commit. Write the commands.</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="Each group has its own add and commit:"
+                                        data-ar="كل مجموعة ليها add و commit لوحدها:">Each group has its own add and commit:</p>
+                                    <pre class="code" dir="ltr"><code>git add Login.kt
+git commit -m &quot;Fix login&quot;
+
+git add Home.kt colors.xml
+git commit -m &quot;Update home and colors&quot;</code></pre>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q19" data-ar="س19">Q19</span>
+                        <div class="exercise__body">
+                            <p data-en="You ran git add on Login.kt, then changed it again, then made a Commit. Is the last change in the Commit?"
+                                data-ar="عملت git add لـ Login.kt، وبعدها عدلت فيه تاني، وبعدها عملت Commit. التعديل الأخير دخل ولا لأ؟">You ran git add on Login.kt, then changed it again, then made a Commit. Is the last change in the Commit?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="No. git add takes the file as it is at that time. You must run git add again after the last change."
+                                        data-ar="لأ. الأمر git add بياخد الفايل بشكله وقتها. لازم تعمل git add تاني بعد التعديل الأخير.">No. git add takes the file as it is at that time. You must run git add again after the last change.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q20" data-ar="س20">Q20</span>
+                        <div class="exercise__body">
+                            <p data-en="You are on main and want to try a new idea without affecting the stable work, then go back to main. Write the commands."
+                                data-ar="أنت على main وعاوز تجرب فكرة جديدة من غير ما تأثر على الشغل المستقر، وبعدها ترجع لـ main. اكتب الأوامر.">You are on main and want to try a new idea without affecting the stable work, then go back to main. Write the commands.</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="You choose the Branch name:"
+                                        data-ar="اسم الـ Branch من اختيارك:">You choose the Branch name:</p>
+                                    <pre class="code" dir="ltr"><code>git switch -c new-idea
+git add .
+git commit -m &quot;Try new idea&quot;
+git switch main</code></pre>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <h3 class="block-title" data-en="Practical exercise"
+                        data-ar="تمرين عملي">Practical exercise</h3>
+
+                    <p data-en="Open Git Bash inside your personal projects folder and run these in order:"
+                        data-ar="افتح الـ Git Bash جوه فولدر المشاريع الشخصية ونفذ بالترتيب:">Open Git Bash inside your personal projects folder and run these in order:</p>
+
+                    <pre class="code code--steps" dir="ltr"><code><span>git init -b main git-practice</span>
+<span>cd git-practice</span>
+<span>echo &quot;one&quot; &gt; a.txt</span>
+<span>echo &quot;one&quot; &gt; b.txt</span>
+<span>git add a.txt</span>
+<span>git status</span>
+<span>git commit -m &quot;Add a file&quot;</span>
+<span>git add b.txt</span>
+<span>git commit -m &quot;Add b file&quot;</span>
+<span>git switch -c test-branch</span>
+<span>echo &quot;two&quot; &gt;&gt; a.txt</span>
+<span>git add a.txt</span>
+<span>git commit -m &quot;Update a file&quot;</span>
+<span>git switch main</span>
+<span>cat a.txt</span></code></pre>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q21" data-ar="س21">Q21</span>
+                        <div class="exercise__body">
+                            <p data-en="After command 6: which file is in the Staging Area and which is not?"
+                                data-ar="بعد الأمر رقم 6: مين في الـ Staging Area ومين لأ؟">After command 6: which file is in the Staging Area and which is not?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="a.txt is in the Staging Area. b.txt is still outside, and you will find it under Untracked files."
+                                        data-ar="الفايل a.txt في الـ Staging Area. أما b.txt فلسه بره وهتلاقيه تحت Untracked files.">a.txt is in the Staging Area. b.txt is still outside, and you will find it under Untracked files.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q22" data-ar="س22">Q22</span>
+                        <div class="exercise__body">
+                            <p data-en="What does command 15 print? Why?"
+                                data-ar="الأمر رقم 15 هيطبع إيه؟ وليه؟">What does command 15 print? Why?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="It prints only one. The word two was saved in a Commit on test-branch, and main was not affected."
+                                        data-ar="هيطبع one بس. كلمة two اتحفظت في Commit على test-branch، والـ main متأثرش.">It prints only one. The word two was saved in a Commit on test-branch, and main was not affected.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <div class="exercise">
+                        <span class="exercise__num" data-en="Q23" data-ar="س23">Q23</span>
+                        <div class="exercise__body">
+                            <p data-en="How many Commits are on main? How many are on test-branch?"
+                                data-ar="كام Commit على main؟ وكام على test-branch؟">How many Commits are on main? How many are on test-branch?</p>
+                            <details class="answer">
+                                <summary class="answer__toggle">
+                                    <span class="answer__show" data-en="Show answer" data-ar="اظهر الإجابة">Show answer</span>
+                                    <span class="answer__hide" data-en="Hide answer" data-ar="اخفي الإجابة">Hide answer</span>
+                                </summary>
+                                <div class="answer__body">
+                                    <p data-en="main has 2 Commits. test-branch has 3: the two it started from, and the new one."
+                                        data-ar="الـ main عليه اتنين، والـ test-branch عليه تلاتة: الاتنين اللي بدأ منهم والـ Commit الجديد.">main has 2 Commits. test-branch has 3: the two it started from, and the new one.</p>
+                                </div>
+                            </details>
+                        </div>
                     </div>
                 </section>
 
