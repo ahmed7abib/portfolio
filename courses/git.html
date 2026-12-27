@@ -131,7 +131,7 @@
                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                     </svg>
-                    <span data-en="1 lesson" data-ar="درس واحد">1 lesson</span>
+                    <span data-en="2 lessons" data-ar="درسين">2 lessons</span>
                 </span>
             </div>
         </div>
@@ -144,6 +144,8 @@
                 <nav class="toc__list">
                     <a class="toc__link" href="#s1"><span>01</span><b data-en="Git Config and Multiple Accounts"
                             data-ar="الـ Git Config وأكتر من Account">Git Config and Multiple Accounts</b></a>
+                    <a class="toc__link" href="#s2"><span>02</span><b data-en="Basic Git Terms"
+                            data-ar="مصطلحات الـ Git الأساسية">Basic Git Terms</b></a>
                 </nav>
             </aside>
 
@@ -408,6 +410,280 @@
                         <p data-en="git ls-remote origin asks you to log in only when the repository is private. A public GitHub repository answers without a login, so nothing is saved."
                             data-ar="الأمر git ls-remote origin بيطلب تسجيل دخول لو الـ Repository نوعه Private بس. الـ Public Repository على GitHub بيرد من غير تسجيل دخول، فمفيش حاجة هتتخزن.">git ls-remote origin asks you to log in only when the repository is private. A public GitHub repository answers without a login, so nothing is saved.</p>
                     </aside>
+                </section>
+
+                <section class="csection reveal" id="s2">
+                    <div class="csection__head">
+                        <span class="csection__num">02</span>
+                        <h2 class="csection__title" data-en="Basic Git Terms"
+                            data-ar="مصطلحات الـ Git الأساسية">Basic Git Terms</h2>
+                    </div>
+
+                    <p data-en="In this lesson we explain the basic Git terms: Repository, Staging Area, Commits, Branch and HEAD."
+                        data-ar="في الدرس ده هنشرح مصطلحات الـ Git الأساسية: الـ Repository والـ Staging Area والـ Commits والـ Branch والـ HEAD.">In this lesson we explain the basic Git terms: Repository, Staging Area, Commits, Branch and HEAD.</p>
+
+                    <h3 class="block-title" data-en="1. Repository"
+                        data-ar="1. الـ Repository">1. Repository</h3>
+
+                    <p data-en="This is the place where the project is stored with all its history. How do we get it? There are two ways:"
+                        data-ar="ده المكان اللي بيتخزن فيه المشروع بكل تاريخه. طيب نحصل عليه إزاي؟ فيه طريقتين:">This is the place where the project is stored with all its history. How do we get it? There are two ways:</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Where you start"
+                                        data-ar="هتبدأ منين">Where you start</th>
+                                    <th data-en="What you do"
+                                        data-ar="هتعمل إيه">What you do</th>
+                                    <th data-en="Command"
+                                        data-ar="الأمر">Command</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="On GitHub, for example"
+                                        data-ar="من على GitHub مثلاً">On GitHub, for example</td>
+                                    <td data-en="Create a new repo directly, then take the repo link and clone it to your device."
+                                        data-ar="تعمل Repo جديد على طول، وتاخد لينك الـ Repo وتعمله Clone على جهازك.">Create a new repo directly, then take the repo link and clone it to your device.</td>
+                                    <td><span class="ic">git clone &lt;repo-url&gt;</span></td>
+                                </tr>
+                                <tr>
+                                    <td data-en="On your device"
+                                        data-ar="من على جهازك">On your device</td>
+                                    <td data-en="Create a folder and run the command inside it, then upload it to GitHub later."
+                                        data-ar="تعمل فولدر وتكتب الأمر جواه، وبعد كدا ترفعه على GitHub.">Create a folder and run the command inside it, then upload it to GitHub later.</td>
+                                    <td><span class="ic">git init</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--info">
+                        <p class="callout__title"><span class="emoji">ℹ️</span><span data-en="Only in Azure"
+                            data-ar="في Azure بس">Only in Azure</span></p>
+                        <p data-en="You create a project first, and the repo is inside it."
+                            data-ar="بتعمل Project الأول، وجواه الـ Repo.">You create a project first, and the repo is inside it.</p>
+                    </aside>
+
+                    <p data-en="As soon as you do this, a hidden folder called .git is created. This is the repo."
+                        data-ar="أول ما تعمل كدا بينزل في الفولدر فولدر مخفي اسمه &lrm;.git وهو ده الـ Repo.">As soon as you do this, a hidden folder called .git is created. This is the repo.</p>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Repo"
+                                        data-ar="الـ Repo">Repo</th>
+                                    <th data-en="Where it is"
+                                        data-ar="موجود فين">Where it is</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">local</span></td>
+                                    <td data-en="The copy on your device only."
+                                        data-ar="النسخة المحلية اللي على جهازك أنت بس.">The copy on your device only.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">remote</span></td>
+                                    <td data-en="The copy on GitHub or Azure."
+                                        data-ar="النسخة اللي على GitHub أو Azure.">The copy on GitHub or Azure.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p data-en="How do I move the changes from local to remote?"
+                        data-ar="إزاي أنقل التعديلات من الـ Local للـ Remote؟">How do I move the changes from local to remote?</p>
+
+                    <div class="flow">
+                        <span class="flow__box">git add</span>
+                        <span class="flow__arrow">→</span>
+                        <span class="flow__box">git commit</span>
+                        <span class="flow__arrow">→</span>
+                        <span class="flow__box flow__box--accent">git push</span>
+                    </div>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Command"
+                                        data-ar="الأمر">Command</th>
+                                    <th data-en="What it does"
+                                        data-ar="بيعمل إيه">What it does</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">git add</span></td>
+                                    <td data-en="Puts the changes in the Staging Area."
+                                        data-ar="بيدخل التعديلات للـ Staging Area.">Puts the changes in the Staging Area.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">git commit</span></td>
+                                    <td data-en="Saves them in the local repo."
+                                        data-ar="بيحفظها في الـ Local Repo.">Saves them in the local repo.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">git push</span></td>
+                                    <td data-en="Uploads them to the remote."
+                                        data-ar="بيرفعها للـ Remote.">Uploads them to the remote.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="block-title" data-en="2. Staging Area"
+                        data-ar="2. الـ Staging Area">2. Staging Area</h3>
+
+                    <p data-en="The place where I put, by myself, the changes I want in the next Commit, all or some of them."
+                        data-ar="ده المكان اللي بحط فيه بإيدي التعديلات اللي عاوزها تدخل الـ Commit الجاي، كلها أو جزء منها.">The place where I put, by myself, the changes I want in the next Commit, all or some of them.</p>
+
+                    <p data-en="How? With git add, whether the file is new, changed or deleted:"
+                        data-ar="إزاي؟ عن طريق git add، سواء الفايل جديد أو متعدل أو ممسوح:">How? With git add, whether the file is new, changed or deleted:</p>
+
+                    <pre class="code" dir="ltr"><code>git add .
+git add &lt;file-name&gt;</code></pre>
+
+                    <p data-en="If you added a file by mistake and want to remove it from the Staging Area, use this command. Your change stays in the file:"
+                        data-ar="لو ضفت فايل بالغلط وعاوز تشيله من الـ Staging Area، استخدم الأمر ده. التعديل نفسه بيفضل موجود في الفايل:">If you added a file by mistake and want to remove it from the Staging Area, use this command. Your change stays in the file:</p>
+
+                    <pre class="code" dir="ltr"><code>git restore --staged &lt;file-name&gt;</code></pre>
+
+                    <p data-en="After that, the Commit takes everything added to the Staging Area and puts it in the project:"
+                        data-ar="بعد كدا الـ Commit بياخد كل اللي اتضاف للـ Staging Area ويدخله للمشروع:">After that, the Commit takes everything added to the Staging Area and puts it in the project:</p>
+
+                    <pre class="code" dir="ltr"><code data-en="git commit -m &quot;what changed&quot;"
+                        data-ar="git commit -m &quot;إيه اللي حصل فيه&quot;">git commit -m "what changed"</code></pre>
+
+                    <p data-en="So far we mentioned two things, Commits and Branches. Let's get to know them."
+                        data-ar="فيما سبق ذكرنا حاجتين، الـ Commits والـ Branches. تعالى نعرفهم ونفهمهم.">So far we mentioned two things, Commits and Branches. Let's get to know them.</p>
+
+                    <h3 class="block-title" data-en="3. Commits"
+                        data-ar="3. الـ Commits">3. Commits</h3>
+
+                    <p data-en="We make a Commit to save the state of the whole project at a certain time."
+                        data-ar="الـ Commit بنعمله علشان يحفظ شكل المشروع كله في وقت معين.">We make a Commit to save the state of the whole project at a certain time.</p>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="Be careful"
+                            data-ar="خد بالك">Be careful</span></p>
+                        <p data-en="It does not save only the change you made. It saves the whole project after your change. So when I go back to this Commit, I go back to the whole project as it was at the time of this Commit."
+                            data-ar="هو مش بيحفظ التعديل اللي أنت عملته بس، لأ ده بيحفظ المشروع كله بعد التعديل اللي أنت عملته. علشان لما أجي أرجع للـ Commit ده يبقى كدا برجع للمشروع كله بحالته وقت الـ Commit ده.">It does not save only the change you made. It saves the whole project after your change. So when I go back to this Commit, I go back to the whole project as it was at the time of this Commit.</p>
+                    </aside>
+
+                    <aside class="callout callout--info">
+                        <p class="callout__title"><span class="emoji">ℹ️</span><span data-en="What about the size?"
+                            data-ar="طيب والمساحة؟">What about the size?</span></p>
+                        <p data-en="The size does not grow much, because Git only points to the files that did not change and does not copy them again."
+                            data-ar="المساحة مش هتكبر كتير، لأن الملفات اللي محصلش فيها تعديل الـ Git بيشاور عليها بس، مش بينسخها من جديد.">The size does not grow much, because Git only points to the files that did not change and does not copy them again.</p>
+                    </aside>
+
+                    <aside class="callout callout--def">
+                        <p class="callout__title"><span class="emoji">📌</span><span data-en="Every Commit has"
+                            data-ar="كل Commit بيبقى له">Every Commit has</span></p>
+                        <ul>
+                            <li data-en="A unique Hash number."
+                                data-ar="Hash Number مميز (Unique).">A unique Hash number.</li>
+                            <li data-en="A date."
+                                data-ar="تاريخ.">A date.</li>
+                            <li data-en="The user and email of the person who made it."
+                                data-ar="الـ User والـ Email بتوع الشخص اللي عمله.">The user and email of the person who made it.</li>
+                            <li data-en="The message you wrote with it."
+                                data-ar="الرسالة اللي كتبتها معاه.">The message you wrote with it.</li>
+                            <li data-en="A Parent Commit, the Commit before it. Only the first Commit has no parent."
+                                data-ar="الـ Parent Commit، وهو الـ Commit اللي قبله. أول Commit بس مالوش Parent.">A Parent Commit, the Commit before it. Only the first Commit has no parent.</li>
+                        </ul>
+                    </aside>
+
+                    <h3 class="block-title" data-en="4. Branch"
+                        data-ar="4. الـ Branch">4. Branch</h3>
+
+                    <p data-en="A Branch is a name that points to the last Commit, not a new copy of the project."
+                        data-ar="الـ Branch هو اسم بيشاور على آخر Commit، مش نسخة جديدة من المشروع.">A Branch is a name that points to the last Commit, not a new copy of the project.</p>
+
+                    <p data-en="We make it to keep the old stable work as it is, so we can try things freely without affecting the stable work. How do you make it?"
+                        data-ar="بنعمله علشان نحافظ على الشغل القديم المستقر زي ما هو، بحيث نجرب براحتنا من غير ما نأثر على الشغل المستقر. تعمله إزاي؟">We make it to keep the old stable work as it is, so we can try things freely without affecting the stable work. How do you make it?</p>
+
+                    <pre class="code" dir="ltr"><code>git switch -c &lt;branch-name&gt;</code></pre>
+
+                    <aside class="callout callout--info">
+                        <p class="callout__title"><span class="emoji">🌿</span><span data-en="What happens then?"
+                            data-ar="إيه اللي بيحصل ساعتها؟">What happens then?</span></p>
+                        <ul>
+                            <li data-en="It leaves the original path, and you do new work."
+                                data-ar="بيخرج عن المسار الأصلي، وتعمل شغل جديد.">It leaves the original path, and you do new work.</li>
+                            <li data-en="So the original path is not affected and stays stable."
+                                data-ar="علشان المسار الأصلي ميتأثرش ويفضل مستقر.">So the original path is not affected and stays stable.</li>
+                            <li data-en="It has its own name."
+                                data-ar="بيبقى له اسم مميز.">It has its own name.</li>
+                            <li data-en="When it is created, it points to the last Commit in the original path. After that, it points to the last Commit in its own path."
+                                data-ar="أول ما يتعمل بيشاور على آخر Commit في المسار الأصلي. بعد كدا بيشاور على آخر Commit في مساره هو.">When it is created, it points to the last Commit in the original path. After that, it points to the last Commit in its own path.</li>
+                        </ul>
+                    </aside>
+
+                    <aside class="callout callout--tip">
+                        <p class="callout__title"><span class="emoji">✅</span><span data-en="In short"
+                            data-ar="الخلاصة">In short</span></p>
+                        <p data-en="A Branch is a separate work path with its own name. It points to the last Commit in the original path when it is created, and after that it points to the last Commit in its new path."
+                            data-ar="الـ Branch هو مسار شغل مستقل له اسم مميز، بيشاور على آخر Commit في المسار الأصلي لحظة الإنشاء، وبعد كدا بيشاور على آخر Commit في مساره الجديد.">A Branch is a separate work path with its own name. It points to the last Commit in the original path when it is created, and after that it points to the last Commit in its new path.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="5. HEAD"
+                        data-ar="5. الـ HEAD">5. HEAD</h3>
+
+                    <p data-en="A file you will find inside the .git folder. It contains the name of the Branch you are working on now."
+                        data-ar="فايل هتلاقيه جوه فولدر &lrm;.git وبيبقى مكتوب جواه اسم الـ Branch اللي أنت شغال عليه حالياً.">A file you will find inside the .git folder. It contains the name of the Branch you are working on now.</p>
+
+                    <h3 class="block-title" data-en="Commands"
+                        data-ar="الأوامر">Commands</h3>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Command"
+                                        data-ar="الأمر">Command</th>
+                                    <th data-en="What it does"
+                                        data-ar="بيعمل إيه">What it does</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="ic">git switch -c &lt;branch-name&gt;</span></td>
+                                    <td data-en="Creates a new Branch and moves you to it."
+                                        data-ar="بيعمل Branch جديد وينقلك له.">Creates a new Branch and moves you to it.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">git switch main</span></td>
+                                    <td data-en="Takes you back to an existing Branch."
+                                        data-ar="بيرجعك من تاني لـ Branch موجود.">Takes you back to an existing Branch.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">git switch master</span></td>
+                                    <td data-en="The same, if the main Branch in your project is called master."
+                                        data-ar="نفس الفكرة، لو الـ Branch الأساسي في مشروعك اسمه master.">The same, if the main Branch in your project is called master.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">git add &lt;file-name&gt;</span></td>
+                                    <td data-en="Adds one specific file."
+                                        data-ar="بيضيف فايل معين.">Adds one specific file.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">git add .</span></td>
+                                    <td data-en="Adds all the files in the folder you are in."
+                                        data-ar="بيضيف كل الفايلات اللي في الفولدر اللي أنت واقف فيه.">Adds all the files in the folder you are in.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="ic">git restore --staged &lt;file-name&gt;</span></td>
+                                    <td data-en="Removes a file from the Staging Area."
+                                        data-ar="بيشيل فايل من الـ Staging Area.">Removes a file from the Staging Area.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <div class="cend">
