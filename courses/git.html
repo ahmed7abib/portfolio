@@ -286,11 +286,17 @@
 
                     <p data-en="Inside .gitconfig, write one block for each folder. Keep the slash at the end of the folder path:"
                         data-ar="جوه &lrm;.gitconfig اكتب Block لكل فولدر، وسيب الـ Slash اللي في آخر مسار الفولدر:">Inside .gitconfig, write one block for each folder. Keep the slash at the end of the folder path:</p>
-                    <pre class="code" dir="ltr"><code>[includeIf "gitdir/i:D:/Work-Projects/"]
+                    <pre class="code" dir="ltr"><code>[user]
+    useConfigOnly = true
+
+[includeIf "gitdir/i:D:/Work-Projects/"]
     path = ~/.gitconfig_azure
 
 [includeIf "gitdir/i:D:/Personal-Projects/"]
     path = ~/.gitconfig_gitHub</code></pre>
+
+                    <p data-en="The line useConfigOnly = true stops Git from guessing your identity. If you commit outside these two folders, Git stops you and asks you to set a username and email."
+                        data-ar="السطر useConfigOnly = true بيمنع Git إنه يخمن الهوية. لو عملت Commit بره الفولدرين دول، Git هيوقفك ويطلب منك تحدد الـ username والـ email.">The line useConfigOnly = true stops Git from guessing your identity. If you commit outside these two folders, Git stops you and asks you to set a username and email.</p>
 
                     <p data-en="Inside .gitconfig_azure, write the Azure identity:"
                         data-ar="جوه &lrm;.gitconfig_azure اكتب هوية Azure:">Inside .gitconfig_azure, write the Azure identity:</p>
