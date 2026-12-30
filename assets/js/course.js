@@ -150,7 +150,7 @@
                     }
                 });
             },
-            { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
+            { threshold: 0, rootMargin: '0px 0px -6% 0px' }
         );
         revealEls.forEach((el) => io.observe(el));
     } else {
