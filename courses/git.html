@@ -9,7 +9,7 @@
     <meta name="description"
         content="Git — a simplified, lesson by lesson summary of Git, starting with configuration and multiple accounts, by Ahmed Habib, Senior Android Developer.">
     <meta name="keywords"
-        content="Git, GitHub, Azure, DevOps, Git Config, Git Credential Manager, Ahmed Habib, أحمد حبيب">
+        content="Git, GitHub, Azure, DevOps, Git Config, Git Credential Manager, Git Merge, Git Rebase, Squash Merge, Merge Conflict, Ahmed Habib, أحمد حبيب">
     <meta name="author" content="Ahmed Habib">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#f5f7f6">
@@ -131,7 +131,7 @@
                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                     </svg>
-                    <span data-en="2 lessons" data-ar="درسين">2 lessons</span>
+                    <span data-en="3 lessons" data-ar="3 دروس">3 lessons</span>
                 </span>
             </div>
         </div>
@@ -150,6 +150,8 @@
                             data-ar="مصطلحات الـ Git الأساسية">Basic Git Terms</b></a>
                     <a class="toc__link" href="#s3"><span>03</span><b data-en="Exercises on Lessons 1 and 2"
                             data-ar="تمارين على الدرس الأول والتاني">Exercises on Lessons 1 and 2</b></a>
+                    <a class="toc__link" href="#s4"><span>04</span><b data-en="Merge, Rebase, Squash and Conflict"
+                            data-ar="الـ Merge والـ Rebase والـ Squash والـ Conflict">Merge, Rebase, Squash and Conflict</b></a>
                 </nav>
             </aside>
 
@@ -1160,6 +1162,903 @@ git switch main</code></pre>
                                 </div>
                             </details>
                         </div>
+                    </div>
+                </section>
+
+                <section class="csection reveal" id="s4">
+                    <div class="csection__head">
+                        <span class="csection__num">04</span>
+                        <h2 class="csection__title" data-en="Merge, Rebase, Squash and Conflict"
+                        data-ar="الـ Merge والـ Rebase والـ Squash والـ Conflict">Merge, Rebase, Squash and Conflict</h2>
+                    </div>
+
+                    <p data-en="In this lesson we explain how the work in my Branch gets into the original path: merge, rebase and squash merge, and what to do when a conflict happens."
+                        data-ar="في الدرس ده هنشرح إزاي الشغل اللي في الـ Branch بتاعي يدخل على المسار الأصلي: الـ merge والـ rebase والـ squash merge، ونعمل إيه لما يحصل conflict.">In this lesson we explain how the work in my Branch gets into the original path: merge, rebase and squash merge, and what to do when a conflict happens.</p>
+
+                    <h3 class="block-title" data-en="1. Merge"
+                        data-ar="1. الـ Merge">1. Merge</h3>
+
+                    <p data-en="It joins my code with the code in the original path in a new Commit, and the original path now points to the new Commit. The new Commit has two parents."
+                        data-ar="بيستخدم لدمج الكود بتاعي مع الكود اللي في المسار الأصلي في Commit جديد، والمسار الأصلي دلوقتي أصبح باصص على الـ Commit الجديد. الـ Commit الجديد أصبح له Two Parents.">It joins my code with the code in the original path in a new Commit, and the original path now points to the new Commit. The new Commit has two parents.</p>
+
+                    <p data-en="If the original path did not move before you merge, something called Fast-forward happens."
+                        data-ar="لو وأنت بتعمل merge المسار الأصلي كان لسه واقف مكانه، بيحصل هنا حاجة اسمها Fast-forward.">If the original path did not move before you merge, something called Fast-forward happens.</p>
+
+                    <p data-en="Let's show all this in a drawing. Each arrow points to the parent."
+                        data-ar="تعالى نمثل كل الكلام ده في شكل رسمة. كل سهم بيشاور على الـ parent.">Let's show all this in a drawing. Each arrow points to the parent.</p>
+
+                    <h4 class="sub-title" data-en="Case 1: main changed after I made branch_1"
+                        data-ar="الحالة الأولى: الـ main اتغير بعد ما عملت branch_1">Case 1: main changed after I made branch_1</h4>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="278" height="112" viewBox="0 0 278 112" role="img"
+                            aria-label="Commit graph. main at C, branch_1 at E. B points to A, C points to B, D points to B, E points to D.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M110.3 73.7L99.2 50M94.9 41L103.7 47.9L94.7 52.2Z" />
+                            <path class="gitgraph__edge" d="M164 90L149 90M139 90L149 85L149 95Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit" cx="118" cy="90" r="18" />
+                            <text class="gitgraph__name" x="118" y="90">D</text>
+                            <circle class="gitgraph__commit" cx="182" cy="90" r="18" />
+                            <text class="gitgraph__name" x="182" y="90">E</text>
+                            <text class="gitgraph__ref" x="178" y="22">main</text>
+                            <text class="gitgraph__ref" x="210" y="90">branch_1</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="We merge ↓"
+                        data-ar="هنعمل merge ↓">We merge ↓</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="294" height="112" viewBox="0 0 294 112" role="img"
+                            aria-label="Commit graph. main at M, branch_1 at E. B points to A, C points to B, M points to C, D points to B, E points to D, M points to E.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M212 22L181 22M171 22L181 17L181 27Z" />
+                            <path class="gitgraph__edge" d="M110.3 73.7L99.2 50M94.9 41L103.7 47.9L94.7 52.2Z" />
+                            <path class="gitgraph__edge" d="M164 90L149 90M139 90L149 85L149 95Z" />
+                            <path class="gitgraph__edge" d="M219.6 36.7L199.9 64.7M194.1 72.8L195.8 61.8L204 67.6Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit gitgraph__commit--new" cx="230" cy="22" r="18" />
+                            <text class="gitgraph__name" x="230" y="22">M</text>
+                            <circle class="gitgraph__commit" cx="118" cy="90" r="18" />
+                            <text class="gitgraph__name" x="118" y="90">D</text>
+                            <circle class="gitgraph__commit" cx="182" cy="90" r="18" />
+                            <text class="gitgraph__name" x="182" y="90">E</text>
+                            <text class="gitgraph__ref" x="258" y="22">main</text>
+                            <text class="gitgraph__ref" x="210" y="90">branch_1</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="A new Commit called M was made, because main changed after I made branch_1."
+                        data-ar="حصل Commit جديد اسمه M، لأن الـ main اتغير بعد ما عملت branch_1.">A new Commit called M was made, because main changed after I made branch_1.</p>
+
+                    <h4 class="sub-title" data-en="Case 2: main did not move"
+                        data-ar="الحالة الثانية: الـ main لسه واقف مكانه">Case 2: main did not move</h4>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="278" height="112" viewBox="0 0 278 112" role="img"
+                            aria-label="Commit graph. main at B, branch_1 at E. B points to A, D points to B, E points to D.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M110.3 73.7L99.2 50M94.9 41L103.7 47.9L94.7 52.2Z" />
+                            <path class="gitgraph__edge" d="M164 90L149 90M139 90L149 85L149 95Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="118" cy="90" r="18" />
+                            <text class="gitgraph__name" x="118" y="90">D</text>
+                            <circle class="gitgraph__commit" cx="182" cy="90" r="18" />
+                            <text class="gitgraph__name" x="182" y="90">E</text>
+                            <text class="gitgraph__ref" x="114" y="22">main</text>
+                            <text class="gitgraph__ref" x="210" y="90">branch_1</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="We merge ↓"
+                        data-ar="هنعمل merge ↓">We merge ↓</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="358" height="44" viewBox="0 0 358 44" role="img"
+                            aria-label="Commit graph. main, branch_1 at E. B points to A, D points to B, E points to D.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M196 22L181 22M171 22L181 17L181 27Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">D</text>
+                            <circle class="gitgraph__commit" cx="214" cy="22" r="18" />
+                            <text class="gitgraph__name" x="214" y="22">E</text>
+                            <text class="gitgraph__ref" x="242" y="22">main, branch_1</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="No new Commit M. Only the name main moved from B to E, and this is the Fast-forward."
+                        data-ar="بدون Commit جديد M. اسم الـ main بس هو اللي اتنقل من B لـ E، وده الـ Fast-forward.">No new Commit M. Only the name main moved from B to E, and this is the Fast-forward.</p>
+
+                    <p data-en="The commands are the same in both cases, and Git decides:"
+                        data-ar="الأوامر واحدة في الحالتين، والـ Git هو اللي بيقرر:">The commands are the same in both cases, and Git decides:</p>
+
+                    <pre class="code" dir="ltr"><code>git switch main
+git merge branch_1</code></pre>
+
+                    <h3 class="block-title" data-en="2. Rebase"
+                        data-ar="2. الـ Rebase">2. Rebase</h3>
+
+                    <p data-en="A way to move the work in my Branch on top of the latest work in main. I take all the Commits in my path and put them on the last Commit in the original path, without a new merge Commit."
+                        data-ar="طريقة لنقل الشغل اللي في الـ Branch بتاعي فوق آخر شغل موجود في الـ main. باخد كل الـ Commits اللي في المسار بتاعي وأركبها على آخر Commit في المسار الأصلي، بدون ما أعمل merge Commit جديد.">A way to move the work in my Branch on top of the latest work in main. I take all the Commits in my path and put them on the last Commit in the original path, without a new merge Commit.</p>
+
+                    <p data-en="My Commits are made again: the same changes, but with a new hash and a new parent. That is why they have a small mark in the drawing."
+                        data-ar="الـ Commits بتاعتي بتتعمل من جديد: نفس التعديلات بس بـ hash جديد و parent جديد. علشان كدا مكتوب عليها علامة صغيرة في الرسمة.">My Commits are made again: the same changes, but with a new hash and a new parent. That is why they have a small mark in the drawing.</p>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="Be careful"
+                        data-ar="خد بالك">Be careful</span></p>
+                        <ul>
+                            <li data-en="You rebase while you are on your Branch, not on the original one."
+                        data-ar="الـ rebase بيحصل وأنت واقف على الـ Branch الفرعي مش الأصلي.">You rebase while you are on your Branch, not on the original one.</li>
+                            <li data-en="Do not rebase if more than one person works on the same Branch."
+                        data-ar="متعملش rebase لو نفس الـ Branch شغال عليه أكتر من شخص.">Do not rebase if more than one person works on the same Branch.</li>
+                            <li data-en="A rebase alone does not put the work on main. After it I need a Fast-forward merge."
+                        data-ar="مجرد عمل rebase لا يكفي لإدخال الشغل على الـ main، لازم أعمل بعدها Fast-forward merge.">A rebase alone does not put the work on main. After it I need a Fast-forward merge.</li>
+                        </ul>
+                    </aside>
+
+                    <p data-en="Let's apply rebase to the same example:"
+                        data-ar="تعالى نطبق الـ rebase على نفس المثال السابق:">Let's apply rebase to the same example:</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="278" height="112" viewBox="0 0 278 112" role="img"
+                            aria-label="Commit graph. main at C, branch_1 at E. B points to A, C points to B, D points to B, E points to D.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge gitgraph__edge--base" d="M110.3 73.7L99.2 50M94.9 41L103.7 47.9L94.7 52.2Z" />
+                            <path class="gitgraph__edge" d="M164 90L149 90M139 90L149 85L149 95Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit" cx="118" cy="90" r="18" />
+                            <text class="gitgraph__name" x="118" y="90">D</text>
+                            <circle class="gitgraph__commit" cx="182" cy="90" r="18" />
+                            <text class="gitgraph__name" x="182" y="90">E</text>
+                            <text class="gitgraph__ref" x="178" y="22">main</text>
+                            <text class="gitgraph__ref" x="210" y="90">branch_1</text>
+                            <text class="gitgraph__base" x="63.6" y="64.2">base = B</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="We rebase ↓"
+                        data-ar="هنعمل rebase ↓">We rebase ↓</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="342" height="112" viewBox="0 0 342 112" role="img"
+                            aria-label="Commit graph. main at C, branch_1 at E'. B points to A, C points to B, D' points to C, E' points to D'.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge gitgraph__edge--base" d="M174.3 73.7L163.2 50M158.9 41L167.7 47.9L158.7 52.2Z" />
+                            <path class="gitgraph__edge" d="M228 90L213 90M203 90L213 85L213 95Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit" cx="182" cy="90" r="18" />
+                            <text class="gitgraph__name" x="182" y="90">D'</text>
+                            <circle class="gitgraph__commit" cx="246" cy="90" r="18" />
+                            <text class="gitgraph__name" x="246" y="90">E'</text>
+                            <text class="gitgraph__ref" x="178" y="22">main</text>
+                            <text class="gitgraph__ref" x="274" y="90">branch_1</text>
+                            <text class="gitgraph__base" x="111.6" y="66.9">new base = C</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="The starting point of my Branch changed after the rebase from B to C, and this is the new base."
+                        data-ar="نقطة بداية الـ Branch بتاعي اتغيرت بعد الـ rebase من B لـ C، وده الـ base الجديد.">The starting point of my Branch changed after the rebase from B to C, and this is the new base.</p>
+
+                    <p data-en="Then a Fast-forward merge ↓"
+                        data-ar="بعدها Fast-forward merge ↓">Then a Fast-forward merge ↓</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="422" height="44" viewBox="0 0 422 44" role="img"
+                            aria-label="Commit graph. main, branch_1 at E'. B points to A, C points to B, D' points to C, E' points to D'.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M196 22L181 22M171 22L181 17L181 27Z" />
+                            <path class="gitgraph__edge" d="M260 22L245 22M235 22L245 17L245 27Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit" cx="214" cy="22" r="18" />
+                            <text class="gitgraph__name" x="214" y="22">D'</text>
+                            <circle class="gitgraph__commit" cx="278" cy="22" r="18" />
+                            <text class="gitgraph__name" x="278" y="22">E'</text>
+                            <text class="gitgraph__ref" x="306" y="22">main, branch_1</text>
+                        </svg>
+                    </div>
+
+                    <pre class="code" dir="ltr"><code>git switch branch_1
+git rebase main
+git switch main
+git merge branch_1</code></pre>
+
+                    <h3 class="block-title" data-en="Example: two people work on the project"
+                        data-ar="مثال: شخصين شغالين على المشروع">Example: two people work on the project</h3>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="502" height="180" viewBox="0 0 502 180" role="img"
+                            aria-label="Commit graph. main at C, branch_1 (Ahmed) at Z, branch_2 (Mohamed) at Q. B points to A, C points to B, X points to C, Y points to X, Z points to Y, W points to C, L points to W, Q points to L.">
+                            <path class="gitgraph__edge" d="M68 90L53 90M43 90L53 85L53 95Z" />
+                            <path class="gitgraph__edge" d="M132 90L117 90M107 90L117 85L117 95Z" />
+                            <path class="gitgraph__edge" d="M187.6 36.7L167.9 64.7M162.1 72.8L163.8 61.8L172 67.6Z" />
+                            <path class="gitgraph__edge" d="M244 22L229 22M219 22L229 17L229 27Z" />
+                            <path class="gitgraph__edge" d="M308 22L293 22M283 22L293 17L293 27Z" />
+                            <path class="gitgraph__edge" d="M187.6 143.3L167.9 115.3M162.1 107.2L172 112.4L163.8 118.2Z" />
+                            <path class="gitgraph__edge" d="M244 158L229 158M219 158L229 153L229 163Z" />
+                            <path class="gitgraph__edge" d="M308 158L293 158M283 158L293 153L293 163Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="90" r="18" />
+                            <text class="gitgraph__name" x="22" y="90">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="90" r="18" />
+                            <text class="gitgraph__name" x="86" y="90">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="90" r="18" />
+                            <text class="gitgraph__name" x="150" y="90">C</text>
+                            <circle class="gitgraph__commit" cx="198" cy="22" r="18" />
+                            <text class="gitgraph__name" x="198" y="22">X</text>
+                            <circle class="gitgraph__commit" cx="262" cy="22" r="18" />
+                            <text class="gitgraph__name" x="262" y="22">Y</text>
+                            <circle class="gitgraph__commit" cx="326" cy="22" r="18" />
+                            <text class="gitgraph__name" x="326" y="22">Z</text>
+                            <circle class="gitgraph__commit" cx="198" cy="158" r="18" />
+                            <text class="gitgraph__name" x="198" y="158">W</text>
+                            <circle class="gitgraph__commit" cx="262" cy="158" r="18" />
+                            <text class="gitgraph__name" x="262" y="158">L</text>
+                            <circle class="gitgraph__commit" cx="326" cy="158" r="18" />
+                            <text class="gitgraph__name" x="326" y="158">Q</text>
+                            <text class="gitgraph__ref" x="178" y="90">main</text>
+                            <text class="gitgraph__ref" x="354" y="22">branch_1 (Ahmed)</text>
+                            <text class="gitgraph__ref" x="354" y="158">branch_2 (Mohamed)</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="We want to put the work of Ahmed and Mohamed in the original path."
+                        data-ar="عاوزين ندخل الشغل بتاع أحمد ومحمد للمسار الأصلي.">We want to put the work of Ahmed and Mohamed in the original path.</p>
+
+                    <h4 class="sub-title" data-en="Solution 1: rebase"
+                        data-ar="حل 1: rebase">Solution 1: rebase</h4>
+
+                    <p data-en="I put Ahmed's work on main, then I rebase Mohamed's work on main, then I do a Fast-forward merge for Mohamed on main."
+                        data-ar="هدخل شغل أحمد على الـ main، وبعد كدا أعمل rebase لشغل محمد على الـ main، وبعد كدا أعمل Fast-forward merge لمحمد على الـ main.">I put Ahmed's work on main, then I rebase Mohamed's work on main, then I do a Fast-forward merge for Mohamed on main.</p>
+
+                    <p data-en="1. Ahmed's work is in (Fast-forward):"
+                        data-ar="1. شغل أحمد دخل (Fast-forward):">1. Ahmed's work is in (Fast-forward):</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="406" height="44" viewBox="0 0 406 44" role="img"
+                            aria-label="Commit graph. main at Z. B points to A, C points to B, X points to C, Y points to X, Z points to Y.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M196 22L181 22M171 22L181 17L181 27Z" />
+                            <path class="gitgraph__edge" d="M260 22L245 22M235 22L245 17L245 27Z" />
+                            <path class="gitgraph__edge" d="M324 22L309 22M299 22L309 17L309 27Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit" cx="214" cy="22" r="18" />
+                            <text class="gitgraph__name" x="214" y="22">X</text>
+                            <circle class="gitgraph__commit" cx="278" cy="22" r="18" />
+                            <text class="gitgraph__name" x="278" y="22">Y</text>
+                            <circle class="gitgraph__commit" cx="342" cy="22" r="18" />
+                            <text class="gitgraph__name" x="342" y="22">Z</text>
+                            <text class="gitgraph__ref" x="370" y="22">main</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="2. Mohamed did a rebase:"
+                        data-ar="2. محمد عمل rebase:">2. Mohamed did a rebase:</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="605" height="112" viewBox="0 0 605 112" role="img"
+                            aria-label="Commit graph. main at Z, branch_2 at Q'. B points to A, C points to B, X points to C, Y points to X, Z points to Y, W' points to Z, L' points to W', Q' points to L'.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M196 22L181 22M171 22L181 17L181 27Z" />
+                            <path class="gitgraph__edge" d="M260 22L245 22M235 22L245 17L245 27Z" />
+                            <path class="gitgraph__edge" d="M324 22L309 22M299 22L309 17L309 27Z" />
+                            <path class="gitgraph__edge gitgraph__edge--base" d="M371.5 74.3L357.2 49M352.3 40.3L361.6 46.5L352.9 51.5Z" />
+                            <path class="gitgraph__edge" d="M426.4 90L411.4 90M401.4 90L411.4 85L411.4 95Z" />
+                            <path class="gitgraph__edge" d="M490.4 90L475.4 90M465.4 90L475.4 85L475.4 95Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit" cx="214" cy="22" r="18" />
+                            <text class="gitgraph__name" x="214" y="22">X</text>
+                            <circle class="gitgraph__commit" cx="278" cy="22" r="18" />
+                            <text class="gitgraph__name" x="278" y="22">Y</text>
+                            <circle class="gitgraph__commit" cx="342" cy="22" r="18" />
+                            <text class="gitgraph__name" x="342" y="22">Z</text>
+                            <circle class="gitgraph__commit" cx="380.4" cy="90" r="18" />
+                            <text class="gitgraph__name" x="380.4" y="90">W'</text>
+                            <circle class="gitgraph__commit" cx="444.4" cy="90" r="18" />
+                            <text class="gitgraph__name" x="444.4" y="90">L'</text>
+                            <circle class="gitgraph__commit" cx="508.4" cy="90" r="18" />
+                            <text class="gitgraph__name" x="508.4" y="90">Q'</text>
+                            <text class="gitgraph__ref" x="370" y="22">main</text>
+                            <text class="gitgraph__ref" x="536.4" y="90">branch_2</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="3. Mohamed's work is in (Fast-forward):"
+                        data-ar="3. شغل محمد دخل (Fast-forward):">3. Mohamed's work is in (Fast-forward):</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="678" height="44" viewBox="0 0 678 44" role="img"
+                            aria-label="Commit graph. main, branch_2 at Q'. B points to A, C points to B, X points to C, Y points to X, Z points to Y, W' points to Z, L' points to W', Q' points to L'.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M196 22L181 22M171 22L181 17L181 27Z" />
+                            <path class="gitgraph__edge" d="M260 22L245 22M235 22L245 17L245 27Z" />
+                            <path class="gitgraph__edge" d="M324 22L309 22M299 22L309 17L309 27Z" />
+                            <path class="gitgraph__edge" d="M388 22L373 22M363 22L373 17L373 27Z" />
+                            <path class="gitgraph__edge" d="M452 22L437 22M427 22L437 17L437 27Z" />
+                            <path class="gitgraph__edge" d="M516 22L501 22M491 22L501 17L501 27Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit" cx="214" cy="22" r="18" />
+                            <text class="gitgraph__name" x="214" y="22">X</text>
+                            <circle class="gitgraph__commit" cx="278" cy="22" r="18" />
+                            <text class="gitgraph__name" x="278" y="22">Y</text>
+                            <circle class="gitgraph__commit" cx="342" cy="22" r="18" />
+                            <text class="gitgraph__name" x="342" y="22">Z</text>
+                            <circle class="gitgraph__commit" cx="406" cy="22" r="18" />
+                            <text class="gitgraph__name" x="406" y="22">W'</text>
+                            <circle class="gitgraph__commit" cx="470" cy="22" r="18" />
+                            <text class="gitgraph__name" x="470" y="22">L'</text>
+                            <circle class="gitgraph__commit" cx="534" cy="22" r="18" />
+                            <text class="gitgraph__name" x="534" y="22">Q'</text>
+                            <text class="gitgraph__ref" x="562" y="22">main, branch_2</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="A very good solution, and it makes no new branches in the history."
+                        data-ar="حل كويس جداً ومش بيعمل تفريعات جديدة في الـ history.">A very good solution, and it makes no new branches in the history.</p>
+
+                    <pre class="code" dir="ltr"><code>git switch main
+git merge branch_1
+git switch branch_2
+git rebase main
+git switch main
+git merge branch_2</code></pre>
+
+                    <h4 class="sub-title" data-en="Solution 2: merge"
+                        data-ar="حل 2: merge">Solution 2: merge</h4>
+
+                    <p data-en="Put Ahmed's work on main with a Fast-forward, then merge Mohamed's work on main."
+                        data-ar="ندخل شغل أحمد للـ main بـ Fast-forward، وبعد كدا نعمل merge لشغل محمد على الـ main.">Put Ahmed's work on main with a Fast-forward, then merge Mohamed's work on main.</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="470" height="112" viewBox="0 0 470 112" role="img"
+                            aria-label="Commit graph. main at M, branch_2 at Q. B points to A, C points to B, X points to C, Y points to X, Z points to Y, M points to Z, W points to C, L points to W, Q points to L, M points to Q.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M196 22L181 22M171 22L181 17L181 27Z" />
+                            <path class="gitgraph__edge" d="M260 22L245 22M235 22L245 17L245 27Z" />
+                            <path class="gitgraph__edge" d="M324 22L309 22M299 22L309 17L309 27Z" />
+                            <path class="gitgraph__edge" d="M388 22L373 22M363 22L373 17L373 27Z" />
+                            <path class="gitgraph__edge" d="M196 76.3L170 45.7M163.6 38L173.9 42.4L166.2 48.9Z" />
+                            <path class="gitgraph__edge" d="M253.6 90L238.6 90M228.6 90L238.6 85L238.6 95Z" />
+                            <path class="gitgraph__edge" d="M317.6 90L302.6 90M292.6 90L302.6 85L302.6 95Z" />
+                            <path class="gitgraph__edge" d="M393.1 34.5L357.9 68.5M350.7 75.4L354.4 64.9L361.4 72.1Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit" cx="214" cy="22" r="18" />
+                            <text class="gitgraph__name" x="214" y="22">X</text>
+                            <circle class="gitgraph__commit" cx="278" cy="22" r="18" />
+                            <text class="gitgraph__name" x="278" y="22">Y</text>
+                            <circle class="gitgraph__commit" cx="342" cy="22" r="18" />
+                            <text class="gitgraph__name" x="342" y="22">Z</text>
+                            <circle class="gitgraph__commit gitgraph__commit--new" cx="406" cy="22" r="18" />
+                            <text class="gitgraph__name" x="406" y="22">M</text>
+                            <circle class="gitgraph__commit" cx="207.6" cy="90" r="18" />
+                            <text class="gitgraph__name" x="207.6" y="90">W</text>
+                            <circle class="gitgraph__commit" cx="271.6" cy="90" r="18" />
+                            <text class="gitgraph__name" x="271.6" y="90">L</text>
+                            <circle class="gitgraph__commit" cx="335.6" cy="90" r="18" />
+                            <text class="gitgraph__name" x="335.6" y="90">Q</text>
+                            <text class="gitgraph__ref" x="434" y="22">main</text>
+                            <text class="gitgraph__ref" x="363.6" y="90">branch_2</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="A correct solution, but when the project and the team grow, there are many confusing branches."
+                        data-ar="حل سليم، بس مع كبر المشروع وزيادة الأشخاص بيحصل تفريعات كتيرة تلخبط.">A correct solution, but when the project and the team grow, there are many confusing branches.</p>
+
+                    <pre class="code" dir="ltr"><code>git switch main
+git merge branch_1
+git merge branch_2</code></pre>
+
+                    <h3 class="block-title" data-en="Another example: main moved to X before we put any work in"
+                        data-ar="مثال كمان: الـ main اتحرك لـ X قبل ما ندخل شغل حد">Another example: main moved to X before we put any work in</h3>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="368" height="180" viewBox="0 0 368 180" role="img"
+                            aria-label="Commit graph. main at X, branch_1 at Y, branch_2 at Q. B points to A, C points to B, X points to C, Z points to C, Y points to Z, S points to C, Q points to S.">
+                            <path class="gitgraph__edge" d="M68 90L53 90M43 90L53 85L53 95Z" />
+                            <path class="gitgraph__edge" d="M132 90L117 90M107 90L117 85L117 95Z" />
+                            <path class="gitgraph__edge" d="M196 90L181 90M171 90L181 85L181 95Z" />
+                            <path class="gitgraph__edge" d="M196 35.7L170 66.3M163.6 74L166.2 63.1L173.9 69.6Z" />
+                            <path class="gitgraph__edge" d="M253.6 22L238.6 22M228.6 22L238.6 17L238.6 27Z" />
+                            <path class="gitgraph__edge" d="M196 144.3L170 113.7M163.6 106L173.9 110.4L166.2 116.9Z" />
+                            <path class="gitgraph__edge" d="M253.6 158L238.6 158M228.6 158L238.6 153L238.6 163Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="90" r="18" />
+                            <text class="gitgraph__name" x="22" y="90">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="90" r="18" />
+                            <text class="gitgraph__name" x="86" y="90">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="90" r="18" />
+                            <text class="gitgraph__name" x="150" y="90">C</text>
+                            <circle class="gitgraph__commit" cx="214" cy="90" r="18" />
+                            <text class="gitgraph__name" x="214" y="90">X</text>
+                            <circle class="gitgraph__commit" cx="207.6" cy="22" r="18" />
+                            <text class="gitgraph__name" x="207.6" y="22">Z</text>
+                            <circle class="gitgraph__commit" cx="271.6" cy="22" r="18" />
+                            <text class="gitgraph__name" x="271.6" y="22">Y</text>
+                            <circle class="gitgraph__commit" cx="207.6" cy="158" r="18" />
+                            <text class="gitgraph__name" x="207.6" y="158">S</text>
+                            <circle class="gitgraph__commit" cx="271.6" cy="158" r="18" />
+                            <text class="gitgraph__name" x="271.6" y="158">Q</text>
+                            <text class="gitgraph__ref" x="242" y="90">main</text>
+                            <text class="gitgraph__ref" x="299.6" y="22">branch_1</text>
+                            <text class="gitgraph__ref" x="299.6" y="158">branch_2</text>
+                        </svg>
+                    </div>
+
+                    <h4 class="sub-title" data-en="Solution 1: rebase"
+                        data-ar="حل 1: rebase">Solution 1: rebase</h4>
+
+                    <p data-en="1. branch_1: rebase, then Fast-forward merge:"
+                        data-ar="1. شغل branch_1: الـ rebase وبعده Fast-forward merge:">1. branch_1: rebase, then Fast-forward merge:</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="486" height="112" viewBox="0 0 486 112" role="img"
+                            aria-label="Commit graph. main, branch_1 at Y', branch_2 at Q. B points to A, C points to B, X points to C, Z' points to X, Y' points to Z', S points to C, Q points to S.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M196 22L181 22M171 22L181 17L181 27Z" />
+                            <path class="gitgraph__edge gitgraph__edge--base" d="M260 22L245 22M235 22L245 17L245 27Z" />
+                            <path class="gitgraph__edge" d="M324 22L309 22M299 22L309 17L309 27Z" />
+                            <path class="gitgraph__edge" d="M196 76.3L170 45.7M163.6 38L173.9 42.4L166.2 48.9Z" />
+                            <path class="gitgraph__edge" d="M253.6 90L238.6 90M228.6 90L238.6 85L238.6 95Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit" cx="214" cy="22" r="18" />
+                            <text class="gitgraph__name" x="214" y="22">X</text>
+                            <circle class="gitgraph__commit" cx="278" cy="22" r="18" />
+                            <text class="gitgraph__name" x="278" y="22">Z'</text>
+                            <circle class="gitgraph__commit" cx="342" cy="22" r="18" />
+                            <text class="gitgraph__name" x="342" y="22">Y'</text>
+                            <circle class="gitgraph__commit" cx="207.6" cy="90" r="18" />
+                            <text class="gitgraph__name" x="207.6" y="90">S</text>
+                            <circle class="gitgraph__commit" cx="271.6" cy="90" r="18" />
+                            <text class="gitgraph__name" x="271.6" y="90">Q</text>
+                            <text class="gitgraph__ref" x="370" y="22">main, branch_1</text>
+                            <text class="gitgraph__ref" x="299.6" y="90">branch_2</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="2. branch_2: rebase, then Fast-forward merge:"
+                        data-ar="2. شغل branch_2: الـ rebase وبعده Fast-forward merge:">2. branch_2: rebase, then Fast-forward merge:</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="614" height="44" viewBox="0 0 614 44" role="img"
+                            aria-label="Commit graph. main, branch_2 at Q'. B points to A, C points to B, X points to C, Z' points to X, Y' points to Z', S' points to Y', Q' points to S'.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M196 22L181 22M171 22L181 17L181 27Z" />
+                            <path class="gitgraph__edge" d="M260 22L245 22M235 22L245 17L245 27Z" />
+                            <path class="gitgraph__edge" d="M324 22L309 22M299 22L309 17L309 27Z" />
+                            <path class="gitgraph__edge" d="M388 22L373 22M363 22L373 17L373 27Z" />
+                            <path class="gitgraph__edge" d="M452 22L437 22M427 22L437 17L437 27Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit" cx="214" cy="22" r="18" />
+                            <text class="gitgraph__name" x="214" y="22">X</text>
+                            <circle class="gitgraph__commit" cx="278" cy="22" r="18" />
+                            <text class="gitgraph__name" x="278" y="22">Z'</text>
+                            <circle class="gitgraph__commit" cx="342" cy="22" r="18" />
+                            <text class="gitgraph__name" x="342" y="22">Y'</text>
+                            <circle class="gitgraph__commit" cx="406" cy="22" r="18" />
+                            <text class="gitgraph__name" x="406" y="22">S'</text>
+                            <circle class="gitgraph__commit" cx="470" cy="22" r="18" />
+                            <text class="gitgraph__name" x="470" y="22">Q'</text>
+                            <text class="gitgraph__ref" x="498" y="22">main, branch_2</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="X has no mark, because the main Commits do not change. branch_2 goes after the branch_1 work, because main was already there."
+                        data-ar="الـ X من غير علامة لأن الـ Commits بتاعة الـ main مابتتغيرش. والـ branch_2 اتركب بعد شغل branch_1 لأن الـ main كان وصل هناك.">X has no mark, because the main Commits do not change. branch_2 goes after the branch_1 work, because main was already there.</p>
+
+                    <pre class="code" dir="ltr"><code>git switch branch_1
+git rebase main
+git switch main
+git merge branch_1
+git switch branch_2
+git rebase main
+git switch main
+git merge branch_2</code></pre>
+
+                    <h4 class="sub-title" data-en="Solution 2: merge"
+                        data-ar="حل 2: merge">Solution 2: merge</h4>
+
+                    <p data-en="1. Merge branch_1:"
+                        data-ar="1. دخل شغل branch_1:">1. Merge branch_1:</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="406" height="180" viewBox="0 0 406 180" role="img"
+                            aria-label="Commit graph. main at M1, branch_1 at Y, branch_2 at Q. B points to A, C points to B, X points to C, Z points to C, Y points to Z, S points to C, Q points to S, M1 points to X, M1 points to Y.">
+                            <path class="gitgraph__edge" d="M68 90L53 90M43 90L53 85L53 95Z" />
+                            <path class="gitgraph__edge" d="M132 90L117 90M107 90L117 85L117 95Z" />
+                            <path class="gitgraph__edge" d="M196 90L181 90M171 90L181 85L181 95Z" />
+                            <path class="gitgraph__edge" d="M196 35.7L170 66.3M163.6 74L166.2 63.1L173.9 69.6Z" />
+                            <path class="gitgraph__edge" d="M253.6 22L238.6 22M228.6 22L238.6 17L238.6 27Z" />
+                            <path class="gitgraph__edge" d="M196 144.3L170 113.7M163.6 106L173.9 110.4L166.2 116.9Z" />
+                            <path class="gitgraph__edge" d="M253.6 158L238.6 158M228.6 158L238.6 153L238.6 163Z" />
+                            <path class="gitgraph__edge" d="M324 90L245 90M235 90L245 85L245 95Z" />
+                            <path class="gitgraph__edge" d="M329.1 77.5L293.9 43.5M286.7 36.6L297.4 39.9L290.4 47.1Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="90" r="18" />
+                            <text class="gitgraph__name" x="22" y="90">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="90" r="18" />
+                            <text class="gitgraph__name" x="86" y="90">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="90" r="18" />
+                            <text class="gitgraph__name" x="150" y="90">C</text>
+                            <circle class="gitgraph__commit" cx="214" cy="90" r="18" />
+                            <text class="gitgraph__name" x="214" y="90">X</text>
+                            <circle class="gitgraph__commit" cx="207.6" cy="22" r="18" />
+                            <text class="gitgraph__name" x="207.6" y="22">Z</text>
+                            <circle class="gitgraph__commit" cx="271.6" cy="22" r="18" />
+                            <text class="gitgraph__name" x="271.6" y="22">Y</text>
+                            <circle class="gitgraph__commit" cx="207.6" cy="158" r="18" />
+                            <text class="gitgraph__name" x="207.6" y="158">S</text>
+                            <circle class="gitgraph__commit" cx="271.6" cy="158" r="18" />
+                            <text class="gitgraph__name" x="271.6" y="158">Q</text>
+                            <circle class="gitgraph__commit gitgraph__commit--new" cx="342" cy="90" r="18" />
+                            <text class="gitgraph__name" x="342" y="90">M1</text>
+                            <text class="gitgraph__ref" x="370" y="90">main</text>
+                            <text class="gitgraph__ref" x="299.6" y="22">branch_1</text>
+                            <text class="gitgraph__ref" x="299.6" y="158">branch_2</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="2. Merge branch_2:"
+                        data-ar="2. دخل شغل branch_2:">2. Merge branch_2:</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="477" height="180" viewBox="0 0 477 180" role="img"
+                            aria-label="Commit graph. main at M2, branch_1 at Y, branch_2 at Q. B points to A, C points to B, X points to C, Z points to C, Y points to Z, S points to C, Q points to S, M1 points to X, M1 points to Y, M2 points to M1, M2 points to Q.">
+                            <path class="gitgraph__edge" d="M68 90L53 90M43 90L53 85L53 95Z" />
+                            <path class="gitgraph__edge" d="M132 90L117 90M107 90L117 85L117 95Z" />
+                            <path class="gitgraph__edge" d="M196 90L181 90M171 90L181 85L181 95Z" />
+                            <path class="gitgraph__edge" d="M196 35.7L170 66.3M163.6 74L166.2 63.1L173.9 69.6Z" />
+                            <path class="gitgraph__edge" d="M253.6 22L238.6 22M228.6 22L238.6 17L238.6 27Z" />
+                            <path class="gitgraph__edge" d="M196 144.3L170 113.7M163.6 106L173.9 110.4L166.2 116.9Z" />
+                            <path class="gitgraph__edge" d="M253.6 158L238.6 158M228.6 158L238.6 153L238.6 163Z" />
+                            <path class="gitgraph__edge" d="M324 90L245 90M235 90L245 85L245 95Z" />
+                            <path class="gitgraph__edge" d="M329.1 77.5L293.9 43.5M286.7 36.6L297.4 39.9L290.4 47.1Z" />
+                            <path class="gitgraph__edge" d="M394.4 90L373 90M363 90L373 85L373 95Z" />
+                            <path class="gitgraph__edge" d="M396.2 97.8L299.5 144.5M290.5 148.9L297.3 140L301.7 149Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="90" r="18" />
+                            <text class="gitgraph__name" x="22" y="90">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="90" r="18" />
+                            <text class="gitgraph__name" x="86" y="90">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="90" r="18" />
+                            <text class="gitgraph__name" x="150" y="90">C</text>
+                            <circle class="gitgraph__commit" cx="214" cy="90" r="18" />
+                            <text class="gitgraph__name" x="214" y="90">X</text>
+                            <circle class="gitgraph__commit" cx="207.6" cy="22" r="18" />
+                            <text class="gitgraph__name" x="207.6" y="22">Z</text>
+                            <circle class="gitgraph__commit" cx="271.6" cy="22" r="18" />
+                            <text class="gitgraph__name" x="271.6" y="22">Y</text>
+                            <circle class="gitgraph__commit" cx="207.6" cy="158" r="18" />
+                            <text class="gitgraph__name" x="207.6" y="158">S</text>
+                            <circle class="gitgraph__commit" cx="271.6" cy="158" r="18" />
+                            <text class="gitgraph__name" x="271.6" y="158">Q</text>
+                            <circle class="gitgraph__commit gitgraph__commit--new" cx="342" cy="90" r="18" />
+                            <text class="gitgraph__name" x="342" y="90">M1</text>
+                            <circle class="gitgraph__commit gitgraph__commit--new" cx="412.4" cy="90" r="18" />
+                            <text class="gitgraph__name" x="412.4" y="90">M2</text>
+                            <text class="gitgraph__ref" x="440.4" y="90">main</text>
+                            <text class="gitgraph__ref" x="299.6" y="22">branch_1</text>
+                            <text class="gitgraph__ref" x="299.6" y="158">branch_2</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="There are two merge Commits. The parents of M1 are X and Y, and the parents of M2 are M1 and Q."
+                        data-ar="حصل اتنين merge Commits. الـ parents بتوع M1 هما X و Y، والـ parents بتوع M2 هما M1 و Q.">There are two merge Commits. The parents of M1 are X and Y, and the parents of M2 are M1 and Q.</p>
+
+                    <p data-en="There is no Fast-forward here, because main moved to X before we started."
+                        data-ar="مفيش Fast-forward هنا، لأن الـ main كان اتحرك لـ X قبل ما نبدأ.">There is no Fast-forward here, because main moved to X before we started.</p>
+
+                    <pre class="code" dir="ltr"><code>git switch main
+git merge branch_1
+git merge branch_2</code></pre>
+
+                    <h3 class="block-title" data-en="3. Squash merge"
+                        data-ar="3. الـ Squash merge">3. Squash merge</h3>
+
+                    <p data-en="It takes all the changes in my Branch and puts them on main in one new Commit."
+                        data-ar="بياخد كل التعديلات اللي في الـ Branch بتاعي ويدخلها على الـ main في Commit واحد جديد.">It takes all the changes in my Branch and puts them on main in one new Commit.</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="278" height="112" viewBox="0 0 278 112" role="img"
+                            aria-label="Commit graph. main at C, branch_1 at E. B points to A, C points to B, D points to B, E points to D.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M110.3 73.7L99.2 50M94.9 41L103.7 47.9L94.7 52.2Z" />
+                            <path class="gitgraph__edge" d="M164 90L149 90M139 90L149 85L149 95Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit" cx="118" cy="90" r="18" />
+                            <text class="gitgraph__name" x="118" y="90">D</text>
+                            <circle class="gitgraph__commit" cx="182" cy="90" r="18" />
+                            <text class="gitgraph__name" x="182" y="90">E</text>
+                            <text class="gitgraph__ref" x="178" y="22">main</text>
+                            <text class="gitgraph__ref" x="210" y="90">branch_1</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="We squash merge ↓"
+                        data-ar="هنعمل squash merge ↓">We squash merge ↓</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="294" height="112" viewBox="0 0 294 112" role="img"
+                            aria-label="Commit graph. main at SQ, branch_1 at E. B points to A, C points to B, SQ points to C, D points to B, E points to D.">
+                            <path class="gitgraph__edge" d="M68 22L53 22M43 22L53 17L53 27Z" />
+                            <path class="gitgraph__edge" d="M132 22L117 22M107 22L117 17L117 27Z" />
+                            <path class="gitgraph__edge" d="M212 22L181 22M171 22L181 17L181 27Z" />
+                            <path class="gitgraph__edge" d="M110.3 73.7L99.2 50M94.9 41L103.7 47.9L94.7 52.2Z" />
+                            <path class="gitgraph__edge" d="M164 90L149 90M139 90L149 85L149 95Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="22" r="18" />
+                            <text class="gitgraph__name" x="22" y="22">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="22" r="18" />
+                            <text class="gitgraph__name" x="86" y="22">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="22" r="18" />
+                            <text class="gitgraph__name" x="150" y="22">C</text>
+                            <circle class="gitgraph__commit gitgraph__commit--new" cx="230" cy="22" r="18" />
+                            <text class="gitgraph__name" x="230" y="22">SQ</text>
+                            <circle class="gitgraph__commit" cx="118" cy="90" r="18" />
+                            <text class="gitgraph__name" x="118" y="90">D</text>
+                            <circle class="gitgraph__commit" cx="182" cy="90" r="18" />
+                            <text class="gitgraph__name" x="182" y="90">E</text>
+                            <text class="gitgraph__ref" x="258" y="22">main</text>
+                            <text class="gitgraph__ref" x="210" y="90">branch_1</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="The new Commit SQ has the changes of D and E together, and it has only one parent, C."
+                        data-ar="الـ Commit الجديد SQ فيه تعديلات D و E مع بعض، وله parent واحد بس هو C.">The new Commit SQ has the changes of D and E together, and it has only one parent, C.</p>
+
+                    <pre class="code" dir="ltr"><code>git switch main
+git merge --squash branch_1
+git commit -m &quot;Add login feature&quot;</code></pre>
+
+                    <aside class="callout callout--info">
+                        <p class="callout__title"><span class="emoji">ℹ️</span><span data-en="Notes"
+                        data-ar="ملاحظات">Notes</span></p>
+                        <ul>
+                            <li data-en="The second command only puts the changes in the Staging Area, so I must Commit after it."
+                        data-ar="الأمر التاني بيحط التعديلات في الـ Staging Area بس، علشان كدا لازم أعمل Commit بعده.">The second command only puts the changes in the Staging Area, so I must Commit after it.</li>
+                            <li data-en="I use it when my Commits are small and have no meaning alone."
+                        data-ar="بستخدمه لما الـ Commits بتاعتي صغيرة ومالهاش معنى لوحدها.">I use it when my Commits are small and have no meaning alone.</li>
+                        </ul>
+                    </aside>
+
+                    <p data-en="After that, I delete the Branch and do not continue on it:"
+                        data-ar="بعدها أمسح الـ Branch ومكملش عليه:">After that, I delete the Branch and do not continue on it:</p>
+
+                    <pre class="code" dir="ltr"><code>git branch -D branch_1</code></pre>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="Check before you delete"
+                        data-ar="اتأكد قبل ما تمسح">Check before you delete</span></p>
+                        <p data-en="First I check that all my work is on main, because this command deletes without asking."
+                        data-ar="أتأكد الأول إن شغلي كله وصل للـ main، لأن الأمر ده بيمسح من غير ما يسأل.">First I check that all my work is on main, because this command deletes without asking.</p>
+                    </aside>
+
+                    <h3 class="block-title" data-en="4. Conflict"
+                        data-ar="4. الـ Conflict">4. Conflict</h3>
+
+                    <p data-en="It happens when the same line is changed in two paths in different ways, and Git does not know which one to choose."
+                        data-ar="بيحصل لما نفس السطر يتعدل في المسارين بشكل مختلف، والـ Git مايعرفش يختار أنهي.">It happens when the same line is changed in two paths in different ways, and Git does not know which one to choose.</p>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="278" height="160" viewBox="0 0 278 160" role="img"
+                            aria-label="Commit graph. main at C, branch_1 at E. B points to A, C points to B, D points to B, E points to D.">
+                            <path class="gitgraph__edge" d="M68 48L53 48M43 48L53 43L53 53Z" />
+                            <path class="gitgraph__edge" d="M132 48L117 48M107 48L117 43L117 53Z" />
+                            <path class="gitgraph__edge" d="M110.3 99.7L99.2 76M94.9 67L103.7 73.9L94.7 78.2Z" />
+                            <path class="gitgraph__edge" d="M164 116L149 116M139 116L149 111L149 121Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="48" r="18" />
+                            <text class="gitgraph__name" x="22" y="48">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="48" r="18" />
+                            <text class="gitgraph__name" x="86" y="48">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="48" r="18" />
+                            <text class="gitgraph__name" x="150" y="48">C</text>
+                            <circle class="gitgraph__commit" cx="118" cy="116" r="18" />
+                            <text class="gitgraph__name" x="118" y="116">D</text>
+                            <circle class="gitgraph__commit" cx="182" cy="116" r="18" />
+                            <text class="gitgraph__name" x="182" y="116">E</text>
+                            <text class="gitgraph__ref" x="178" y="48">main</text>
+                            <text class="gitgraph__ref" x="210" y="116">branch_1</text>
+                            <text class="gitgraph__note" x="86" y="16">red</text>
+                            <text class="gitgraph__note" x="150" y="16">green</text>
+                            <text class="gitgraph__note" x="182" y="148">blue</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="When I merge, Git stops and writes both of them inside the file:"
+                        data-ar="لما أعمل merge، الـ Git بيقف ويكتبلي الاتنين جوه الفايل:">When I merge, Git stops and writes both of them inside the file:</p>
+
+                    <pre class="code" dir="ltr"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+color = green
+=======
+color = blue
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; branch_1</code></pre>
+
+                    <p data-en="The top part is from the Branch I am on (main), and the bottom part is coming from branch_1."
+                        data-ar="اللي فوق شغل الـ Branch اللي أنا واقف عليه (main)، واللي تحت الشغل اللي داخل من branch_1.">The top part is from the Branch I am on (main), and the bottom part is coming from branch_1.</p>
+
+                    <h4 class="sub-title" data-en="How do I solve it?"
+                        data-ar="أحله إزاي؟">How do I solve it?</h4>
+
+                    <p data-en="1. I open the file and keep the correct line."
+                        data-ar="1. أفتح الفايل وأسيب السطر الصح.">1. I open the file and keep the correct line.</p>
+
+                    <p data-en="2. I delete the marks that Git wrote."
+                        data-ar="2. أمسح العلامات اللي الـ Git كتبها.">2. I delete the marks that Git wrote.</p>
+
+                    <p data-en="3. I tell Git that I solved it:"
+                        data-ar="3. أقول للـ Git إني حليته:">3. I tell Git that I solved it:</p>
+
+                    <pre class="code" dir="ltr"><code>git add app.txt
+git commit -m &quot;Merge branch_1 into main&quot;</code></pre>
+
+                    <div class="gitgraph">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="294" height="138" viewBox="0 0 294 138" role="img"
+                            aria-label="Commit graph. main at M, branch_1 at E. B points to A, C points to B, M points to C, D points to B, E points to D, M points to E.">
+                            <path class="gitgraph__edge" d="M68 48L53 48M43 48L53 43L53 53Z" />
+                            <path class="gitgraph__edge" d="M132 48L117 48M107 48L117 43L117 53Z" />
+                            <path class="gitgraph__edge" d="M212 48L181 48M171 48L181 43L181 53Z" />
+                            <path class="gitgraph__edge" d="M110.3 99.7L99.2 76M94.9 67L103.7 73.9L94.7 78.2Z" />
+                            <path class="gitgraph__edge" d="M164 116L149 116M139 116L149 111L149 121Z" />
+                            <path class="gitgraph__edge" d="M219.6 62.7L199.9 90.7M194.1 98.8L195.8 87.8L204 93.6Z" />
+                            <circle class="gitgraph__commit" cx="22" cy="48" r="18" />
+                            <text class="gitgraph__name" x="22" y="48">A</text>
+                            <circle class="gitgraph__commit" cx="86" cy="48" r="18" />
+                            <text class="gitgraph__name" x="86" y="48">B</text>
+                            <circle class="gitgraph__commit" cx="150" cy="48" r="18" />
+                            <text class="gitgraph__name" x="150" y="48">C</text>
+                            <circle class="gitgraph__commit gitgraph__commit--new" cx="230" cy="48" r="18" />
+                            <text class="gitgraph__name" x="230" y="48">M</text>
+                            <circle class="gitgraph__commit" cx="118" cy="116" r="18" />
+                            <text class="gitgraph__name" x="118" y="116">D</text>
+                            <circle class="gitgraph__commit" cx="182" cy="116" r="18" />
+                            <text class="gitgraph__name" x="182" y="116">E</text>
+                            <text class="gitgraph__ref" x="258" y="48">main</text>
+                            <text class="gitgraph__ref" x="210" y="116">branch_1</text>
+                            <text class="gitgraph__note" x="230" y="16">your choice</text>
+                        </svg>
+                    </div>
+
+                    <p data-en="If the conflict happens in a rebase, the steps are the same, but the last command is different:"
+                        data-ar="لو الـ conflict حصل في الـ rebase، نفس الخطوات بس آخر أمر بيبقى مختلف:">If the conflict happens in a rebase, the steps are the same, but the last command is different:</p>
+
+                    <pre class="code" dir="ltr"><code>git add app.txt
+git rebase --continue</code></pre>
+
+                    <aside class="callout callout--warn">
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="The two sides swap in a rebase"
+                            data-ar="الجزئين بيتبدلوا في الـ rebase">The two sides swap in a rebase</span></p>
+                        <p data-en="In a rebase conflict, the top part is the work on main, and the bottom part is my own Commit. This is the opposite of merge, so check before you choose the line."
+                            data-ar="في الـ conflict بتاع الـ rebase، اللي فوق بيبقى الشغل اللي على الـ main، واللي تحت الـ Commit بتاعي أنا. يعني عكس الـ merge، فخد بالك قبل ما تختار السطر.">In a rebase conflict, the top part is the work on main, and the bottom part is my own Commit. This is the opposite of merge, so check before you choose the line.</p>
+                    </aside>
+
+                    <p data-en="If I am confused and want to cancel and go back, I use the command that matches what I was doing, merge or rebase:"
+                        data-ar="لو اتلخبطت وعاوز ألغي وأرجع زي الأول، بستخدم الأمر المناسب للي كنت بعمله، merge أو rebase:">If I am confused and want to cancel and go back, I use the command that matches what I was doing, merge or rebase:</p>
+
+                    <pre class="code" dir="ltr"><code>git merge --abort
+git rebase --abort</code></pre>
+
+                    <h3 class="block-title" data-en="Comparing the three"
+                        data-ar="مقارنة بين التلاتة">Comparing the three</h3>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Compare"
+                        data-ar="المقارنة">Compare</th>
+                                    <th>merge</th>
+                                    <th>rebase</th>
+                                    <th>squash</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="Commits on main"
+                        data-ar="الـ Commits على الـ main">Commits on main</td>
+                                    <td data-en="The same, plus M"
+                        data-ar="زي ما هي ومعاهم M">The same, plus M</td>
+                                    <td data-en="All with a new hash"
+                        data-ar="كلهم بـ hash جديد">All with a new hash</td>
+                                    <td data-en="Only one Commit"
+                        data-ar="Commit واحد بس">Only one Commit</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="The history"
+                        data-ar="شكل التاريخ">The history</td>
+                                    <td data-en="Has branches"
+                        data-ar="فيه تفريعات">Has branches</td>
+                                    <td data-en="A straight line"
+                        data-ar="خط مستقيم">A straight line</td>
+                                    <td data-en="A straight line"
+                        data-ar="خط مستقيم">A straight line</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="When I use it"
+                        data-ar="أستخدمه إمتى">When I use it</td>
+                                    <td data-en="More than one person on the same Branch"
+                        data-ar="أكتر من شخص على نفس الـ Branch">More than one person on the same Branch</td>
+                                    <td data-en="I am alone on the Branch"
+                        data-ar="أنا لوحدي على الـ Branch">I am alone on the Branch</td>
+                                    <td data-en="My Commits are small"
+                        data-ar="الـ Commits بتاعتي صغيرة">My Commits are small</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </section>
 
