@@ -698,6 +698,60 @@ html[dir="rtl"] .cnav__back svg {
     color: #fdba74;
 }
 
+.cside {
+    --side: #5eead4;
+    display: flex;
+    align-items: center;
+    width: max-content;
+}
+
+.cside--branch {
+    --side: #fdba74;
+}
+
+.cside__code {
+    min-width: calc(16ch + 1.8rem);
+    padding: 0.3rem 0.8rem;
+    border-left: 3px solid var(--side);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--side) 12%, transparent);
+}
+
+.cside::after {
+    content: '';
+    order: 1;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0 -0.5rem 0 0.6rem;
+    border-left: 2px solid var(--side);
+    border-bottom: 2px solid var(--side);
+    transform: rotate(45deg);
+}
+
+.cside::before {
+    content: '';
+    order: 2;
+    width: 2rem;
+    height: 2px;
+    background: var(--side);
+}
+
+.cside__label {
+    order: 3;
+    margin-left: 0.6rem;
+    color: var(--side);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    unicode-bidi: plaintext;
+    user-select: none;
+}
+
+.cside__split {
+    display: block;
+    padding: 0.2rem 0.8rem;
+    border-left: 3px solid transparent;
+}
+
 .code--steps code {
     counter-reset: step;
 }
@@ -1347,5 +1401,23 @@ html[dir="rtl"] .flow__arrow {
 
     .code code {
         font-size: 0.8rem;
+    }
+
+    .cside__code,
+    .cside__split {
+        padding-inline: 0.5rem;
+    }
+
+    .cside__code {
+        min-width: calc(16ch + 1.2rem);
+    }
+
+    .cside::before {
+        width: 1rem;
+    }
+
+    .cside__label {
+        margin-left: 0.4rem;
+        font-size: 0.74rem;
     }
 }
