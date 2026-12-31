@@ -1825,8 +1825,8 @@ git merge branch_2</code></pre>
                     <h3 class="block-title" data-en="3. Squash merge"
                         data-ar="3. الـ Squash merge">3. Squash merge</h3>
 
-                    <p data-en="It takes all the changes in my Branch and puts them on main in one new Commit."
-                        data-ar="بياخد كل التعديلات اللي في الـ Branch بتاعي ويدخلها على الـ main في Commit واحد جديد.">It takes all the changes in my Branch and puts them on main in one new Commit.</p>
+                    <p data-en="It takes all the Commits in my Branch and combines them into one new Commit, and this Commit goes on main."
+                        data-ar="بياخد كل الـ Commits الموجودة على الـ Branch بتاعي ويضمهم في Commit واحد جديد، والـ Commit ده بيدخل على الـ main.">It takes all the Commits in my Branch and combines them into one new Commit, and this Commit goes on main.</p>
 
                     <div class="gitgraph">
                         <svg xmlns="http://www.w3.org/2000/svg" width="278" height="112" viewBox="0 0 278 112" role="img"
@@ -1878,8 +1878,11 @@ git merge branch_2</code></pre>
                         </svg>
                     </div>
 
-                    <p data-en="The new Commit SQ has the changes of D and E together, and it has only one parent, C."
-                        data-ar="الـ Commit الجديد SQ فيه تعديلات D و E مع بعض، وله parent واحد بس هو C.">The new Commit SQ has the changes of D and E together, and it has only one parent, C.</p>
+                    <p data-en="The new Commit SQ has the changes of D and E together. It points to main only, so it has one parent, C, which was the last Commit on main."
+                        data-ar="الـ Commit الجديد SQ فيه تعديلات D و E مع بعض. وبيبقى باصص على الـ main بس، يعني له parent واحد وهو C اللي كان آخر Commit على الـ main.">The new Commit SQ has the changes of D and E together. It points to main only, so it has one parent, C, which was the last Commit on main.</p>
+
+                    <p data-en="So main does not know the history of branch_1 or what happened in it."
+                        data-ar="وبالتالي الـ main مايعرفش الـ history بتاع branch_1 ولا إيه اللي حصل فيه.">So main does not know the history of branch_1 or what happened in it.</p>
 
                     <pre class="code" dir="ltr"><code>git switch main
 git merge --squash branch_1
@@ -1889,15 +1892,24 @@ git commit -m &quot;Add login feature&quot;</code></pre>
                         <p class="callout__title"><span class="emoji">ℹ️</span><span data-en="Notes"
                         data-ar="ملاحظات">Notes</span></p>
                         <ul>
-                            <li data-en="The second command only puts the changes in the Staging Area, so I must Commit after it."
-                        data-ar="الأمر التاني بيحط التعديلات في الـ Staging Area بس، علشان كدا لازم أعمل Commit بعده.">The second command only puts the changes in the Staging Area, so I must Commit after it.</li>
-                            <li data-en="I use it when my Commits are small and have no meaning alone."
-                        data-ar="بستخدمه لما الـ Commits بتاعتي صغيرة ومالهاش معنى لوحدها.">I use it when my Commits are small and have no meaning alone.</li>
+                            <li data-en="The git merge --squash command does not put the new Commit on main. It only combines all the changes and puts them in the Staging Area as one change, ready to be committed."
+                        data-ar="أمر git merge --squash نفسه مش بيدخل الـ Commit الجديد على الـ main. هو بس بيجمع كل التعديلات ويحطها في الـ Staging Area كتعديل واحد جاهز يتعمله Commit.">The git merge --squash command does not put the new Commit on main. It only combines all the changes and puts them in the Staging Area as one change, ready to be committed.</li>
+                            <li data-en="Once I run git commit, the new Commit goes on main, and it has no link to branch_1."
+                        data-ar="بمجرد ما أعمل git commit، الـ Commit الجديد بيدخل على الـ main، ومش بيبقى له علاقة بـ branch_1.">Once I run git commit, the new Commit goes on main, and it has no link to branch_1.</li>
                         </ul>
                     </aside>
 
-                    <p data-en="After that, I delete the Branch and do not continue on it:"
-                        data-ar="بعدها أمسح الـ Branch ومكملش عليه:">After that, I delete the Branch and do not continue on it:</p>
+                    <h4 class="sub-title" data-en="Why do I use it?"
+                        data-ar="بستخدمه ليه؟">Why do I use it?</h4>
+
+                    <p data-en="1. It keeps the many small Commits that have no meaning alone out of main."
+                        data-ar="1. بيخلي الـ Commits الصغيرة الكتير اللي مالهاش معنى لوحدها ماتدخلش على الـ main.">1. It keeps the many small Commits that have no meaning alone out of main.</p>
+
+                    <p data-en="2. If I want to undo a full feature, it is easier, because all of it is in one Commit."
+                        data-ar="2. لو عاوز ألغي feature كاملة، الموضوع بيبقى أسهل، لأنها كلها متجمعة في Commit واحد.">2. If I want to undo a full feature, it is easier, because all of it is in one Commit.</p>
+
+                    <p data-en="After that, it is better to delete the Branch and not continue on it:"
+                        data-ar="بعد كدا يفضل أمسح الـ Branch ومكملش عليه:">After that, it is better to delete the Branch and not continue on it:</p>
 
                     <pre class="code" dir="ltr"><code>git branch -D branch_1</code></pre>
 
