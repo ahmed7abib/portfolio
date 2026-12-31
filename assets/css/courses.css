@@ -710,7 +710,7 @@ html[dir="rtl"] .cnav__back svg {
 }
 
 .cside__code {
-    min-width: calc(16ch + 1.8rem);
+    min-width: calc(var(--side-w, 16ch) + 1.8rem);
     padding: 0.3rem 0.8rem;
     border-left: 3px solid var(--side);
     border-radius: 4px;
@@ -744,6 +744,10 @@ html[dir="rtl"] .cnav__back svg {
     font-weight: 700;
     unicode-bidi: plaintext;
     user-select: none;
+}
+
+.code--rebase {
+    --side-w: 22ch;
 }
 
 .cside__split {
@@ -1409,7 +1413,7 @@ html[dir="rtl"] .flow__arrow {
     }
 
     .cside__code {
-        min-width: calc(16ch + 1.2rem);
+        min-width: calc(var(--side-w, 16ch) + 1.2rem);
     }
 
     .cside::before {

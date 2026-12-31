@@ -61,7 +61,7 @@
 
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/responsive.css">
-    <link rel="stylesheet" href="../assets/css/courses.css">
+    <link rel="stylesheet" href="../assets/css/courses.css?v=20261231">
 </head>
 
 <body>
@@ -2009,11 +2009,18 @@ git commit -m &quot;Merge branch_1 into main&quot;</code></pre>
                     <pre class="code" dir="ltr"><code>git add app.txt
 git rebase --continue</code></pre>
 
+                    <p data-en="When I am on branch_1 and run git rebase main, the file looks like this:"
+                        data-ar="لما أبقى واقف على branch_1 وأعمل git rebase main، الفايل بيبقى شكله كدا:">When I am on branch_1 and run git rebase main, the file looks like this:</p>
+
+                    <pre class="code code--rebase" dir="ltr"><code><span class="cside cside--main"><span class="cside__code">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+color = green</span><span class="cside__label" data-en="Work from main" data-ar="شغل الـ main">Work from main</span></span><span class="cside__split">=======</span><span class="cside cside--branch"><span class="cside__code">color = blue
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; a1b2c3d (Blue)</span><span class="cside__label" data-en="My Commit" data-ar="الـ Commit بتاعي">My Commit</span></span></code></pre>
+
                     <aside class="callout callout--warn">
-                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="The two sides swap in a rebase"
-                            data-ar="الجزئين بيتبدلوا في الـ rebase">The two sides swap in a rebase</span></p>
-                        <p data-en="In a rebase conflict, the top part is the work on main, and the bottom part is my own Commit. This is the opposite of merge, so check before you choose the line."
-                            data-ar="في الـ conflict بتاع الـ rebase، اللي فوق بيبقى الشغل اللي على الـ main، واللي تحت الـ Commit بتاعي أنا. يعني عكس الـ merge، فخد بالك قبل ما تختار السطر.">In a rebase conflict, the top part is the work on main, and the bottom part is my own Commit. This is the opposite of merge, so check before you choose the line.</p>
+                        <p class="callout__title"><span class="emoji">⚠️</span><span data-en="The top part is not my work in a rebase"
+                            data-ar="اللي فوق مش شغلي في الـ rebase">The top part is not my work in a rebase</span></p>
+                        <p data-en="In a rebase I am on my Branch, but the top part is the work on main, not my work. Git moves my Commits on top of main one by one, so my Commit is the part coming in, and it is at the bottom."
+                            data-ar="في الـ rebase أنا واقف على الـ Branch بتاعي، بس اللي فوق بيبقى شغل الـ main مش شغلي. الـ Git بينقل الـ Commits بتاعتي فوق الـ main واحد واحد، فالـ Commit بتاعي هو اللي داخل وبيبقى تحت.">In a rebase I am on my Branch, but the top part is the work on main, not my work. Git moves my Commits on top of main one by one, so my Commit is the part coming in, and it is at the bottom.</p>
                     </aside>
 
                     <h4 class="sub-title" data-en="Does a conflict happen in a squash merge?"
