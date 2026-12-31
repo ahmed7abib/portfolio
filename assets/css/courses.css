@@ -878,6 +878,10 @@ html[dir="rtl"] .cnav__back svg {
     white-space: normal;
 }
 
+.ctable .ic--line {
+    white-space: nowrap;
+}
+
 /* =========================================================
    Flow chips (A → B)
    ========================================================= */

@@ -2018,11 +2018,87 @@ git rebase --continue</code></pre>
                             data-ar="في الـ conflict بتاع الـ rebase، اللي فوق بيبقى الشغل اللي على الـ main، واللي تحت الـ Commit بتاعي أنا. يعني عكس الـ merge، فخد بالك قبل ما تختار السطر.">In a rebase conflict, the top part is the work on main, and the bottom part is my own Commit. This is the opposite of merge, so check before you choose the line.</p>
                     </aside>
 
-                    <p data-en="If I am confused and want to cancel and go back, I use the command that matches what I was doing, merge or rebase:"
-                        data-ar="لو اتلخبطت وعاوز ألغي وأرجع زي الأول، بستخدم الأمر المناسب للي كنت بعمله، merge أو rebase:">If I am confused and want to cancel and go back, I use the command that matches what I was doing, merge or rebase:</p>
+                    <h4 class="sub-title" data-en="Does a conflict happen in a squash merge?"
+                        data-ar="هل الـ conflict بيحصل في الـ squash merge؟">Does a conflict happen in a squash merge?</h4>
+
+                    <p data-en="Yes, and it looks the same as in merge. The top part is main, and the bottom part is branch_1."
+                        data-ar="أيوه، وبياخد نفس شكل الـ merge. اللي فوق شغل الـ main، واللي تحت شغل branch_1.">Yes, and it looks the same as in merge. The top part is main, and the bottom part is branch_1.</p>
+
+                    <p data-en="I solve it with the same steps, then I run git add and git commit. The new Commit still has only one parent."
+                        data-ar="بحله بنفس الخطوات، وبعدها أعمل git add و git commit. والـ Commit الجديد بيفضل له parent واحد بس.">I solve it with the same steps, then I run git add and git commit. The new Commit still has only one parent.</p>
+
+                    <p data-en="If I am confused and want to cancel and go back, I use the command that matches what I was doing. The order here is merge, then rebase, then squash:"
+                        data-ar="لو اتلخبطت وعاوز ألغي وأرجع زي الأول، بستخدم الأمر المناسب للي كنت بعمله. الترتيب هنا merge وبعده rebase وبعده squash:">If I am confused and want to cancel and go back, I use the command that matches what I was doing. The order here is merge, then rebase, then squash:</p>
 
                     <pre class="code" dir="ltr"><code>git merge --abort
-git rebase --abort</code></pre>
+git rebase --abort
+git reset --merge</code></pre>
+
+                    <p data-en="git merge --abort does not work with squash, because Git does not record it as a merge in progress."
+                        data-ar="أمر git merge --abort مش بيشتغل مع الـ squash، لأن الـ Git مش بيسجله كـ merge لسه شغال.">git merge --abort does not work with squash, because Git does not record it as a merge in progress.</p>
+
+                    <h4 class="sub-title" data-en="The conflict in the three cases"
+                        data-ar="الـ conflict في التلات حالات">The conflict in the three cases</h4>
+
+                    <div class="ctable-wrap">
+                        <table class="ctable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Compare"
+                        data-ar="المقارنة">Compare</th>
+                                    <th>merge</th>
+                                    <th>rebase</th>
+                                    <th>squash</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-en="The top part (HEAD)"
+                        data-ar="اللي فوق (HEAD)">The top part (HEAD)</td>
+                                    <td data-en="main"
+                        data-ar="الـ main">main</td>
+                                    <td data-en="main, and my Commits that already moved on top of it"
+                        data-ar="الـ main ومعاه الـ Commits بتاعتي اللي اتنقلت عليه">main, and my Commits that already moved on top of it</td>
+                                    <td data-en="main"
+                        data-ar="الـ main">main</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="The bottom part"
+                        data-ar="اللي تحت">The bottom part</td>
+                                    <td data-en="branch_1"
+                        data-ar="branch_1">branch_1</td>
+                                    <td data-en="My Commit that is moving now"
+                        data-ar="الـ Commit بتاعي اللي بيتنقل دلوقتي">My Commit that is moving now</td>
+                                    <td data-en="branch_1"
+                        data-ar="branch_1">branch_1</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="How many times"
+                        data-ar="بيحصل كام مرة">How many times</td>
+                                    <td data-en="Once"
+                        data-ar="مرة واحدة">Once</td>
+                                    <td data-en="It can repeat with every Commit"
+                        data-ar="ممكن يتكرر مع كل Commit">It can repeat with every Commit</td>
+                                    <td data-en="Once"
+                        data-ar="مرة واحدة">Once</td>
+                                </tr>
+                                <tr>
+                                    <td data-en="After I solve it"
+                        data-ar="بعد ما أحله">After I solve it</td>
+                                    <td><code class="ic ic--line" dir="ltr">git add</code><br><code class="ic ic--line" dir="ltr">git commit</code></td>
+                                    <td><code class="ic ic--line" dir="ltr">git add</code><br><code class="ic ic--line" dir="ltr">git rebase --continue</code></td>
+                                    <td><code class="ic ic--line" dir="ltr">git add</code><br><code class="ic ic--line" dir="ltr">git commit</code></td>
+                                </tr>
+                                <tr>
+                                    <td data-en="To cancel"
+                        data-ar="عشان ألغي">To cancel</td>
+                                    <td><code class="ic ic--line" dir="ltr">git merge --abort</code></td>
+                                    <td><code class="ic ic--line" dir="ltr">git rebase --abort</code></td>
+                                    <td><code class="ic ic--line" dir="ltr">git reset --merge</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
 
                     <h3 class="block-title" data-en="Comparing the three"
                         data-ar="مقارنة بين التلاتة">Comparing the three</h3>
